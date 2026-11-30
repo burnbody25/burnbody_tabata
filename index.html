@@ -56,20 +56,6 @@
             70% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
             100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
-        .overlay-badge {
-            position: absolute;
-            transform: translate(-50%, -50%);
-            cursor: grab;
-            user-select: none;
-            z-index: 20;
-            white-space: nowrap;
-            line-height: 1.25;
-            transition: box-shadow 0.15s ease;
-        }
-        .overlay-badge:active {
-            cursor: grabbing;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.45);
-        }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
@@ -129,7 +115,7 @@
                     </h1>
 
                     <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-                        회원이 체크한 증상과 부위에 꼭 맞는 테이핑 방법만 선별해 단계별 이미지와 함께 보여주고, 낯선 전문 용어 대신 누구나 쉽게 따라 할 수 있는 디테일 운동 가이드를 제공합니다.
+                        회원이 체크한 증상과 부위에 꼭 맞는 테이핑 방법만 선별해 신체 라인 이미지와 설명글로 보여주고, 낯선 전문 용어 대신 누구나 쉽게 따라 할 수 있는 디테일 운동 가이드를 제공합니다.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -644,31 +630,74 @@
 
         function createFallbackTapePhoto(key) {
             const labelMap = {
-                shoulder: '목·어깨 라인 테이핑 가이드',
-                pelvis: '허리·골반 라인 테이핑 가이드',
-                ankle: '종아리·발목 라인 테이핑 가이드'
+                shoulder: '목·어깨 신체 라인 가이드',
+                pelvis: '허리·골반 신체 라인 가이드',
+                ankle: '종아리·발목 신체 라인 가이드'
             };
-            const strokePath = key === 'pelvis'
-                ? 'M 320 120 L 320 365'
-                : (key === 'ankle'
-                    ? 'M 310 115 L 310 385 L 430 405'
-                    : 'M 235 120 C 310 185 375 245 435 320');
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480"><rect width="640" height="480" fill="#f3efe8"/><ellipse cx="320" cy="245" rx="165" ry="185" fill="#e8be9c" stroke="#b9835c" stroke-width="2"/><path d="${strokePath}" stroke="#0284c7" stroke-width="26" stroke-linecap="round" fill="none"/><text x="320" y="34" text-anchor="middle" font-size="16" font-weight="bold" fill="#334155">${labelMap[key] || labelMap.shoulder}</text></svg>`;
-            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+
+            let bodyOutline = '';
+            let tapePath = '';
+
+            if (key === 'pelvis') {
+                bodyOutline = `
+                    <path d="M 185 75 L 455 75 L 430 190 C 425 225 465 255 475 305 C 485 355 455 415 395 435 L 245 435 C 185 415 155 355 165 305 C 175 255 215 225 210 190 Z"
+                          fill="#f8fafc" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+                    <line x1="320" y1="75" x2="320" y2="430" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+                    <path d="M 195 275 Q 320 305 445 275" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+                `;
+                tapePath = `
+                    <path d="M 355 365 L 355 150" stroke="#0284c7" stroke-width="22" stroke-linecap="round" fill="none"/>
+                    <circle cx="355" cy="365" r="8" fill="#0f172a"/>
+                    <polygon points="355,126 344,154 366,154" fill="#0284c7"/>
+                `;
+            } else if (key === 'ankle') {
+                bodyOutline = `
+                    <path d="M 235 75 L 385 75 C 392 145 405 210 382 285 C 368 330 375 365 415 385 L 515 405 C 532 410 532 432 508 435 L 325 435 C 285 435 262 405 260 365 C 258 295 242 185 235 75 Z"
+                          fill="#f8fafc" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M 275 385 Q 325 395 375 380" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+                `;
+                tapePath = `
+                    <path d="M 315 395 L 315 155" stroke="#0284c7" stroke-width="22" stroke-linecap="round" fill="none"/>
+                    <circle cx="315" cy="395" r="8" fill="#0f172a"/>
+                    <polygon points="315,130 304,158 326,158" fill="#0284c7"/>
+                `;
+            } else {
+                bodyOutline = `
+                    <ellipse cx="320" cy="112" rx="54" ry="64" fill="#f8fafc" stroke="#334155" stroke-width="3.5"/>
+                    <path d="M 282 162 L 282 208 C 235 222 145 245 115 295 L 115 445 L 525 445 L 525 295 C 495 245 405 222 358 208 L 358 162"
+                          fill="#f8fafc" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+                    <line x1="320" y1="176" x2="320" y2="440" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+                `;
+                tapePath = `
+                    <path d="M 265 198 C 335 222 415 242 475 282" stroke="#0284c7" stroke-width="22" stroke-linecap="round" fill="none"/>
+                    <circle cx="265" cy="198" r="8" fill="#0f172a"/>
+                    <polygon points="496,296 468,292 480,271" fill="#0284c7"/>
+                `;
+            }
+
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+                    <rect width="640" height="480" fill="#f1f5f9"/>
+                    <text x="320" y="34" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">${labelMap[key] || labelMap.shoulder}</text>
+                    ${bodyOutline}
+                    ${tapePath}
+                </svg>
+            `;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
         }
 
         const REALISTIC_TAPING_IMAGES = {
             shoulder: {
                 src: createFallbackTapePhoto('shoulder'),
-                label: '목·어깨 라인 테이핑 가이드 이미지'
+                label: '목·어깨 신체 라인 가이드'
             },
             pelvis: {
                 src: createFallbackTapePhoto('pelvis'),
-                label: '허리·골반 라인 테이핑 가이드 이미지'
+                label: '허리·골반 신체 라인 가이드'
             },
             ankle: {
                 src: createFallbackTapePhoto('ankle'),
-                label: '종아리·발목 라인 테이핑 가이드 이미지'
+                label: '종아리·발목 신체 라인 가이드'
             }
         };
 
@@ -680,12 +709,9 @@
                 photoKey: 'shoulder',
                 area: '목 옆쪽에서 어깨 꼭대기(어깨 끝 바깥쪽)로 이어지는 라인',
                 position: '고개를 반대쪽으로 살짝 기울인 상태에서 목 옆 시작점 고정 후 어깨 위쪽까지 부착',
-                direction: '목 옆쪽 앵커(0%) 고정 → 어깨 위쪽·바깥쪽 방향으로 진행',
-                tensionLabel: '텐션 15~20%',
-                tensionDesc: '앵커 0% / 본체 텐션 15~20% (피부가 당겨지지 않게 가볍게 밀착)',
-                tip: '테이프를 너무 당겨 붙이면 어깨가 더 뻐근해질 수 있으니 가볍게 스치듯 붙여주세요.',
-                anchorPos: { x: 34, y: 28 },
-                tensionPos: { x: 62, y: 54 }
+                direction: '목 옆쪽 시작점 고정 → 어깨 위쪽·바깥쪽 방향으로 진행',
+                tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~20% (피부가 당겨지지 않게 가볍게 밀착)',
+                tip: '테이프를 너무 당겨 붙이면 어깨가 더 뻐근해질 수 있으니 가볍게 스치듯 붙여주세요.'
             },
             s2: {
                 id: 's2',
@@ -694,12 +720,9 @@
                 photoKey: 'shoulder',
                 area: '귀 뒤~목 측면 아래에서 날개뼈 위쪽 모서리 부위',
                 position: '결리는 쪽 반대로 고개를 살짝 돌린 자세에서 상단 고정 후 아래쪽으로 연결',
-                direction: '목 옆 상단 앵커(0%) 고정 → 날개뼈 위쪽 방향으로 진행',
-                tensionLabel: '텐션 15~25%',
-                tensionDesc: '앵커 0% / 본체 텐션 15~25%',
-                tip: '목 주변은 피부가 예민하므로 끝부분을 문질러 뜨지 않게만 눌러주세요.',
-                anchorPos: { x: 32, y: 24 },
-                tensionPos: { x: 58, y: 48 }
+                direction: '목 옆 상단 시작점 고정 → 날개뼈 위쪽 방향으로 진행',
+                tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~25%',
+                tip: '목 주변은 피부가 예민하므로 끝부분을 문질러 뜨지 않게만 눌러주세요.'
             },
             s3: {
                 id: 's3',
@@ -708,12 +731,9 @@
                 photoKey: 'shoulder',
                 area: '어깨 앞·바깥쪽에서 상부승모근 뒤쪽 라인',
                 position: '어깨를 살짝 뒤로 열고 가슴을 편 상태에서 앞·상부 라인을 감싸듯 부착',
-                direction: '어깨 앞·측면 앵커(0%) 고정 → 어깨 위·후방 방향으로 진행',
-                tensionLabel: '텐션 20~30%',
-                tensionDesc: '앵커 0% / 정렬 텐션 20~30%',
-                tip: '어깨를 억지로 뒤로 젖힌 채 세게 당기기보다, 바른 자세가 편하게 유지될 정도만 주세요.',
-                anchorPos: { x: 40, y: 46 },
-                tensionPos: { x: 64, y: 36 }
+                direction: '어깨 앞·측면 시작점 고정 → 어깨 위·후방 방향으로 진행',
+                tensionDesc: '시작점 텐션 없이 고정 / 정렬 텐션 20~30%',
+                tip: '어깨를 억지로 뒤로 젖힌 채 세게 당기기보다, 바른 자세가 편하게 유지될 정도만 주세요.'
             },
             p1: {
                 id: 'p1',
@@ -722,12 +742,9 @@
                 photoKey: 'pelvis',
                 area: '허리 옆 기립근 라인에서 골반 뒤쪽 장골능 부위',
                 position: '상체를 살짝 숙이거나 앉은 자세에서 허리~골반 뒤 라인을 따라 부착',
-                direction: '골반 뒤쪽 앵커(0%) 고정 → 허리 위쪽 방향으로 진행',
-                tensionLabel: '텐션 20~30%',
-                tensionDesc: '앵커 0% / 지지 텐션 20~30%',
-                tip: '허리를 과도하게 젖힌 상태에서 붙이지 말고 편안한 중립 자세에서 붙여주세요.',
-                anchorPos: { x: 46, y: 68 },
-                tensionPos: { x: 52, y: 42 }
+                direction: '골반 뒤쪽 시작점 고정 → 허리 위쪽 방향으로 진행',
+                tensionDesc: '시작점 텐션 없이 고정 / 지지 텐션 20~30%',
+                tip: '허리를 과도하게 젖힌 상태에서 붙이지 말고 편안한 중립 자세에서 붙여주세요.'
             },
             p2: {
                 id: 'p2',
@@ -736,12 +753,9 @@
                 photoKey: 'pelvis',
                 area: '골반 바깥쪽 능선에서 엉덩이 상·외측 부위',
                 position: '체중을 반대쪽에 살짝 둔 상태에서 골반 옆 라인을 따라 부착',
-                direction: '골반 상단 앵커(0%) 고정 → 엉덩이 외측 방향으로 진행',
-                tensionLabel: '텐션 25~35%',
-                tensionDesc: '앵커 0% / 지지 텐션 25~35%',
-                tip: '한 발로 설 때 골반이 무너지는 쪽을 중심으로 피부 주름 없이 매끈하게 붙여주세요.',
-                anchorPos: { x: 38, y: 44 },
-                tensionPos: { x: 58, y: 62 }
+                direction: '골반 상단 시작점 고정 → 엉덩이 외측 방향으로 진행',
+                tensionDesc: '시작점 텐션 없이 고정 / 지지 텐션 25~35%',
+                tip: '한 발로 설 때 골반이 무너지는 쪽을 중심으로 피부 주름 없이 매끈하게 붙여주세요.'
             },
             a1: {
                 id: 'a1',
@@ -750,12 +764,9 @@
                 photoKey: 'ankle',
                 area: '종아리 뒤쪽에서 발뒤꿈치 아킬레스 라인',
                 position: '발끝을 살짝 몸쪽으로 당긴 자세에서 종아리~뒤꿈치 라인을 따라 부착',
-                direction: '발뒤꿈치 앵커(0%) 고정 → 종아리 위쪽 방향으로 진행',
-                tensionLabel: '텐션 15~25%',
-                tensionDesc: '앵커 0% / 본체 텐션 15~25%',
-                tip: '발목을 너무 꺾지 않고 살짝 당긴 상태에서 붙여야 발목 앞쪽 끼임이 줄어듭니다.',
-                anchorPos: { x: 56, y: 74 },
-                tensionPos: { x: 44, y: 42 }
+                direction: '발뒤꿈치 시작점 고정 → 종아리 위쪽 방향으로 진행',
+                tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~25%',
+                tip: '발목을 너무 꺾지 않고 살짝 당긴 상태에서 붙여야 발목 앞쪽 끼임이 줄어듭니다.'
             },
             a2: {
                 id: 'a2',
@@ -764,12 +775,9 @@
                 photoKey: 'ankle',
                 area: '발목 복사뼈 주변에서 정강이·종아리 하부 라인',
                 position: '발바닥 전체를 바닥에 붙인 상태에서 복사뼈 주변을 감싸며 부착',
-                direction: '발목 하단 앵커(0%) 고정 → 하퇴 상방 방향으로 진행',
-                tensionLabel: '텐션 20~30%',
-                tensionDesc: '앵커 0% / 정렬 텐션 20~30%',
-                tip: '앉을 때 무릎이 안쪽으로 모이지 않도록 발바닥 전체로 바닥을 누르는 감각과 함께 활용하세요.',
-                anchorPos: { x: 52, y: 66 },
-                tensionPos: { x: 46, y: 36 }
+                direction: '발목 하단 시작점 고정 → 하퇴 상방 방향으로 진행',
+                tensionDesc: '시작점 텐션 없이 고정 / 정렬 텐션 20~30%',
+                tip: '앉을 때 무릎이 안쪽으로 모이지 않도록 발바닥 전체로 바닥을 누르는 감각과 함께 활용하세요.'
             }
         };
 
@@ -798,12 +806,9 @@
                             photoKey,
                             area: `${foundQ.name} 관련 주변 근육 및 관절 라인`,
                             position: `${foundQ.why}을 고려해 통증이 없는 편안한 자세에서 부착`,
-                            direction: '시작 앵커(0%) 고정 → 불편 부위 방향 진행',
-                            tensionLabel: '텐션 15~25%',
-                            tensionDesc: '앵커 0% / 본체 텐션 15~25%',
-                            tip: '통증이나 당김이 강해지면 즉시 텐션을 줄이거나 떼어내 주세요.',
-                            anchorPos: { x: 36, y: 34 },
-                            tensionPos: { x: 62, y: 56 }
+                            direction: '시작점 텐션 없이 고정 → 불편 부위 방향 진행',
+                            tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~25%',
+                            tip: '통증이나 당김이 강해지면 즉시 텐션을 줄이거나 떼어내 주세요.'
                         });
                     }
                 }
@@ -874,62 +879,6 @@
             refreshOverlayContainer();
         }
 
-        function updateCustomBadgeCoord(idx, kind, axis, value) {
-            const item = activeTapingItems[idx];
-            if (!item) return;
-            const num = Math.max(5, Math.min(95, Number(value) || 50));
-            if (kind === 'anchor') item.anchorPos[axis] = num;
-            else item.tensionPos[axis] = num;
-            refreshOverlayContainer();
-        }
-
-        function resetCustomBadgeCoords(idx) {
-            const item = activeTapingItems[idx];
-            if (!item) return;
-            item.anchorPos = { x: 35, y: 32 };
-            item.tensionPos = { x: 62, y: 56 };
-            refreshOverlayContainer();
-        }
-
-        function attachOverlayDragListeners() {
-            const boxes = document.querySelectorAll('.overlay-stage-box');
-            boxes.forEach(box => {
-                const idx = Number(box.getAttribute('data-tape-idx'));
-                const item = activeTapingItems[idx];
-                if (!item) return;
-                const badges = box.querySelectorAll('.overlay-badge');
-                badges.forEach(badge => {
-                    const kind = badge.getAttribute('data-kind');
-                    badge.onpointerdown = (e) => {
-                        e.preventDefault();
-                        badge.setPointerCapture(e.pointerId);
-                        const onMove = (moveEvt) => {
-                            const rect = box.getBoundingClientRect();
-                            if (!rect.width || !rect.height) return;
-                            const px = Math.max(5, Math.min(95, Math.round(((moveEvt.clientX - rect.left) / rect.width) * 100)));
-                            const py = Math.max(5, Math.min(95, Math.round(((moveEvt.clientY - rect.top) / rect.height) * 100)));
-                            badge.style.left = `${px}%`;
-                            badge.style.top = `${py}%`;
-                            if (kind === 'anchor') item.anchorPos = { x: px, y: py };
-                            else item.tensionPos = { x: px, y: py };
-                        };
-                        const onUp = () => {
-                            badge.releasePointerCapture(e.pointerId);
-                            badge.removeEventListener('pointermove', onMove);
-                            badge.removeEventListener('pointerup', onUp);
-                            const xInput = box.parentElement.querySelector(`.coord-x[data-kind="${kind}"]`);
-                            const yInput = box.parentElement.querySelector(`.coord-y[data-kind="${kind}"]`);
-                            const pos = kind === 'anchor' ? item.anchorPos : item.tensionPos;
-                            if (xInput) xInput.value = pos.x;
-                            if (yInput) yInput.value = pos.y;
-                        };
-                        badge.addEventListener('pointermove', onMove);
-                        badge.addEventListener('pointerup', onUp);
-                    };
-                });
-            });
-        }
-
         function renderTargetedTapingCard(item, idx) {
             const safeUrlValue = (item.isCustomImage && item.imageSrc && !item.imageSrc.startsWith('data:'))
                 ? item.imageSrc.replace(/"/g, '&quot;')
@@ -942,7 +891,6 @@
       <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold">${item.tag}</span>
       <span class="text-xs sm:text-sm font-extrabold text-slate-900">${item.title}</span>
     </div>
-    <span class="text-xs font-bold text-sky-700">앵커 0% · ${item.tensionLabel}</span>
   </div>
 
   <div class="flex flex-wrap items-center gap-1.5 bg-slate-50 p-2 rounded-lg border border-slate-200 text-[11px]">
@@ -953,48 +901,13 @@
     <input type="text" id="customTapeUrl_${idx}" value="${safeUrlValue}" placeholder="선택: 별도 이미지 URL 입력"
       class="flex-1 min-w-[130px] px-2 py-1 bg-white border border-slate-300 rounded text-slate-800 focus:outline-none">
     <button type="button" onclick="applyCustomStepImageUrl(${idx})" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded font-bold transition whitespace-nowrap">적용</button>
-    <button type="button" onclick="resetCustomStepImage(${idx})" class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded font-bold transition whitespace-nowrap">기본 사진</button>
+    <button type="button" onclick="resetCustomStepImage(${idx})" class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded font-bold transition whitespace-nowrap">기본 라인</button>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-    <div class="md:col-span-6 space-y-2 min-w-0">
-      <div class="overlay-stage-box relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-amber-200 bg-slate-100 select-none" data-tape-idx="${idx}">
-        <img src="${item.imageSrc}" alt="${item.imageLabel}" class="w-full h-full object-cover pointer-events-none">
-
-        <div class="overlay-badge px-2 py-1 rounded-md bg-slate-950/90 text-white text-[11px] font-bold shadow-md border border-white/25"
-             data-kind="anchor"
-             style="left: ${item.anchorPos.x}%; top: ${item.anchorPos.y}%;"
-             title="드래그하여 앵커(0%) 위치 이동">
-          앵커 0%
-        </div>
-
-        <div class="overlay-badge px-2 py-1 rounded-md bg-emerald-600/95 text-white text-[11px] font-bold shadow-md border border-white/30"
-             data-kind="tension"
-             style="left: ${item.tensionPos.x}%; top: ${item.tensionPos.y}%;"
-             title="드래그하여 텐션(%) 위치 이동">
-          ${item.tensionLabel}
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-1.5 text-[11px] text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-200">
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-bold text-slate-700">배지 드래그 또는 위치(%)</span>
-          <button type="button" onclick="resetCustomBadgeCoords(${idx})" class="px-2 py-0.5 bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 rounded font-bold whitespace-nowrap">위치 초기화</button>
-        </div>
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <div class="inline-flex items-center gap-1 whitespace-nowrap">
-            <span class="font-semibold text-slate-700">앵커 X</span>
-            <input type="number" min="5" max="95" value="${item.anchorPos.x}" data-kind="anchor" onchange="updateCustomBadgeCoord(${idx},'anchor','x',this.value)" class="coord-x w-12 px-1 py-0.5 bg-white border border-slate-300 rounded text-slate-800 font-mono text-center">
-            <span class="font-semibold text-slate-700">Y</span>
-            <input type="number" min="5" max="95" value="${item.anchorPos.y}" data-kind="anchor" onchange="updateCustomBadgeCoord(${idx},'anchor','y',this.value)" class="coord-y w-12 px-1 py-0.5 bg-white border border-slate-300 rounded text-slate-800 font-mono text-center">
-          </div>
-          <div class="inline-flex items-center gap-1 whitespace-nowrap">
-            <span class="font-semibold text-emerald-700">텐션 X</span>
-            <input type="number" min="5" max="95" value="${item.tensionPos.x}" data-kind="tension" onchange="updateCustomBadgeCoord(${idx},'tension','x',this.value)" class="coord-x w-12 px-1 py-0.5 bg-white border border-slate-300 rounded text-slate-800 font-mono text-center">
-            <span class="font-semibold text-emerald-700">Y</span>
-            <input type="number" min="5" max="95" value="${item.tensionPos.y}" data-kind="tension" onchange="updateCustomBadgeCoord(${idx},'tension','y',this.value)" class="coord-y w-12 px-1 py-0.5 bg-white border border-slate-300 rounded text-slate-800 font-mono text-center">
-          </div>
-        </div>
+    <div class="md:col-span-6 min-w-0">
+      <div class="w-full aspect-[4/3] rounded-xl overflow-hidden border border-slate-300 bg-slate-100">
+        <img src="${item.imageSrc}" alt="${item.imageLabel}" class="w-full h-full object-cover">
       </div>
     </div>
 
@@ -1028,7 +941,6 @@
             const temp = document.createElement('div');
             temp.innerHTML = buildTargetedTapingSectionHtml();
             section.replaceWith(temp.firstElementChild);
-            attachOverlayDragListeners();
         }
 
         let currentRegion = 'scapula';
@@ -1544,7 +1456,6 @@
                 const finalHtml = dateBannerHtml + parsedHtml + buildTargetedTapingSectionHtml();
                 reportContent.innerHTML = finalHtml;
                 lastRawHtmlReport = finalHtml;
-                attachOverlayDragListeners();
                 lucide.createIcons();
             } catch (err) {
                 reportContent.innerHTML = `<p class="text-rose-500 font-bold">AI 호출 실패: ${err.message}</p>`;
