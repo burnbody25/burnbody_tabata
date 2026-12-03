@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>리햅프로 (Rehab Pro) - 시각적 임상 해부학 컨디셔닝 에이전트 v6.9</title>
+    <title>리햅프로 (Rehab Pro) - 프리미엄 임상 해부학 컨디셔닝 에이전트 v7.0</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -33,28 +33,31 @@
         }
         .rehab-hero-bg {
             background:
-                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.22), transparent 42%),
-                radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.16), transparent 40%),
-                radial-gradient(circle at 75% 85%, rgba(16, 185, 129, 0.14), transparent 45%),
-                linear-gradient(135deg, #060d16 0%, #0b1726 52%, #071b18 100%);
+                radial-gradient(circle at 18% 18%, rgba(245, 158, 11, 0.16), transparent 40%),
+                radial-gradient(circle at 82% 20%, rgba(16, 185, 129, 0.16), transparent 42%),
+                radial-gradient(circle at 65% 88%, rgba(217, 119, 6, 0.12), transparent 45%),
+                linear-gradient(145deg, #05070b 0%, #0b0f17 52%, #071214 100%);
             position: relative;
             overflow: hidden;
         }
         .rehab-grid-overlay {
             background-image:
-                linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-            background-size: 36px 36px;
+                linear-gradient(to right, rgba(245, 158, 11, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+            background-size: 38px 38px;
             mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.25));
         }
         .rehab-pulse-ring {
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+            box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45);
             animation: rehabPulse 2.4s infinite;
         }
         @keyframes rehabPulse {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
-            70% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+            70% { box-shadow: 0 0 0 14px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        .category-panel.is-hidden-cat {
+            display: none !important;
         }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
@@ -64,76 +67,91 @@
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
     <!-- Top Navigation Bar -->
-    <header class="bg-slate-950/95 text-white border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md">
+    <header class="bg-slate-950/95 text-white border-b border-amber-500/20 sticky top-0 z-50 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center space-x-3 cursor-pointer" onclick="showLandingPage()">
-                <div class="w-10 h-10 rounded-xl overflow-hidden border border-emerald-400/40 shadow-lg flex items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-emerald-950 flex-shrink-0 relative">
-                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,_rgba(52,211,153,0.35),_transparent_65%)]"></div>
-                    <span class="text-emerald-300 font-black text-xl tracking-tighter drop-shadow-[0_2px_6px_rgba(16,185,129,0.65)]">R</span>
+                <div class="w-10 h-10 rounded-xl overflow-hidden border border-amber-400/50 shadow-lg flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-950 to-amber-950/70 flex-shrink-0 relative">
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,_rgba(251,191,36,0.28),_transparent_65%)]"></div>
+                    <span class="text-amber-300 font-black text-xl tracking-tighter drop-shadow-[0_2px_6px_rgba(245,158,11,0.55)]">R</span>
                 </div>
                 <div>
                     <div class="text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
                         REHAB PRO
-                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-semibold">v6.9</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35 font-semibold">ATELIER v7.0</span>
                     </div>
                     <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Clinical Kinesiology & Conditioning Intelligence</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
-                <button type="button" onclick="showLandingPage()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1 transition">
-                    <i data-lucide="home" class="w-3.5 h-3.5 text-emerald-400"></i> 메인 페이지
+                <button type="button" onclick="showLandingPage()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1 transition">
+                    <i data-lucide="home" class="w-3.5 h-3.5 text-amber-400"></i> 메인 페이지
                 </button>
-                <button type="button" onclick="showWorkspacePage()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-1 transition shadow-sm">
+                <button type="button" onclick="showWorkspacePage()" class="px-3 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-extrabold flex items-center gap-1 transition shadow-sm">
                     <i data-lucide="activity" class="w-3.5 h-3.5"></i> 검사 워크스페이스
                 </button>
-                <button type="button" onclick="resetAppWorkspace()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1 transition" title="현재 검사 및 리포트 화면을 초기화합니다">
+                <button type="button" onclick="resetAppWorkspace()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1 transition" title="현재 검사 및 리포트 화면을 초기화합니다">
                     <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-emerald-400"></i> 새로고침
                 </button>
-                <button type="button" id="headerLicenseBtn" onclick="scrollToLicenseBox()" class="px-3 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
+                <button type="button" id="headerLicenseBtn" onclick="scrollToLicenseBox()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
                     <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> <span id="licenseBtnText">라이센스 인증</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- VIEW 1: 랜딩 페이지 -->
+    <!-- VIEW 1: 프리미엄 랜딩 페이지 -->
     <div id="landingView" class="flex-1">
         <section class="rehab-hero-bg text-white border-b border-slate-800">
             <div class="rehab-grid-overlay absolute inset-0 pointer-events-none"></div>
 
             <div class="relative z-10 max-w-7xl mx-auto px-4 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold tracking-wide">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 rehab-pulse-ring"></span>
-                        40가지 기능검사 · IndexedDB 저장 · 증상별 유튜브 시연 영상 · 맞춤 테이핑
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 text-xs font-bold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 rehab-pulse-ring"></span>
+                        40가지 기능평가 · 사진 체형 관찰 · 카테고리별 리포트 · 증상별 유튜브 시연
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight text-white">
-                        회원 상담을 <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-sky-300">임상적 확신과 매출</span>로<br>
-                        바꾸는 리햅프로(REHAB PRO)
+                        프리미엄 센터의 상담 기준을 높이는<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-emerald-300">시그니처 컨디셔닝 리포트</span>
                     </h1>
 
                     <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-                        회원이 체크한 증상과 부위에 꼭 맞는 테이핑 설명과 실제 유튜브 시연 영상 링크를 연결하고, 누구나 쉽게 따라 할 수 있는 디테일 운동 가이드를 제공합니다.
+                        회원의 40가지 기능평가와 체형·부위 사진을 바탕으로 <strong class="text-white">상체/목 · 골반/코어 · 하지/발목 · 통합동작</strong> 카테고리별 결과를 구조화하고, 증상에 맞는 테이핑 가이드와 시연 영상을 한 번에 연결합니다.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <button type="button" onclick="enterWorkspaceWithCheck()" class="px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-2xl text-sm font-black shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <p class="text-[11px] font-bold text-amber-300">01 · CATEGORY REPORT</p>
+                            <p class="text-xs font-extrabold text-white mt-1">4대 카테고리별 결과 분리</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <p class="text-[11px] font-bold text-emerald-300">02 · PHOTO OBSERVATION</p>
+                            <p class="text-xs font-extrabold text-white mt-1">업로드 사진 시각 관찰 반영</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <p class="text-[11px] font-bold text-sky-300">03 · TARGETED DEMO</p>
+                            <p class="text-xs font-extrabold text-white mt-1">증상별 유튜브 시연 연결</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button type="button" onclick="enterWorkspaceWithCheck()" class="px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-2xl text-sm font-black shadow-lg shadow-amber-400/20 flex items-center gap-2 transition">
                             <i data-lucide="play-circle" class="w-5 h-5"></i> 검사 워크스페이스 바로 시작
                         </button>
                         <a href="#setup-hub" class="px-5 py-3.5 bg-white/10 hover:bg-white/15 text-white border border-white/20 rounded-2xl text-sm font-bold flex items-center gap-2 transition">
-                            <i data-lucide="sliders" class="w-4 h-4 text-emerald-300"></i> 인증·API·요금제 설정
+                            <i data-lucide="sliders" class="w-4 h-4 text-amber-300"></i> 인증·API·요금제 설정
                         </a>
                     </div>
                 </div>
 
                 <!-- Right Setup Hub -->
-                <div id="setup-hub" class="lg:col-span-5 bg-slate-900/90 border border-slate-700/80 rounded-3xl p-6 shadow-2xl backdrop-blur-md space-y-5">
+                <div id="setup-hub" class="lg:col-span-5 bg-slate-950/90 border border-amber-500/25 rounded-3xl p-6 shadow-2xl backdrop-blur-md space-y-5">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
                         <div>
                             <h2 class="text-base font-extrabold text-white flex items-center gap-2">
-                                <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i> 라이센스 인증코드 입력
+                                <i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i> 라이센스 인증코드 입력
                             </h2>
                             <p class="text-[11px] text-slate-400 mt-0.5">기존 코드 등록 완료 · 브라우저 저장 및 설정 백업 지원</p>
                         </div>
@@ -145,8 +163,8 @@
                     <div class="space-y-2.5">
                         <div class="flex gap-2">
                             <input type="text" id="landingLicenseInput" placeholder="인증코드 입력 (예: REHAB-30D-SUB01)"
-                                class="flex-1 bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs text-white font-mono font-bold uppercase focus:outline-none">
-                            <button type="button" onclick="verifyLicenseFromLanding()" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl text-xs font-black transition whitespace-nowrap">
+                                class="flex-1 bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs text-white font-mono font-bold uppercase focus:outline-none">
+                            <button type="button" onclick="verifyLicenseFromLanding()" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black transition whitespace-nowrap">
                                 인증 적용
                             </button>
                         </div>
@@ -158,9 +176,9 @@
                     <div class="pt-4 border-t border-slate-800 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <h3 class="text-sm font-extrabold text-white flex items-center gap-1.5">
-                                <i data-lucide="key" class="w-4 h-4 text-sky-400"></i> Gemini API 키 관리
+                                <i data-lucide="key" class="w-4 h-4 text-emerald-400"></i> Gemini API 키 관리
                             </h3>
-                            <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-300 hover:text-sky-200 underline font-semibold">
+                            <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" class="text-[11px] text-emerald-300 hover:text-emerald-200 underline font-semibold">
                                 AI Studio 키 발급 ↗
                             </a>
                         </div>
@@ -169,8 +187,8 @@
                         </p>
                         <div class="flex gap-2">
                             <input type="password" id="landingApiKeyInput" placeholder="Gemini API 키 입력 (AIzaSy...)"
-                                class="flex-1 bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-xl px-3.5 py-2.5 text-xs text-white font-mono focus:outline-none">
-                            <button type="button" onclick="saveApiKeyFromLanding()" class="px-3.5 py-2.5 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-xl text-xs font-black transition whitespace-nowrap">
+                                class="flex-1 bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs text-white font-mono focus:outline-none">
+                            <button type="button" onclick="saveApiKeyFromLanding()" class="px-3.5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl text-xs font-black transition whitespace-nowrap">
                                 저장
                             </button>
                             <button type="button" onclick="clearApiKeyFromLanding()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white border border-slate-700 rounded-xl text-xs font-bold transition whitespace-nowrap">
@@ -201,11 +219,11 @@
             <div class="space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
-                        <span class="text-xs font-extrabold text-rose-600 uppercase tracking-wider">PRICING & LICENSE</span>
-                        <h2 class="text-2xl font-black text-slate-900 mt-1">리햅프로 결제 및 요금제 안내</h2>
+                        <span class="text-xs font-extrabold text-amber-600 uppercase tracking-wider">PRIVATE EDITION · PRICING</span>
+                        <h2 class="text-2xl font-black text-slate-900 mt-1">리햅프로 센터 도입 및 라이센스 안내</h2>
                     </div>
                     <p class="text-xs text-slate-500 font-medium">
-                        문의: <span class="font-mono font-bold text-slate-800">rehappro@gmail.com</span>
+                        도입·발급 문의: <span class="font-mono font-bold text-slate-800">rehappro@gmail.com</span>
                     </p>
                 </div>
 
@@ -221,21 +239,21 @@
                         </button>
                     </div>
 
-                    <div class="bg-white border-2 border-emerald-500 rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-5 relative">
-                        <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold shadow-sm">
+                    <div class="bg-white border-2 border-amber-500 rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-5 relative">
+                        <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-slate-950 text-amber-300 border border-amber-400/40 text-[11px] font-extrabold shadow-sm">
                             센터 추천
                         </span>
                         <div class="space-y-2">
-                            <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-bold">연간 운영 플랜</span>
+                            <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-bold">연간 운영 플랜</span>
                             <h3 class="text-lg font-extrabold text-slate-900">1년 구독권</h3>
-                            <p class="text-3xl font-black text-emerald-700 pt-1">30만 원 <span class="text-xs font-semibold text-slate-400">/ 365일</span></p>
+                            <p class="text-3xl font-black text-slate-900 pt-1">30만 원 <span class="text-xs font-semibold text-slate-400">/ 365일</span></p>
                         </div>
-                        <button type="button" onclick="selectPlanAndFocusCode('1년 구독권 (30만 원)')" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+                        <button type="button" onclick="selectPlanAndFocusCode('1년 구독권 (30만 원)')" class="w-full py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black transition">
                             1년권 코드 문의·입력
                         </button>
                     </div>
 
-                    <div class="bg-slate-900 text-white border border-slate-800 rounded-2xl p-6 shadow-lg flex flex-col justify-between space-y-5">
+                    <div class="bg-slate-950 text-white border border-amber-400/35 rounded-2xl p-6 shadow-xl flex flex-col justify-between space-y-5">
                         <div class="space-y-2">
                             <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-300 text-[11px] font-bold">평생 소장</span>
                             <h3 class="text-lg font-extrabold text-white">영구 소장권</h3>
@@ -253,7 +271,7 @@
     <!-- VIEW 2: 워크스페이스 -->
     <main id="workspaceView" class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 hidden">
 
-        <!-- LEFT COLUMN (5 Cols) -->
+        <!-- LEFT COLUMN (5 Cols): 회원 · 사진 · 40항목 검사 -->
         <section class="lg:col-span-5 space-y-6">
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
                 <div class="flex items-center justify-between mb-4">
@@ -292,21 +310,24 @@
                 </div>
             </div>
 
-            <!-- 체형 사진 업로드(자동 압축) -->
+            <!-- 체형 사진 업로드 & 시각 관찰 -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
                 <h2 class="text-base font-bold text-slate-900 mb-3 flex items-center justify-between">
-                    <span class="flex items-center gap-2"><i data-lucide="camera" class="w-5 h-5 text-emerald-600"></i> 체형 및 통증 부위 사진</span>
-                    <span class="text-[11px] text-emerald-600 font-semibold">자동 압축(≤800px)</span>
+                    <span class="flex items-center gap-2"><i data-lucide="camera" class="w-5 h-5 text-emerald-600"></i> 체형 및 통증 부위 사진 분석</span>
+                    <span class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full font-bold">시각 관찰 반영</span>
                 </h2>
                 <div class="relative aspect-[4/3] bg-slate-50 border-2 border-dashed border-slate-200 hover:border-emerald-400 rounded-xl overflow-hidden flex flex-col items-center justify-center group cursor-pointer transition">
                     <img id="instantPhotoPreview" class="hidden absolute inset-0 w-full h-full object-cover" alt="회원 체형 사진 미리보기">
                     <div id="photoPlaceholder" class="text-center p-4 group-hover:scale-105 transition">
                         <i data-lucide="aperture" class="w-8 h-8 text-emerald-500 mx-auto mb-2"></i>
-                        <span class="text-xs text-slate-700 font-bold block">클릭하여 회원 체형 즉석 촬영/선택</span>
-                        <span class="text-[11px] text-slate-400 mt-1 block">용량 절약을 위해 자동 리사이징 및 JPEG 압축됩니다</span>
+                        <span class="text-xs text-slate-700 font-bold block">클릭하여 회원 체형·부위 사진 선택</span>
+                        <span class="text-[11px] text-slate-400 mt-1 block">업로드된 사진은 리포트 생성 시 체형 관찰 코멘트에 함께 반영됩니다</span>
                     </div>
                     <input type="file" accept="image/*" capture="environment" onchange="handleInstantPhoto(event)" class="absolute inset-0 opacity-0 cursor-pointer">
                 </div>
+                <p id="photoObservationHint" class="text-[11px] text-slate-500 mt-2">
+                    ※ 사진 각도·조명·옷차림에 따라 차이가 있을 수 있으며, 의료적 진단이 아닌 시각 관찰 참고용입니다.
+                </p>
                 <button type="button" id="removePhotoBtn" onclick="removeInstantPhoto()" class="w-full mt-2 py-1.5 bg-slate-100 border border-slate-200 text-slate-600 hover:bg-slate-200 rounded-xl text-xs font-semibold hidden">
                     사진 삭제 및 초기화
                 </button>
@@ -332,19 +353,19 @@
                     <input type="text" id="customPainInput" placeholder="예: 스쿼트 시 우측 고관절 찝힘, 만세할 때 어깨 통증" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
                 </div>
 
-                <button type="button" onclick="generateAiProtocol()" class="w-full mt-4 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i> 맞춤 리포트 및 증상별 테이핑 생성
+                <button type="button" onclick="generateAiProtocol()" class="w-full mt-4 py-3.5 bg-slate-950 hover:bg-slate-800 text-amber-300 border border-amber-400/30 text-sm font-black rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> 카테고리별 리포트 및 사진·테이핑 생성
                 </button>
             </div>
         </section>
 
-        <!-- RIGHT COLUMN (7 Cols) -->
+        <!-- RIGHT COLUMN (7 Cols): 카테고리별 분석 리포트 · 유튜브 시연 · 세션 저장 -->
         <section class="lg:col-span-7 space-y-6">
             <div id="reportBox" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-4">
                     <div>
                         <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                            <i data-lucide="file-text" class="w-5 h-5 text-emerald-600"></i> [맞춤 컨디셔닝 리포트 · 시연 영상 · 증상별 테이핑]
+                            <i data-lucide="file-text" class="w-5 h-5 text-emerald-600"></i> [카테고리별 컨디셔닝 리포트 · 사진 관찰 · 테이핑 시연]
                         </h3>
                         <p id="reportGeneratedDate" class="text-xs font-bold text-emerald-700 mt-1"></p>
                     </div>
@@ -356,6 +377,21 @@
                             <i data-lucide="code" class="w-3.5 h-3.5"></i> HTML 복사
                         </button>
                     </div>
+                </div>
+
+                <!-- 카테고리별 요약 및 필터 바 -->
+                <div id="categorySummaryBar" class="mb-4 p-3.5 rounded-2xl bg-slate-950 text-white space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-amber-300">카테고리별 체크 요약 및 결과 보기</span>
+                        <div id="categoryFilterButtons" class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                            <button type="button" data-cat-filter="all" onclick="filterReportByCategory('all')" class="cat-filter-btn px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950">전체 보기</button>
+                            <button type="button" data-cat-filter="scapula" onclick="filterReportByCategory('scapula')" class="cat-filter-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700">상체/목</button>
+                            <button type="button" data-cat-filter="pelvis" onclick="filterReportByCategory('pelvis')" class="cat-filter-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700">골반/코어</button>
+                            <button type="button" data-cat-filter="ankle" onclick="filterReportByCategory('ankle')" class="cat-filter-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700">하지/발목</button>
+                            <button type="button" data-cat-filter="integrated" onclick="filterReportByCategory('integrated')" class="cat-filter-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700">통합동작</button>
+                        </div>
+                    </div>
+                    <div id="categorySummaryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
                 </div>
 
                 <!-- 시연 영상 링크 폴백 바 -->
@@ -373,12 +409,12 @@
             </div>
 
             <div id="reportPlaceholder" class="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-4 shadow-sm">
-                <div class="w-16 h-16 bg-emerald-50 border border-emerald-200 rounded-full flex items-center justify-center mx-auto text-emerald-600">
+                <div class="w-16 h-16 bg-amber-50 border border-amber-200 rounded-full flex items-center justify-center mx-auto text-amber-600">
                     <i data-lucide="layout-template" class="w-8 h-8"></i>
                 </div>
-                <h3 class="text-base font-bold text-slate-800">회원 맞춤 시각적 리포트 대기 중</h3>
+                <h3 class="text-base font-bold text-slate-800">카테고리별 맞춤 리포트 대기 중</h3>
                 <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                    40가지 검사 항목을 체크하고 <span class="text-emerald-700 font-bold">[맞춤 리포트 및 증상별 테이핑 생성]</span>을 누르면 선택한 증상과 부위에 맞는 테이핑 설명과 유튜브 시연 영상 링크가 생성됩니다.
+                    40가지 검사 항목 체크 및 체형 사진 업로드 후 <span class="text-slate-900 font-bold">[카테고리별 리포트 및 사진·테이핑 생성]</span>을 누르면 상체/목·골반/코어·하지/발목·통합동작별 결과와 증상 맞춤 테이핑·유튜브 시연 링크가 생성됩니다.
                 </p>
             </div>
 
@@ -565,6 +601,13 @@
         }
 
         const ALL_REGIONS = ['scapula', 'pelvis', 'ankle', 'integrated'];
+        const REGION_SHORT_LABELS = {
+            scapula: '상체/목',
+            pelvis: '골반/코어',
+            ankle: '하지/발목',
+            integrated: '통합동작'
+        };
+
         const evaluationData = {
             scapula: {
                 title: "상체 및 목 통증/기능 평가 (10가지)",
@@ -628,12 +671,11 @@
             }
         };
 
-        // 증상/부위별 분석 및 검증된 유튜브 시연 영상 매핑
         const SYMPTOM_TAPING_MAP = {
             s1: {
                 tag: '목·어깨 위쪽 뭉침 맞춤',
                 title: '상부승모근·라운드숄더 보조 테이핑',
-                analysis: '목 옆~어깨 꼭대기 라인에 과도한 긴장이 쌓인 패턴으로, 둥근어깨 정렬과 함께 목·어깨 부담을 덜어주는 테이핑 시연을 참고할 수 있습니다.',
+                analysis: '목 옆~어깨 꼭대기 라인에 긴장이 쌓인 패턴으로, 어깨 정렬과 함께 목·어깨 부담을 덜어주는 시연 영상을 참고할 수 있습니다.',
                 area: '목 옆쪽 시작점 ~ 어깨 꼭대기·견갑 상부 라인',
                 tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~20% (가볍게 밀착)',
                 tip: '피부가 당겨지지 않도록 약하게 붙이고, 팔·손 저림이 생기면 바로 떼어내세요.',
@@ -673,7 +715,7 @@
             s9: {
                 tag: '날개뼈 사이 쑤심 맞춤',
                 title: '날개뼈 후인(모으기) 및 안쪽 통증 테이핑',
-                analysis: '양쪽 날개뼈 사이가 쑤실 때는 날개뼈를 모아주는 능형근·견갑 후인 움직임 보조 시연 영상이 적합합니다.',
+                analysis: '양쪽 날개뼈 사이가 쑤실 때는 날개뼈를 모아주는 견갑 후인 움직임 보조 시연 영상이 적합합니다.',
                 area: '날개뼈 안쪽 ~ 척추 사이 라인',
                 tensionDesc: '시작점 텐션 없이 고정 / 지지 텐션 15~25%',
                 tip: '날개뼈가 바깥으로 벌어지지 않도록 가볍게 지지하되 숨쉬기 편한 정도로 붙이세요.',
@@ -707,7 +749,7 @@
                 area: '종아리 뒤쪽 ~ 아킬레스/발목 라인',
                 tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~25%',
                 tip: '뒤꿈치가 들리지 않는 범위 내에서 가볍게 밀착해 주세요.',
-                youtubeTitle: '발목 종아리 스트레칭 및 테이핑 방법',
+                youtubeTitle: '종아리 발목 테이핑 방법 영상 보기',
                 youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('종아리 발목 테이핑 방법')}`
             }
         };
@@ -914,7 +956,7 @@
                 }
             } else {
                 headerBtnText.innerText = '라이센스 인증';
-                headerBtn.className = 'px-3 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition';
+                headerBtn.className = 'px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition';
                 badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30';
                 badge.innerText = '미인증';
                 statusText.innerText = res.reason;
@@ -1051,6 +1093,7 @@
             document.getElementById('reportBox').classList.add('hidden');
             document.getElementById('reportPlaceholder').classList.remove('hidden');
             document.getElementById('reportContent').innerHTML = '';
+            document.getElementById('categorySummaryCards').innerHTML = '';
             document.getElementById('fallbackVideoLinksList').innerHTML = '';
             lastRawHtmlReport = '';
             document.getElementById('vasBefore').value = '';
@@ -1078,6 +1121,63 @@
                 });
             });
             return ids;
+        }
+
+        function getGroupedCheckedItems() {
+            const grouped = {
+                scapula: [],
+                pelvis: [],
+                ankle: [],
+                integrated: []
+            };
+            ALL_REGIONS.forEach(reg => {
+                evaluationData[reg].questions.forEach(q => {
+                    const el = document.getElementById(q.id);
+                    if (el && el.checked) {
+                        grouped[reg].push(q);
+                    }
+                });
+            });
+            return grouped;
+        }
+
+        function renderCategorySummaryCards(grouped) {
+            const cardsEl = document.getElementById('categorySummaryCards');
+            if (!cardsEl) return;
+            cardsEl.innerHTML = ALL_REGIONS.map(reg => {
+                const list = grouped[reg] || [];
+                const previewText = list.length > 0
+                    ? list.slice(0, 2).map(i => i.name).join(', ') + (list.length > 2 ? ` 외 ${list.length - 2}건` : '')
+                    : '선택 항목 없음';
+                return `
+                    <button type="button" onclick="filterReportByCategory('${reg}')"
+                        class="text-left p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 transition space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-extrabold text-amber-300">${REGION_SHORT_LABELS[reg]}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">${list.length}건</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 truncate">${previewText}</p>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function filterReportByCategory(targetCat) {
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-cat-filter') === targetCat;
+                btn.className = isActive
+                    ? 'cat-filter-btn px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950'
+                    : 'cat-filter-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700';
+            });
+
+            document.querySelectorAll('.category-panel').forEach(panel => {
+                const panelCat = panel.getAttribute('data-category');
+                if (targetCat === 'all' || panelCat === targetCat) {
+                    panel.classList.remove('is-hidden-cat');
+                } else {
+                    panel.classList.add('is-hidden-cat');
+                }
+            });
         }
 
         function updateCheckedCountBadge() {
@@ -1194,6 +1294,8 @@
                 preview.classList.remove('hidden');
                 document.getElementById('photoPlaceholder').classList.add('hidden');
                 document.getElementById('removePhotoBtn').classList.remove('hidden');
+                document.getElementById('photoObservationHint').innerHTML =
+                    '<span class="text-emerald-700 font-bold">✓ 사진 준비 완료:</span> 리포트 생성 시 시각 관찰 코멘트가 함께 출력됩니다.';
             } catch (err) {
                 alert('이미지 처리 중 오류가 발생했습니다.');
             }
@@ -1205,6 +1307,8 @@
             document.getElementById('instantPhotoPreview').classList.add('hidden');
             document.getElementById('photoPlaceholder').classList.remove('hidden');
             document.getElementById('removePhotoBtn').classList.add('hidden');
+            document.getElementById('photoObservationHint').innerText =
+                '※ 사진 각도·조명·옷차림에 따라 차이가 있을 수 있으며, 의료적 진단이 아닌 시각 관찰 참고용입니다.';
         }
 
         function extractModelHtml(rawText) {
@@ -1233,6 +1337,32 @@
             }).join('');
         }
 
+        function buildCategoryPanelsFallbackHtml(grouped, customPain, hasPhoto) {
+            return ALL_REGIONS.map(reg => {
+                const items = grouped[reg] || [];
+                const title = evaluationData[reg].title;
+                const badgeText = items.length > 0 ? `체크 ${items.length}건` : '선택 없음';
+                const itemListHtml = items.length > 0
+                    ? `<ul class="list-disc pl-5 space-y-1 text-slate-700">${items.map(q => `<li><strong class="text-slate-900">${q.name}</strong> — ${q.label}</li>`).join('')}</ul>`
+                    : `<p class="text-slate-500">이 카테고리에서 체크된 증상이 없습니다.</p>`;
+
+                const extraNote = (reg === 'scapula' && (customPain || hasPhoto))
+                    ? `<p class="mt-2 pt-2 border-t border-slate-200 text-[11px] text-slate-600">참고 메모: ${customPain ? `특이사항("${customPain}")` : ''}${customPain && hasPhoto ? ' · ' : ''}${hasPhoto ? '업로드된 사진의 시각 관찰 내용은 위 AI 분석 카드에 반영되었습니다.' : ''}</p>`
+                    : '';
+
+                return `
+                    <div class="category-panel p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2" data-category="${reg}">
+                        <div class="flex items-center justify-between gap-2">
+                            <h5 class="text-xs sm:text-sm font-extrabold text-slate-900">${title}</h5>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-700">${badgeText}</span>
+                        </div>
+                        ${itemListHtml}
+                        ${extraNote}
+                    </div>
+                `;
+            }).join('');
+        }
+
         async function generateAiProtocol() {
             const lic = getLicenseValidity();
             if (!lic.valid) {
@@ -1248,17 +1378,16 @@
                 return;
             }
 
+            const grouped = getGroupedCheckedItems();
             let evaluatedItems = [];
             let checkedNames = [];
             let checkedIds = [];
+
             ALL_REGIONS.forEach(reg => {
-                evaluationData[reg].questions.forEach(q => {
-                    const el = document.getElementById(q.id);
-                    if (el && el.checked) {
-                        evaluatedItems.push(`[${evaluationData[reg].title}] ${q.label} (${q.why})`);
-                        checkedNames.push(q.name);
-                        checkedIds.push(q.id);
-                    }
+                grouped[reg].forEach(q => {
+                    evaluatedItems.push(`[${REGION_SHORT_LABELS[reg]}] ${q.label} (${q.why})`);
+                    checkedNames.push(q.name);
+                    checkedIds.push(q.id);
                 });
             });
 
@@ -1269,6 +1398,7 @@
             }
 
             rebuildActiveTapingItems(checkedIds, currentRegion);
+            renderCategorySummaryCards(grouped);
 
             const currentDt = getCurrentKoreanDateTime();
             const dateHeaderEl = document.getElementById('reportGeneratedDate');
@@ -1283,20 +1413,29 @@
             reportPlaceholder.classList.add('hidden');
             reportBox.classList.remove('hidden');
             renderFallbackVideoLinks(checkedNames, customPain);
-            reportContent.innerHTML = `<div class="text-center py-12"><i data-lucide="loader" class="w-8 h-8 animate-spin text-emerald-600 mx-auto mb-3"></i><p class="text-xs text-slate-500 font-bold">선택하신 증상에 맞춘 쉬운 운동 가이드와 맞춤형 테이핑 리포트를 생성 중입니다...</p></div>`;
+            reportContent.innerHTML = `<div class="text-center py-12"><i data-lucide="loader" class="w-8 h-8 animate-spin text-emerald-600 mx-auto mb-3"></i><p class="text-xs text-slate-500 font-bold">사진 관찰과 카테고리별 맞춤 운동·테이핑 리포트를 생성 중입니다...</p></div>`;
             lucide.createIcons();
 
+            const photoInstruction = instantBase64Photo
+                ? '첨부된 체형 또는 부위 사진을 꼼꼼히 살펴보고, 사진에서 육안으로 확인되는 좌우 높이 차이·머리 위치·어깨 말림·골반/무릎 정렬 등의 시각적 특징을 [사진 체형 관찰 요약] 박스에 정리하십시오. 단, 촬영 각도·옷차림에 따른 차이가 있을 수 있으며 의학적 진단이 아닌 코칭 참고용 시각 관찰임을 반드시 명시하십시오.'
+                : '체형 사진이 첨부되지 않았으므로 체크된 항목과 특이사항 중심으로 분석하십시오.';
+
             const promptText = [
-                '당신은 리햅프로(Rehab Pro)의 수석 운동 컨디셔닝 코치입니다.',
+                '당신은 프리미엄 컨디셔닝 센터 리햅프로(Rehab Pro)의 수석 코치입니다.',
                 `오늘 날짜는 반드시 "${currentDt.full}"입니다. 리포트 상단과 본문에 다른 연도나 과거 날짜를 절대 적지 말고 반드시 "${currentDt.dateOnly}" 기준으로 작성하십시오.`,
-                '회원이 체크한 증상과 부위에만 집중하여 일반 회원도 집에서 혼자 바로 따라 할 수 있을 만큼 쉽고 아주 상세한 한국어 HTML 카드 리포트를 작성하십시오.',
-                '[선택된 증상 및 부위]',
-                evaluatedItems.length > 0 ? evaluatedItems.join('\n') : '선택 항목 없음',
+                photoInstruction,
+                '회원이 체크한 증상을 [상체/목], [골반/코어], [하지/발목], [통합동작] 4개 카테고리별로 나누어 이해하기 쉬운 한국어 HTML 카드 리포트로 작성하십시오.',
+                '각 카테고리 섹션에는 반드시 class="category-panel"과 data-category="scapula|pelvis|ankle|integrated" 속성을 부여하여 탭 필터링이 작동하게 하십시오.',
+                '[카테고리별 선택 증상]',
+                `상체/목: ${grouped.scapula.map(q => q.label).join(', ') || '없음'}`,
+                `골반/코어: ${grouped.pelvis.map(q => q.label).join(', ') || '없음'}`,
+                `하지/발목: ${grouped.ankle.map(q => q.label).join(', ') || '없음'}`,
+                `통합동작: ${grouped.integrated.map(q => q.label).join(', ') || '없음'}`,
                 '[추가 통증/동작 특이사항]',
                 customPain || '특이사항 없음',
                 '[작성 규칙]',
                 '1. 어려운 영어·의학 용어 대신 일상에서 바로 이해되는 쉬운 말로 풀어서 설명하십시오.',
-                '2. 선택된 증상과 관련된 4단계 운동(1. 뭉친 곳 풀기, 2. 뻣뻣한 곳 늘리기, 3. 약한 속근육 깨우기, 4. 바른 자세 움직임 익히기)을 준비물·시작 자세, 동작 순서, 호흡·속도, 느껴야 할 자극과 멈춰야 할 신호, 횟수·세트 및 YouTube 검색 링크로 구체적으로 작성하십시오.',
+                '2. 각 카테고리 또는 주요 증상별 맞춤 운동(준비물·시작 자세, 순서, 호흡·속도, 느낄 자극과 멈출 신호, 횟수·세트)을 구체적으로 안내하십시오.',
                 '3. 진단, 처방, 치료 대신 체형 패턴 분석, 맞춤 운동 가이드, 움직임 개선, 지지 보조 표현을 쓰십시오.',
                 '4. 출력은 HTML 카드 마크업으로 작성하십시오.'
             ].join('\n');
@@ -1322,11 +1461,17 @@
                 const parsedHtml = extractModelHtml(rawText);
                 const dateBannerHtml = `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span class="font-extrabold text-emerald-900">📅 평가 및 리포트 생성 시점: ${currentDt.full}</span>
-                    <span class="text-[11px] font-bold text-emerald-700">선택 증상·부위 맞춤형 가이드</span>
+                    <span class="text-[11px] font-bold text-emerald-700">${instantBase64Photo ? '사진 관찰 반영됨 · ' : ''}카테고리별 가이드</span>
                 </div>`;
-                const finalHtml = dateBannerHtml + parsedHtml + buildTargetedTapingSectionHtml();
+                const hasCategoryPanels = /class=["'][^"']*category-panel/i.test(parsedHtml);
+                const categorySectionHtml = hasCategoryPanels
+                    ? parsedHtml
+                    : `${parsedHtml}<div class="space-y-3 mt-4">${buildCategoryPanelsFallbackHtml(grouped, customPain, Boolean(instantBase64Photo))}</div>`;
+
+                const finalHtml = dateBannerHtml + categorySectionHtml + buildTargetedTapingSectionHtml();
                 reportContent.innerHTML = finalHtml;
                 lastRawHtmlReport = finalHtml;
+                filterReportByCategory('all');
                 lucide.createIcons();
             } catch (err) {
                 reportContent.innerHTML = `<p class="text-rose-500 font-bold">AI 호출 실패: ${err.message}</p>`;
