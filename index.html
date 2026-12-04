@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>리햅프로 (Rehab Pro) - 프리미엄 임상 해부학 컨디셔닝 에이전트 v7.2</title>
+    <title>리햅프로 (Rehab Pro) - 프리미엄 임상 해부학 컨디셔닝 에이전트 v7.3</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -77,7 +77,7 @@
                 <div>
                     <div class="text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
                         REHAB PRO
-                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35 font-semibold">ATELIER v7.2</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35 font-semibold">ATELIER v7.3</span>
                     </div>
                     <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Clinical Kinesiology & Conditioning Intelligence</p>
                 </div>
@@ -100,7 +100,7 @@
         </div>
     </header>
 
-    <!-- VIEW 1: 프리미엄 랜딩 페이지 -->
+    <!-- VIEW 1: 랜딩 페이지 -->
     <div id="landingView" class="flex-1">
         <section class="rehab-hero-bg text-white border-b border-slate-800">
             <div class="rehab-grid-overlay absolute inset-0 pointer-events-none"></div>
@@ -109,7 +109,7 @@
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 text-xs font-bold tracking-wide">
                         <span class="w-2 h-2 rounded-full bg-amber-400 rehab-pulse-ring"></span>
-                        40가지 기능평가 · 3단 테이핑 가이드 · 유튜브 시연 · VAS 추이 그래프
+                        40가지 기능평가 · 전신 8대 부위 테이핑 · 유튜브 시연 · VAS 추이 그래프
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight text-white">
@@ -118,13 +118,13 @@
                     </h1>
 
                     <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-                        회원의 40가지 기능평가와 체형·부위 사진을 바탕으로 <strong class="text-white">상체/목 · 골반/코어 · 하지/발목 · 통합동작</strong> 카테고리별 결과를 구조화하고, 3단계 테이핑 가이드와 유튜브 시연 영상, VAS 통증 추이 차트를 한 화면에서 제공합니다.
+                        회원의 40가지 기능평가와 체형·부위 사진을 바탕으로 <strong class="text-white">상체/목 · 골반/코어 · 하지/발목 · 통합동작</strong> 카테고리별 결과를 구조화하고, 전신 8대 부위별 3단계 테이핑 가이드와 유튜브 시연 영상, VAS 통증 추이 차트를 한 화면에서 제공합니다.
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
-                            <p class="text-[11px] font-bold text-amber-300">01 · 3-STEP TAPING</p>
-                            <p class="text-xs font-extrabold text-white mt-1">부위별 3단 테이핑 카드</p>
+                            <p class="text-[11px] font-bold text-amber-300">01 · 8-ZONE TAPING</p>
+                            <p class="text-xs font-extrabold text-white mt-1">전신 8부위 & 1·2·3단 사진</p>
                         </div>
                         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
                             <p class="text-[11px] font-bold text-emerald-300">02 · VIDEO & PHOTO</p>
@@ -268,10 +268,10 @@
         </section>
     </div>
 
-    <!-- VIEW 2: 태블릿 앱 스타일 워크스페이스 (좌측 사이드바 + 검사 + 3단 테이핑·유튜브·VAS 차트) -->
+    <!-- VIEW 2: 워크스페이스 -->
     <main id="workspaceView" class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 hidden">
 
-        <!-- LEFT SIDEBAR (2 Cols): 캡처 스타일 앱 메뉴 -->
+        <!-- LEFT SIDEBAR (2 Cols) -->
         <aside class="lg:col-span-2 bg-slate-950 text-slate-200 rounded-2xl p-3.5 shadow-md border border-slate-800 h-fit lg:sticky lg:top-20 space-y-1.5">
             <div class="px-2.5 py-2 border-b border-slate-800 mb-2 flex items-center justify-between">
                 <span class="text-xs font-black tracking-wide text-amber-300 flex items-center gap-1.5">
@@ -285,8 +285,8 @@
             <button type="button" onclick="jumpToSection('evalCardBox')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2 transition">
                 <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-amber-400"></i> 기능검사
             </button>
-            <button type="button" onclick="jumpToSection('tapingOverlaySection')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2 transition">
-                <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-400"></i> 맞춤 테이핑
+            <button type="button" onclick="jumpToSection('tapingSectionBox')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2 transition">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-400"></i> 전신 테이핑
             </button>
             <button type="button" onclick="jumpToSection('youtubeShowcaseBox')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2 transition">
                 <i data-lucide="youtube" class="w-3.5 h-3.5 text-rose-400"></i> 유튜브 시연
@@ -372,42 +372,45 @@
 
                 <div class="space-y-1.5 pt-2.5 border-t border-slate-200">
                     <label class="block text-[11px] font-semibold text-slate-500">추가 통증 부위 및 동작 특이사항</label>
-                    <input type="text" id="customPainInput" placeholder="예: 스쿼트 시 우측 고관절 찝힘, 만세할 때 어깨 통증" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
+                    <input type="text" id="customPainInput" placeholder="예: 스쿼트 시 우측 고관절 찝힘, 팔꿈치 바깥쪽 뻐근함" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
                 </div>
 
                 <button type="button" onclick="generateAiProtocol()" class="w-full mt-3.5 py-3 bg-slate-950 hover:bg-slate-800 text-amber-300 border border-amber-400/30 text-xs font-black rounded-xl shadow-md flex items-center justify-center gap-2 transition">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i> 카테고리별 리포트 및 3단 테이핑 생성
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> 카테고리별 리포트 및 부위별 테이핑 생성
                 </button>
             </div>
         </section>
 
-        <!-- RIGHT COLUMN (6 Cols): 3단 테이핑 카드 · 유튜브 시연 · 카테고리 리포트 · VAS 차트 -->
+        <!-- RIGHT COLUMN (6 Cols): 전신 8부위 테이핑 · 1/2/3단 개별 사진 · 유튜브 시연 · 카테고리 리포트 · VAS 차트 -->
         <section class="lg:col-span-6 space-y-5">
 
-            <!-- 맞춤형 3단 테이핑 안내 카드 (캡처 스타일 3열) -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <!-- 전신 8대 부위 맞춤형 테이핑 안내 -->
+            <div id="tapingSectionBox" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
                         <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                            <i data-lucide="layers" class="w-5 h-5 text-sky-600"></i> 맞춤형 테이핑 안내 (3단계 가이드)
+                            <i data-lucide="layers" class="w-5 h-5 text-sky-600"></i> 전신 부위별 테이핑 안내 (3단계 가이드)
                         </h2>
-                        <p class="text-[11px] text-slate-500 mt-0.5">선택 증상에 맞춰 단계별 카드가 바뀌며, 원하는 커스텀 사진도 바로 적용할 수 있습니다.</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">전신 8개 부위를 직접 선택하거나 40항목 검사에서 증상을 체크하면 해당 부위로 전환됩니다.</p>
                     </div>
-                    <label class="px-2.5 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl text-[11px] font-bold cursor-pointer transition">
-                        커스텀 테이핑 사진 적용
-                        <input type="file" accept="image/*" onchange="handleCustomTapingPhoto(event)" class="hidden">
-                    </label>
+                    <button type="button" onclick="clearBodyZoneSelection()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-[11px] font-bold transition">
+                        선택 해제
+                    </button>
                 </div>
 
+                <!-- 전신 8대 부위 선택 버튼 -->
+                <div id="bodyZoneButtonsBar" class="flex flex-wrap gap-1.5"></div>
+
+                <!-- 동적 테이핑 영역 (미선택 대기상태 또는 선택 부위 3단 카드 + 1/2/3단계 개별 이미지 슬롯) -->
                 <div id="tapingOverlaySection"></div>
 
-                <!-- 유튜브 시연 영상 리스트 (캡처 스타일) -->
+                <!-- 유튜브 시연 영상 리스트 -->
                 <div id="youtubeShowcaseBox" class="pt-3 border-t border-slate-100 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
                             <i data-lucide="youtube" class="w-4 h-4 text-rose-600"></i> 유튜브 시연 영상
                         </h3>
-                        <span class="text-[10px] text-slate-400 font-semibold">클릭 시 유튜브 시연 연결</span>
+                        <span id="youtubeContextBadge" class="text-[10px] text-slate-400 font-semibold">부위 선택 시 맞춤 영상 연동</span>
                     </div>
                     <div id="youtubeShowcaseList" class="space-y-2"></div>
                 </div>
@@ -454,10 +457,10 @@
 
             <div id="reportPlaceholder" class="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-2 shadow-sm">
                 <p class="text-xs font-bold text-slate-700">카테고리별 상세 운동 리포트 대기 중</p>
-                <p class="text-[11px] text-slate-500">증상 체크 또는 사진 업로드 후 [카테고리별 리포트 및 3단 테이핑 생성]을 누르면 맞춤형 운동 분석 카드가 아래에 추가됩니다.</p>
+                <p class="text-[11px] text-slate-500">증상 체크 또는 사진 업로드 후 [카테고리별 리포트 및 부위별 테이핑 생성]을 누르면 맞춤형 운동 분석 카드가 아래에 추가됩니다.</p>
             </div>
 
-            <!-- VAS 통증 점수 기록 차트 & 세션 마감 저장 (캡처 스타일 우측 하단) -->
+            <!-- VAS 통증 점수 기록 차트 & 세션 마감 저장 -->
             <div id="vasChartCardBox" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
@@ -719,177 +722,288 @@
             }
         };
 
-        const SYMPTOM_TAPING_MAP = {
-            s1: {
-                tag: '목·어깨 위쪽 뭉침 맞춤',
-                title: '상부승모근·라운드숄더 보조 테이핑',
-                zoneBadge: '목·어깨 라인',
-                duration: '0:50',
-                analysis: '목 옆~어깨 꼭대기 라인에 긴장이 쌓인 패턴으로, 어깨 정렬과 함께 목·어깨 부담을 덜어주는 시연 영상을 참고할 수 있습니다.',
+        /* 전신 8대 부위 정의 */
+        const BODY_ZONES = [
+            {
+                id: 'neck_trapezius',
+                label: '목·승모',
+                title: '목·상부승모근 정렬 보조 테이핑',
+                summary: '목 옆~어깨 꼭대기 라인 긴장을 완화하며 고개·어깨 정렬을 가볍게 보조합니다.',
                 steps: [
-                    { stepNo: 1, label: '시작점 고정', desc: '어깨 상부 시작점을 텐션 없이 가볍게 밀착합니다.' },
-                    { stepNo: 2, label: '라인 적용', desc: '목 옆·승모 라인을 따라 15~20% 텐션으로 연결합니다.' },
-                    { stepNo: 3, label: '끝단 마무리', desc: '끝부분 텐션을 빼고 문질러 들뜸 없이 고정합니다.' }
+                    { stepNo: 1, label: '어깨 기준점 고정', desc: '어깨 상단 시작점을 텐션 0%로 가볍게 부착합니다.' },
+                    { stepNo: 2, label: '승모 라인 적용', desc: '목 옆·승모 라인을 따라 15~20% 텐션을 줍니다.' },
+                    { stepNo: 3, label: '끝단 밀착 마무리', desc: '상단 끝부분은 텐션 없이 눌러 들뜸을 막습니다.' }
                 ],
-                youtubeTitle: '거북목 / 일자목 / 굽은등 / 둥근어깨 / 라운드숄더 교정 테이핑',
-                youtubeSubtitle: '어깨 정렬 및 목·승모 부담 완화 시연',
-                youtubeUrl: 'https://www.youtube.com/watch?v=rEByyfHJDas'
+                videos: [
+                    { title: '거북목 / 일자목 / 굽은등 / 둥근어깨 / 라운드숄더 교정 테이핑', subtitle: '목·어깨 정렬 보조 시연', duration: '0:50', url: 'https://www.youtube.com/watch?v=rEByyfHJDas' },
+                    { title: '목 옆·승모근 긴장 완화 테이핑 방법', subtitle: '목 움직임 보조 영상 검색', duration: '0:42', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('승모근 목 테이핑 방법')}` }
+                ]
             },
-            s3: {
-                tag: '굽은 어깨·앞어깨 찝힘 맞춤',
-                title: '라운드숄더·날개뼈·어깨 정렬 테이핑',
-                zoneBadge: '어깨·날개뼈',
-                duration: '0:42',
-                analysis: '어깨가 앞으로 말리며 앞쪽이 찝히는 패턴으로, 날개뼈와 어깨 정렬을 보조하는 테이핑 시연 영상을 참고할 수 있습니다.',
+            {
+                id: 'shoulder',
+                label: '어깨',
+                title: '어깨 관절·삼각근/견갑 라인 테이핑',
+                summary: '팔을 들거나 앞으로 말릴 때 어깨 주변 움직임과 정렬을 부드럽게 돕습니다.',
                 steps: [
-                    { stepNo: 1, label: '기준점 고정', desc: '어깨 전면 기준점을 텐션 0%로 가볍게 붙입니다.' },
-                    { stepNo: 2, label: '정렬 가이드', desc: '날개뼈·어깨 라인을 따라 20~30% 텐션을 줍니다.' },
-                    { stepNo: 3, label: '마무리 고정', desc: '끝단 3~4cm는 텐션 없이 편한 자세로 마무리합니다.' }
+                    { stepNo: 1, label: '시작점 고정', desc: '팔 외측 또는 전면 기준점을 텐션 없이 고정합니다.' },
+                    { stepNo: 2, label: '어깨 라인 감싸기', desc: '어깨 관절 라인을 따라 15~25% 텐션을 적용합니다.' },
+                    { stepNo: 3, label: '끝단 마무리', desc: '끝단 3~4cm는 텐션 없이 편하게 밀착합니다.' }
                 ],
-                youtubeTitle: '라운드숄더로 인한 날개뼈, 어깨 통증에 효과적인 테이핑 방법',
-                youtubeSubtitle: '견갑 정렬 및 앞어깨 부담 보조 시연',
-                youtubeUrl: 'https://www.youtube.com/watch?v=If_L5PNtH8A'
+                videos: [
+                    { title: '라운드숄더로 인한 날개뼈, 어깨 통증에 효과적인 테이핑 방법', subtitle: '견갑·어깨 정렬 시연', duration: '0:35', url: 'https://www.youtube.com/watch?v=If_L5PNtH8A' },
+                    { title: '어깨에 통증이 있고 습관성 탈골이 있다면 어깨 테이핑 따라 해보세요', subtitle: '어깨 지지 테이핑 시연', duration: '0:48', url: 'https://www.youtube.com/watch?v=Mlj3iHsU7ZE' }
+                ]
             },
-            s6: {
-                tag: '등 가운데 뻐근함·회전 부족 맞춤',
-                title: '등 신전·척추 기립 라인 테이핑',
-                zoneBadge: '흉추·등 라인',
-                duration: '0:35',
-                analysis: '등 가운데 신전과 회전 움직임이 뻣뻣할 때 등 근육 라인을 따라 지지하는 시연 영상을 참고할 수 있습니다.',
+            {
+                id: 'elbow_wrist',
+                label: '팔꿈치·손목',
+                title: '팔꿈치·전완/손목 지지 테이핑',
+                summary: '손목 꺾임이나 팔꿈치 바깥·안쪽 반복 부하가 있을 때 전완 라인을 지지합니다.',
                 steps: [
-                    { stepNo: 1, label: '하단 고정', desc: '등 하단 기준점을 당김 없이 먼저 부착합니다.' },
-                    { stepNo: 2, label: '척추 라인', desc: '등 가운데 라인을 따라 15~25% 텐션을 적용합니다.' },
-                    { stepNo: 3, label: '상단 밀착', desc: '상단 끝부분은 텐션 없이 가볍게 눌러 마감합니다.' }
+                    { stepNo: 1, label: '손목/전완 고정', desc: '손목 또는 전완 기준점을 텐션 0%로 부착합니다.' },
+                    { stepNo: 2, label: '전완 라인 적용', desc: '팔꿈치 방향을 따라 15~20% 텐션을 가볍게 줍니다.' },
+                    { stepNo: 3, label: '끝단 고정', desc: '팔꿈치 근처 끝부분은 텐션 없이 가볍게 눌러줍니다.' }
                 ],
-                youtubeTitle: 'Back Extension(등 신전 테이핑)',
-                youtubeSubtitle: '등 가운데 뻣뻣함 완화 및 지지 시연',
-                youtubeUrl: 'https://www.youtube.com/watch?v=EhpxrnlzvCc'
+                videos: [
+                    { title: '팔꿈치 테니스엘보 골프엘보 테이핑 방법', subtitle: '전완·팔꿈치 지지 시연 검색', duration: '0:45', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('팔꿈치 손목 테이핑 방법')}` },
+                    { title: '손목 보호 테이핑 부착 순서', subtitle: '손목 관절 지지 영상 검색', duration: '0:38', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('손목 테이핑 방법')}` }
+                ]
             },
-            s9: {
-                tag: '날개뼈 사이 쑤심 맞춤',
-                title: '날개뼈 후인(모으기) 및 안쪽 통증 테이핑',
-                zoneBadge: '날개뼈 사이',
-                duration: '0:48',
-                analysis: '양쪽 날개뼈 사이가 쑤실 때는 날개뼈를 모아주는 견갑 후인 움직임 보조 시연 영상이 적합합니다.',
+            {
+                id: 'thoracic_back',
+                label: '등·흉추',
+                title: '등·흉추 신전 및 날개뼈 라인 테이핑',
+                summary: '등 가운데 뻣뻣함이나 날개뼈 사이 뻐근함이 있을 때 흉추 라인을 보조합니다.',
                 steps: [
-                    { stepNo: 1, label: '견갑 고정', desc: '날개뼈 내측 시작점을 텐션 없이 밀착합니다.' },
-                    { stepNo: 2, label: '후인 보조', desc: '척추 방향을 향해 15~25% 텐션을 가볍게 줍니다.' },
-                    { stepNo: 3, label: '호흡 확인', desc: '깊게 숨을 쉬어 답답함이 없는지 확인 후 마감합니다.' }
+                    { stepNo: 1, label: '하단 기준점 고정', desc: '등 하단 기준점을 당김 없이 먼저 부착합니다.' },
+                    { stepNo: 2, label: '흉추 라인 적용', desc: '등 가운데 라인을 따라 15~25% 텐션을 적용합니다.' },
+                    { stepNo: 3, label: '상단 밀착 마감', desc: '상단 끝부분은 텐션 없이 가볍게 눌러 마감합니다.' }
                 ],
-                youtubeTitle: 'Scapular Retraction(견갑골 후인 테이핑)',
-                youtubeSubtitle: '날개뼈 모으기 및 중심 지지 시연',
-                youtubeUrl: 'https://www.youtube.com/watch?v=Ej-eiUJPv9s'
+                videos: [
+                    { title: 'Back Extension(등 신전 테이핑)', subtitle: '흉추·등 라인 안정화 시연', duration: '0:28', url: 'https://www.youtube.com/watch?v=EhpxrnlzvCc' },
+                    { title: 'Scapular Retraction(견갑골 후인 테이핑)', subtitle: '날개뼈 모으기 시연', duration: '0:36', url: 'https://www.youtube.com/watch?v=Ej-eiUJPv9s' }
+                ]
             },
-            a7: {
-                tag: '무릎 앞쪽 뻐근함 맞춤',
-                title: '슬개골·무릎 주변 지지 테이핑',
-                zoneBadge: '무릎 관절',
-                duration: '0:50',
-                analysis: '무릎 앞쪽이나 주변이 뻐근할 때 무릎 궤적과 주변 지지 감각을 보조하는 테이핑 가이드를 참고할 수 있습니다.',
+            {
+                id: 'lumbar_pelvis',
+                label: '허리·골반',
+                title: '허리·골반 주변 안정화 보조 테이핑',
+                summary: '허리 주변 긴장이나 골반 기울기·엉치 뻐근함을 느낄 때 자세 인지를 돕습니다.',
                 steps: [
-                    { stepNo: 1, label: '하단 고정', desc: '무릎 아래 정강이 시작점을 텐션 없이 고정합니다.' },
-                    { stepNo: 2, label: '무릎 감싸기', desc: '무릎 양옆 라인을 따라 15~25% 텐션으로 감쌉니다.' },
-                    { stepNo: 3, label: '가동 확인', desc: '무릎을 살짝 굽혔다 펴며 조임이 없는지 확인합니다.' }
+                    { stepNo: 1, label: '중앙 기준점 고정', desc: '허리 또는 골반 기준점을 텐션 없이 고정합니다.' },
+                    { stepNo: 2, label: '좌우/사선 라인', desc: '근육 결을 따라 15~25% 텐션을 부드럽게 줍니다.' },
+                    { stepNo: 3, label: '끝단 마무리', desc: '양쪽 끝부분은 텐션 없이 편안히 마무리합니다.' }
                 ],
-                youtubeTitle: '어깨에 통증이 있고 습관성 탈골이 있다면 어깨 테이핑 따라 해보세요',
-                youtubeSubtitle: '관절 지지 및 테이핑 적용 포인트 시연',
-                youtubeUrl: 'https://www.youtube.com/watch?v=Mlj3iHsU7ZE'
+                videos: [
+                    { title: '허리 골반 테이핑 방법 시연', subtitle: '요추·골반 지지 영상 검색', duration: '0:44', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('허리 골반 테이핑 방법')}` }
+                ]
             },
-            a1: {
-                tag: '종아리 뻣뻣함·발목 접힘 맞춤',
-                title: '하퇴·발목 가동성 및 정렬 보조 테이핑',
-                zoneBadge: '발목·종아리',
-                duration: '0:40',
-                analysis: '종아리·발목 뒤쪽이 당겨 뒤꿈치가 들릴 때는 발목 움직임과 하퇴 정렬을 함께 살펴보는 것이 좋습니다.',
+            {
+                id: 'hip_thigh',
+                label: '고관절·허벅지',
+                title: '고관절·허벅지 앞/뒤/옆 라인 테이핑',
+                summary: '스쿼트·런지나 보행 시 고관절·허벅지 라인의 긴장과 당김을 보조합니다.',
                 steps: [
-                    { stepNo: 1, label: '발뒤꿈치 고정', desc: '발뒤꿈치 하단 기준점을 텐션 없이 고정합니다.' },
-                    { stepNo: 2, label: '하퇴 라인', desc: '종아리 라인을 따라 15~25% 텐션을 이어갑니다.' },
-                    { stepNo: 3, label: '발목 테스트', desc: '발목 접힘 시 당김이 과하지 않은지 확인 후 마감합니다.' }
+                    { stepNo: 1, label: '시작점 고정', desc: '허벅지 상단 또는 하단 기준점을 텐션 0%로 붙입니다.' },
+                    { stepNo: 2, label: '근육 라인 적용', desc: '허벅지 라인을 따라 15~25% 텐션을 이어갑니다.' },
+                    { stepNo: 3, label: '끝단 고정', desc: '끝부분은 텐션 없이 밀착해 말림을 방지합니다.' }
                 ],
-                youtubeTitle: '종아리 발목 테이핑 방법 영상 보기',
-                youtubeSubtitle: '발목·종아리 부담 완화 시연 검색',
-                youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('종아리 발목 테이핑 방법')}`
+                videos: [
+                    { title: '허벅지 고관절 테이핑 방법', subtitle: '대퇴·고관절 보조 영상 검색', duration: '0:41', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('허벅지 고관절 테이핑 방법')}` }
+                ]
+            },
+            {
+                id: 'knee',
+                label: '무릎',
+                title: '무릎 관절·슬개골 주변 지지 테이핑',
+                summary: '앉았다 일어서거나 계단을 오르내릴 때 무릎 주변 지지와 궤적 인지를 돕습니다.',
+                steps: [
+                    { stepNo: 1, label: '하단 고정', desc: '무릎 아래 정강이 시작점을 텐션 0%로 고정합니다.' },
+                    { stepNo: 2, label: '슬개골 감싸기', desc: '무릎 양옆 라인을 따라 15~25% 텐션으로 감쌉니다.' },
+                    { stepNo: 3, label: '끝단 마무리', desc: '상단 끝부분은 텐션 없이 굽힌 상태에서 마감합니다.' }
+                ],
+                videos: [
+                    { title: '무릎 통증 테이핑 붙이는 법', subtitle: '무릎 관절 지지 영상 검색', duration: '0:46', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('무릎 테이핑 방법')}` }
+                ]
+            },
+            {
+                id: 'ankle_foot',
+                label: '발목·발바닥',
+                title: '발목·아킬레스/발바닥 지지 테이핑',
+                summary: '발목 접질림 불안이나 발바닥·종아리 당김이 있을 때 발목 안정감을 보조합니다.',
+                steps: [
+                    { stepNo: 1, label: '발바닥/뒤꿈치 고정', desc: '발바닥 또는 뒤꿈치 기준점을 텐션 0%로 고정합니다.' },
+                    { stepNo: 2, label: '발목·하퇴 라인', desc: '복사뼈와 하퇴 라인을 따라 15~25% 텐션을 줍니다.' },
+                    { stepNo: 3, label: '끝단 마무리', desc: '상단 끝부분은 텐션 없이 가볍게 눌러 마감합니다.' }
+                ],
+                videos: [
+                    { title: '발목 접질림 발바닥 테이핑 방법', subtitle: '발목·족저 지지 영상 검색', duration: '0:39', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('발목 발바닥 테이핑 방법')}` }
+                ]
             }
+        ];
+
+        const SYMPTOM_TO_ZONE = {
+            s1: 'neck_trapezius', s2: 'neck_trapezius', s7: 'neck_trapezius', i4: 'neck_trapezius', i5: 'neck_trapezius',
+            s3: 'shoulder', s4: 'shoulder', s5: 'shoulder', s8: 'shoulder', s10: 'shoulder', i1: 'shoulder', i9: 'shoulder', i10: 'shoulder',
+            s6: 'thoracic_back', s9: 'thoracic_back',
+            p1: 'lumbar_pelvis', p2: 'lumbar_pelvis', p3: 'lumbar_pelvis', p8: 'lumbar_pelvis', p10: 'lumbar_pelvis', i2: 'lumbar_pelvis', i7: 'lumbar_pelvis',
+            p4: 'hip_thigh', p5: 'hip_thigh', p6: 'hip_thigh', p7: 'hip_thigh', p9: 'hip_thigh', i3: 'hip_thigh', i6: 'hip_thigh', i8: 'hip_thigh',
+            a7: 'knee', a8: 'knee',
+            a1: 'ankle_foot', a2: 'ankle_foot', a3: 'ankle_foot', a4: 'ankle_foot', a5: 'ankle_foot', a6: 'ankle_foot', a9: 'ankle_foot', a10: 'ankle_foot'
         };
 
-        let activeTapingItem = { ...SYMPTOM_TAPING_MAP.s6 };
-        let customTapingPhotoUrl = null;
+        /* 초기 상태는 null(고정 표시 없음) */
+        let selectedBodyZoneId = null;
+        /* 부위별 · 단계별 개별 커스텀 이미지 맵: { [zoneId]: { 1: dataUrl, 2: dataUrl, 3: dataUrl } } */
+        let zoneStepCustomPhotos = {};
 
-        function getDefaultStepIllustrationSvg(stepNo, zoneBadge) {
-            const isKnee = /무릎/.test(zoneBadge);
-            const isAnkle = /발목|종아리/.test(zoneBadge);
-            const accent = stepNo === 1 ? '#0284c7' : (stepNo === 2 ? '#059669' : '#d97706');
-            if (isKnee) {
-                return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
-                    <path d="M72 15 L66 62 L78 106" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round" fill="none"/>
-                    <circle cx="72" cy="62" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-                    <path d="M58 54 Q72 44 86 54" stroke="${accent}" stroke-width="7" stroke-linecap="round" fill="none"/>
-                    <path d="M58 70 Q72 80 86 70" stroke="${accent}" stroke-width="7" stroke-linecap="round" fill="none"/>
-                </svg>`;
-            }
-            if (isAnkle) {
-                return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
-                    <path d="M78 16 L78 82 L124 94" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <path d="M68 62 L88 86 L108 92" stroke="${accent}" stroke-width="7" stroke-linecap="round" fill="none"/>
-                </svg>`;
-            }
-            return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
-                <circle cx="90" cy="28" r="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-                <path d="M44 66 Q90 42 136 66 L128 106 L52 106 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
-                <path d="M66 44 Q90 56 114 44" stroke="${accent}" stroke-width="7" stroke-linecap="round" fill="none"/>
-            </svg>`;
+        function getZoneById(zoneId) {
+            return BODY_ZONES.find(z => z.id === zoneId) || null;
         }
 
-        function rebuildTapingAndYoutube(checkedIds, activeRegion) {
-            if (checkedIds.length > 0 && SYMPTOM_TAPING_MAP[checkedIds[0]]) {
-                activeTapingItem = { ...SYMPTOM_TAPING_MAP[checkedIds[0]] };
-            } else if (checkedIds.length > 0) {
-                let foundQ = null;
-                for (const reg of ALL_REGIONS) {
-                    const q = evaluationData[reg].questions.find(item => item.id === checkedIds[0]);
-                    if (q) { foundQ = q; break; }
-                }
-                const titleName = foundQ ? foundQ.name : '선택 증상';
-                activeTapingItem = {
-                    tag: `${titleName} 맞춤`,
-                    title: `${titleName} 3단계 보조 테이핑`,
-                    zoneBadge: REGION_SHORT_LABELS[activeRegion] || '맞춤 부위',
-                    duration: '0:45',
-                    analysis: `${titleName} 증상에 맞춰 무리 없는 범위에서 움직임을 보조하는 3단계 테이핑 가이드입니다.`,
-                    steps: [
-                        { stepNo: 1, label: '시작점 고정', desc: '자극이 적은 기준점을 텐션 0%로 가볍게 고정합니다.' },
-                        { stepNo: 2, label: '라인 적용', desc: '움직임 방향을 따라 15~25% 텐션을 적용합니다.' },
-                        { stepNo: 3, label: '끝단 마무리', desc: '끝부분은 텐션을 빼고 가볍게 눌러 마무리합니다.' }
-                    ],
-                    youtubeTitle: `${titleName} 테이핑 방법 시연 영상`,
-                    youtubeSubtitle: `${titleName} 관련 실전 테이핑 안내`,
-                    youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(titleName + ' 테이핑 방법')}`
-                };
-            } else {
-                activeTapingItem = { ...SYMPTOM_TAPING_MAP.s6 };
+        function getBodyZoneIllustrationSvg(zoneId, stepNo) {
+            const c = stepNo === 1 ? '#0284c7' : (stepNo === 2 ? '#059669' : '#d97706');
+            switch (zoneId) {
+                case 'neck_trapezius':
+                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
+                        <circle cx="90" cy="26" r="13" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                        <path d="M40 68 Q90 40 140 68 L132 106 L48 106 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M77 38 L52 62" stroke="${c}" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M103 38 L128 62" stroke="${c}" stroke-width="7" stroke-linecap="round"/>
+                    </svg>`;
+                case 'shoulder':
+                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
+                        <circle cx="72" cy="25" r="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                        <path d="M36 62 Q72 42 114 56 L108 106 L42 106 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M114 56 L136 98" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/>
+                        <path d="M92 48 Q116 58 124 84" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    </svg>`;
+                case 'elbow_wrist':
+                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
+                        <path d="M24 54 L94 62 L152 80" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <circle cx="94" cy="62" r="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                        <path d="M74 59 L126 72" stroke="${c}" stroke-width="7" stroke-linecap="round"/>
+                    </svg>`;
+                case 'thoracic_back':
+                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
+                        <circle cx="90" cy="22" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                        <path d="M42 56 Q90 38 138 56 L130 108 L50 108 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="90" y1="44" x2="90" y2="98" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+                        <path d="M72 56 L108 78" stroke="${c}" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M108 56 L72 78" stroke="${c}" stroke-width="6" stroke-linecap="round"/>
+                    </svg>`;
+                case 'lumbar_pelvis':
+                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
+                        <rect x="64" y="18" width="52" height="36" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M46 66 Q90 54 134 66 L124 104 L56 104 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M54 64 Q90 76 126 64" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    </svg>`;
+                case 'hip_thigh':
+                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
+                        <path d="M62 20 L118 20 L110 56 L70 56 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M76 56 L72 106" stroke="#cbd5e1" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M104 56 L108 106" stroke="#cbd5e1" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M104 56 L108 98" stroke="${c}" stroke-width="7" stroke-linecap="round"/>
+                    </svg>`;
+                case 'knee':
+                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
+                        <path d="M84 16 L80 60 L92 106" stroke="#cbd5e1" stroke-width="20" stroke-linecap="round" fill="none"/>
+                        <circle cx="84" cy="60" r="11" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                        <path d="M70 50 Q84 40 98 50" stroke="${c}" stroke-width="6" stroke-linecap="round" fill="none"/>
+                        <path d="M70 70 Q84 80 98 70" stroke="${c}" stroke-width="6" stroke-linecap="round" fill="none"/>
+                    </svg>`;
+                case 'ankle_foot':
+                default:
+                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
+                        <path d="M76 16 L76 84 L128 96" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <circle cx="76" cy="84" r="7" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                        <path d="M66 66 L86 88 L112 94" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    </svg>`;
             }
+        }
 
-            renderThreeStepTapingCards();
+        function renderBodyZoneButtons() {
+            const bar = document.getElementById('bodyZoneButtonsBar');
+            if (!bar) return;
+            bar.innerHTML = BODY_ZONES.map(z => {
+                const active = selectedBodyZoneId === z.id;
+                const cls = active
+                    ? 'px-2.5 py-1.5 rounded-xl text-[11px] font-black bg-sky-600 text-white shadow-sm transition'
+                    : 'px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition';
+                return `<button type="button" onclick="selectBodyZone('${z.id}')" class="${cls}">${z.label}</button>`;
+            }).join('');
+        }
+
+        function selectBodyZone(zoneId) {
+            selectedBodyZoneId = zoneId;
+            renderBodyZoneButtons();
+            renderTapingSection();
             renderYoutubeShowcaseList();
         }
 
-        function handleCustomTapingPhoto(e) {
+        function clearBodyZoneSelection() {
+            selectedBodyZoneId = null;
+            renderBodyZoneButtons();
+            renderTapingSection();
+            renderYoutubeShowcaseList();
+        }
+
+        function syncBodyZoneFromCheckedIds(checkedIds) {
+            if (!checkedIds || checkedIds.length === 0) {
+                return;
+            }
+            for (const id of checkedIds) {
+                if (SYMPTOM_TO_ZONE[id]) {
+                    selectedBodyZoneId = SYMPTOM_TO_ZONE[id];
+                    break;
+                }
+            }
+        }
+
+        function handleStepPhotoUpload(zoneId, stepNo, e) {
             const file = e.target.files[0];
             if (!file) return;
             compressImageFile(file, 700, 0.78).then(dataUrl => {
-                customTapingPhotoUrl = dataUrl;
-                renderThreeStepTapingCards();
+                if (!zoneStepCustomPhotos[zoneId]) {
+                    zoneStepCustomPhotos[zoneId] = {};
+                }
+                zoneStepCustomPhotos[zoneId][stepNo] = dataUrl;
+                renderTapingSection();
             });
         }
 
-        function renderThreeStepTapingCards() {
+        function clearStepPhoto(zoneId, stepNo) {
+            if (zoneStepCustomPhotos[zoneId] && zoneStepCustomPhotos[zoneId][stepNo]) {
+                delete zoneStepCustomPhotos[zoneId][stepNo];
+                renderTapingSection();
+            }
+        }
+
+        function renderTapingSection() {
             const container = document.getElementById('tapingOverlaySection');
             if (!container) return;
 
-            const cardsHtml = activeTapingItem.steps.map(st => {
-                const mediaHtml = customTapingPhotoUrl
-                    ? `<img src="${customTapingPhotoUrl}" alt="${st.label}" class="w-full h-28 object-cover rounded-lg">`
-                    : getDefaultStepIllustrationSvg(st.stepNo, activeTapingItem.zoneBadge);
+            const zone = getZoneById(selectedBodyZoneId);
+            if (!zone) {
+                container.innerHTML = `
+                    <div class="p-6 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 text-center space-y-2">
+                        <p class="text-xs font-extrabold text-slate-800">테이핑 부위가 고정되어 있지 않습니다</p>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">
+                            위의 <strong class="text-slate-800">전신 8대 부위 버튼(목·승모, 어깨, 팔꿈치·손목, 등·흉추, 허리·골반, 고관절·허벅지, 무릎, 발목·발바닥)</strong>을 누르거나, 좌측 40항목 기능평가에서 증상을 체크하면 해당 부위 3단계 테이핑 카드와 개별 사진 슬롯이 나타납니다.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            const stepPhotos = zoneStepCustomPhotos[zone.id] || {};
+            const primaryVideoUrl = (zone.videos && zone.videos[0]) ? zone.videos[0].url : 'https://www.youtube.com';
+
+            const cardsHtml = zone.steps.map(st => {
+                const customImg = stepPhotos[st.stepNo];
+                const mediaHtml = customImg
+                    ? `<img src="${customImg}" alt="${zone.label} ${st.stepNo}단계" class="w-full h-28 object-cover rounded-lg">`
+                    : getBodyZoneIllustrationSvg(zone.id, st.stepNo);
 
                 return `
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex flex-col justify-between space-y-2 relative">
@@ -897,9 +1011,16 @@
                             ${mediaHtml}
                             <span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/85 text-white text-[11px] font-black flex items-center justify-center shadow">${st.stepNo}</span>
                         </div>
-                        <div>
+                        <div class="space-y-1">
                             <p class="text-xs font-extrabold text-slate-900">${st.label}</p>
-                            <p class="text-[11px] text-slate-600 leading-snug mt-0.5">${st.desc}</p>
+                            <p class="text-[11px] text-slate-600 leading-snug">${st.desc}</p>
+                        </div>
+                        <div class="pt-1.5 border-t border-slate-200/80 flex items-center justify-between gap-1">
+                            <label class="flex-1 text-center py-1 px-1.5 bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 rounded-lg text-[10px] font-bold cursor-pointer transition">
+                                ${customImg ? `${st.stepNo}단 사진 교체` : `${st.stepNo}단 사진 넣기`}
+                                <input type="file" accept="image/*" onchange="handleStepPhotoUpload('${zone.id}', ${st.stepNo}, event)" class="hidden">
+                            </label>
+                            ${customImg ? `<button type="button" onclick="clearStepPhoto('${zone.id}', ${st.stepNo})" class="py-1 px-1.5 bg-slate-200 hover:bg-rose-100 hover:text-rose-700 text-slate-700 rounded-lg text-[10px] font-bold transition">삭제</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -909,14 +1030,14 @@
                 <div class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 bg-sky-50/70 border border-sky-200/80 rounded-xl px-3.5 py-2.5">
                         <div>
-                            <span class="text-[10px] font-extrabold text-sky-700 bg-white px-2 py-0.5 rounded border border-sky-200 mr-1.5">${activeTapingItem.tag}</span>
-                            <span class="text-xs font-extrabold text-slate-900">${activeTapingItem.title}</span>
+                            <span class="text-[10px] font-extrabold text-sky-700 bg-white px-2 py-0.5 rounded border border-sky-200 mr-1.5">${zone.label}</span>
+                            <span class="text-xs font-extrabold text-slate-900">${zone.title}</span>
                         </div>
-                        <a href="${activeTapingItem.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-rose-600 hover:underline">
+                        <a href="${primaryVideoUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-rose-600 hover:underline">
                             ▶ 시연 영상 열기
                         </a>
                     </div>
-                    <p class="text-xs text-slate-700 leading-relaxed">${activeTapingItem.analysis}</p>
+                    <p class="text-xs text-slate-700 leading-relaxed">${zone.summary}</p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         ${cardsHtml}
                     </div>
@@ -926,30 +1047,23 @@
 
         function renderYoutubeShowcaseList() {
             const listEl = document.getElementById('youtubeShowcaseList');
+            const badgeEl = document.getElementById('youtubeContextBadge');
             if (!listEl) return;
 
-            const extraVideos = [
-                {
-                    title: activeTapingItem.youtubeTitle,
-                    subtitle: activeTapingItem.youtubeSubtitle,
-                    duration: activeTapingItem.duration,
-                    url: activeTapingItem.youtubeUrl
-                },
-                {
-                    title: '라운드숄더로 인한 날개뼈, 어깨 통증에 효과적인 테이핑 방법',
-                    subtitle: '견갑 정렬 및 상체 움직임 보조 시연',
-                    duration: '0:35',
-                    url: 'https://www.youtube.com/watch?v=If_L5PNtH8A'
-                },
-                {
-                    title: 'Back Extension(등 신전 테이핑)',
-                    subtitle: '척추·등 라인 안정화 시연 영상',
-                    duration: '0:28',
-                    url: 'https://www.youtube.com/watch?v=EhpxrnlzvCc'
-                }
-            ];
+            const zone = getZoneById(selectedBodyZoneId);
+            if (!zone) {
+                if (badgeEl) badgeEl.innerText = '부위 선택 전 대기 중';
+                listEl.innerHTML = `
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-[11px] text-slate-500 text-center">
+                        전신 8대 부위를 선택하거나 증상을 체크하면 해당 부위 맞춤 유튜브 시연 영상이 표시됩니다.
+                    </div>
+                `;
+                return;
+            }
 
-            listEl.innerHTML = extraVideos.map(v => `
+            if (badgeEl) badgeEl.innerText = `${zone.label} 맞춤 시연`;
+            const videos = zone.videos && zone.videos.length > 0 ? zone.videos : [];
+            listEl.innerHTML = videos.map(v => `
                 <a href="${v.url}" target="_blank" rel="noopener noreferrer"
                     class="flex items-center gap-3 p-2 rounded-xl border border-slate-200 hover:border-rose-300 hover:bg-rose-50/30 transition group">
                     <div class="relative w-24 h-14 rounded-lg bg-slate-900 flex items-center justify-center flex-shrink-0 overflow-hidden">
@@ -1039,7 +1153,9 @@
             checkLicenseOnLoad();
             syncApiKeyStatusUI();
             renderEvaluationForm();
-            rebuildTapingAndYoutube([], 'scapula');
+            renderBodyZoneButtons();
+            renderTapingSection();
+            renderYoutubeShowcaseList();
             renderVasLineChart([]);
             await migrateLegacyClientsIfNeeded();
             await loadClientList();
@@ -1261,9 +1377,12 @@
                     if (el) el.checked = false;
                 });
             });
+            selectedBodyZoneId = null;
+            zoneStepCustomPhotos = {};
+            renderBodyZoneButtons();
+            renderTapingSection();
+            renderYoutubeShowcaseList();
             updateCheckedCountBadge();
-            customTapingPhotoUrl = null;
-            rebuildTapingAndYoutube([], currentRegion);
             document.getElementById('customPainInput').value = '';
             removeInstantPhoto();
             document.getElementById('reportBox').classList.add('hidden');
@@ -1359,7 +1478,10 @@
             const ids = getCheckedIdsList();
             const badge = document.getElementById('checkedCountBadge');
             if (badge) badge.innerText = `선택 ${ids.length} / 40`;
-            rebuildTapingAndYoutube(ids, currentRegion);
+            syncBodyZoneFromCheckedIds(ids);
+            renderBodyZoneButtons();
+            renderTapingSection();
+            renderYoutubeShowcaseList();
         }
 
         function switchRegion(region) {
@@ -1373,7 +1495,6 @@
                     : 'py-1.5 rounded-lg text-slate-500 hover:text-slate-900';
             });
             renderEvaluationForm(prevChecks);
-            rebuildTapingAndYoutube(getCheckedIdsList(), currentRegion);
         }
 
         function escapeAttr(val) {
@@ -1558,7 +1679,10 @@
                 return;
             }
 
-            rebuildTapingAndYoutube(checkedIds, currentRegion);
+            syncBodyZoneFromCheckedIds(checkedIds);
+            renderBodyZoneButtons();
+            renderTapingSection();
+            renderYoutubeShowcaseList();
             renderCategorySummaryCards(grouped);
 
             const currentDt = getCurrentKoreanDateTime();
