@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>리햅프로 (Rehab Pro) - 프리미엄 임상 해부학 컨디셔닝 에이전트 v7.3</title>
+    <title>리햅프로 (Rehab Pro) - 프리미엄 임상 해부학 컨디셔닝 에이전트 v7.0</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -77,7 +77,7 @@
                 <div>
                     <div class="text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
                         REHAB PRO
-                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35 font-semibold">ATELIER v7.3</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35 font-semibold">ATELIER v7.0</span>
                     </div>
                     <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Clinical Kinesiology & Conditioning Intelligence</p>
                 </div>
@@ -100,7 +100,7 @@
         </div>
     </header>
 
-    <!-- VIEW 1: 랜딩 페이지 -->
+    <!-- VIEW 1: 프리미엄 랜딩 페이지 -->
     <div id="landingView" class="flex-1">
         <section class="rehab-hero-bg text-white border-b border-slate-800">
             <div class="rehab-grid-overlay absolute inset-0 pointer-events-none"></div>
@@ -109,7 +109,7 @@
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 text-xs font-bold tracking-wide">
                         <span class="w-2 h-2 rounded-full bg-amber-400 rehab-pulse-ring"></span>
-                        40가지 기능평가 · 전신 8대 부위 테이핑 · 유튜브 시연 · VAS 추이 그래프
+                        40가지 기능평가 · 사진 체형 관찰 · 카테고리별 리포트 · 증상별 유튜브 시연
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight text-white">
@@ -118,21 +118,21 @@
                     </h1>
 
                     <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-                        회원의 40가지 기능평가와 체형·부위 사진을 바탕으로 <strong class="text-white">상체/목 · 골반/코어 · 하지/발목 · 통합동작</strong> 카테고리별 결과를 구조화하고, 전신 8대 부위별 3단계 테이핑 가이드와 유튜브 시연 영상, VAS 통증 추이 차트를 한 화면에서 제공합니다.
+                        회원의 40가지 기능평가와 체형·부위 사진을 바탕으로 <strong class="text-white">상체/목 · 골반/코어 · 하지/발목 · 통합동작</strong> 카테고리별 결과를 구조화하고, 증상에 맞는 테이핑 가이드와 시연 영상을 한 번에 연결합니다.
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
-                            <p class="text-[11px] font-bold text-amber-300">01 · 8-ZONE TAPING</p>
-                            <p class="text-xs font-extrabold text-white mt-1">전신 8부위 & 1·2·3단 사진</p>
+                            <p class="text-[11px] font-bold text-amber-300">01 · CATEGORY REPORT</p>
+                            <p class="text-xs font-extrabold text-white mt-1">4대 카테고리별 결과 분리</p>
                         </div>
                         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
-                            <p class="text-[11px] font-bold text-emerald-300">02 · VIDEO & PHOTO</p>
-                            <p class="text-xs font-extrabold text-white mt-1">사진 관찰 & 유튜브 시연</p>
+                            <p class="text-[11px] font-bold text-emerald-300">02 · PHOTO OBSERVATION</p>
+                            <p class="text-xs font-extrabold text-white mt-1">업로드 사진 시각 관찰 반영</p>
                         </div>
                         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
-                            <p class="text-[11px] font-bold text-sky-300">03 · VAS TREND CHART</p>
-                            <p class="text-xs font-extrabold text-white mt-1">회차별 통증 점수 추이</p>
+                            <p class="text-[11px] font-bold text-sky-300">03 · TARGETED DEMO</p>
+                            <p class="text-xs font-extrabold text-white mt-1">증상별 유튜브 시연 연결</p>
                         </div>
                     </div>
 
@@ -271,84 +271,62 @@
     <!-- VIEW 2: 워크스페이스 -->
     <main id="workspaceView" class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 hidden">
 
-        <!-- LEFT SIDEBAR (2 Cols) -->
-        <aside class="lg:col-span-2 bg-slate-950 text-slate-200 rounded-2xl p-3.5 shadow-md border border-slate-800 h-fit lg:sticky lg:top-20 space-y-1.5">
-            <div class="px-2.5 py-2 border-b border-slate-800 mb-2 flex items-center justify-between">
-                <span class="text-xs font-black tracking-wide text-amber-300 flex items-center gap-1.5">
-                    <i data-lucide="menu" class="w-4 h-4"></i> 리햅프로
-                </span>
-                <span class="text-[10px] text-slate-400 font-semibold">PRO</span>
-            </div>
-            <button type="button" onclick="jumpToSection('clientCardBox')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2 transition">
-                <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-400"></i> 회원·세션
-            </button>
-            <button type="button" onclick="jumpToSection('evalCardBox')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2 transition">
-                <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-amber-400"></i> 기능검사
-            </button>
-            <button type="button" onclick="jumpToSection('tapingSectionBox')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2 transition">
-                <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-400"></i> 전신 테이핑
-            </button>
-            <button type="button" onclick="jumpToSection('youtubeShowcaseBox')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2 transition">
-                <i data-lucide="youtube" class="w-3.5 h-3.5 text-rose-400"></i> 유튜브 시연
-            </button>
-            <button type="button" onclick="jumpToSection('vasChartCardBox')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2 transition">
-                <i data-lucide="trending-down" class="w-3.5 h-3.5 text-emerald-400"></i> VAS 기록
-            </button>
-        </aside>
-
-        <!-- CENTER COLUMN (4 Cols): 회원 · 사진 · 40항목 검사 -->
-        <section class="lg:col-span-4 space-y-5">
-            <div id="clientCardBox" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-                        <i data-lucide="user-check" class="w-4 h-4 text-emerald-600"></i> 회원 세션 관리
+        <!-- LEFT COLUMN (5 Cols): 회원 · 사진 · 40항목 검사 -->
+        <section class="lg:col-span-5 space-y-6">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="user-check" class="w-5 h-5 text-emerald-600"></i> 회원 세션 관리 (IndexedDB)
                     </h2>
                     <div class="flex items-center gap-1">
-                        <button type="button" onclick="exportAllClientsJson()" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold transition">
+                        <button type="button" onclick="exportAllClientsJson()" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold transition" title="회원 데이터 백업">
                             백업
                         </button>
-                        <label class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold transition cursor-pointer">
+                        <label class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold transition cursor-pointer" title="백업 파일 복원">
                             복원
                             <input type="file" accept="application/json" onchange="importClientsJson(event)" class="hidden">
                         </label>
                     </div>
                 </div>
-                <div class="space-y-2.5">
-                    <div class="flex gap-2">
-                        <select id="clientSelect" onchange="loadClientData()" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
-                            <option value="">-- 회원을 선택하세요 --</option>
-                        </select>
-                        <button type="button" onclick="createNewClient()" class="px-3 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition">
-                            신규
-                        </button>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">회원 선택 / 신규 등록</label>
+                        <div class="flex gap-2">
+                            <select id="clientSelect" onchange="loadClientData()" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
+                                <option value="">-- 회원을 선택하세요 --</option>
+                            </select>
+                            <button type="button" onclick="createNewClient()" class="px-3.5 py-2 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700 transition shadow-sm">
+                                신규
+                            </button>
+                        </div>
                     </div>
-                    <div id="clientInfoBox" class="hidden p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1.5">
+                    <div id="clientInfoBox" class="hidden p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2">
                         <div class="flex items-center justify-between">
                             <p class="text-slate-700"><span class="text-slate-400">회원명:</span> <span id="infoName" class="font-bold text-slate-900"></span></p>
-                            <p class="text-slate-700"><span class="text-slate-400">세션:</span> <span id="infoSessionCount" class="text-emerald-600 font-bold">0회차</span></p>
+                            <p class="text-slate-700"><span class="text-slate-400">등록 세션:</span> <span id="infoSessionCount" class="text-emerald-600 font-bold">0회차</span></p>
                         </div>
-                        <div id="sessionHistoryList" class="space-y-1 max-h-24 overflow-y-auto pt-1 border-t border-slate-200"></div>
+                        <div id="sessionHistoryList" class="space-y-1 max-h-28 overflow-y-auto pt-1 border-t border-slate-200"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- 체형 사진 업로드 -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-                <h2 class="text-sm font-extrabold text-slate-900 mb-2.5 flex items-center justify-between">
-                    <span class="flex items-center gap-1.5"><i data-lucide="camera" class="w-4 h-4 text-emerald-600"></i> 체형·부위 사진 분석</span>
-                    <span class="text-[10px] text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full font-bold">시각 관찰 반영</span>
+            <!-- 체형 사진 업로드 & 시각 관찰 -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <h2 class="text-base font-bold text-slate-900 mb-3 flex items-center justify-between">
+                    <span class="flex items-center gap-2"><i data-lucide="camera" class="w-5 h-5 text-emerald-600"></i> 체형 및 통증 부위 사진 분석</span>
+                    <span class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full font-bold">시각 관찰 반영</span>
                 </h2>
                 <div class="relative aspect-[4/3] bg-slate-50 border-2 border-dashed border-slate-200 hover:border-emerald-400 rounded-xl overflow-hidden flex flex-col items-center justify-center group cursor-pointer transition">
                     <img id="instantPhotoPreview" class="hidden absolute inset-0 w-full h-full object-cover" alt="회원 체형 사진 미리보기">
-                    <div id="photoPlaceholder" class="text-center p-3 group-hover:scale-105 transition">
-                        <i data-lucide="aperture" class="w-7 h-7 text-emerald-500 mx-auto mb-1.5"></i>
+                    <div id="photoPlaceholder" class="text-center p-4 group-hover:scale-105 transition">
+                        <i data-lucide="aperture" class="w-8 h-8 text-emerald-500 mx-auto mb-2"></i>
                         <span class="text-xs text-slate-700 font-bold block">클릭하여 회원 체형·부위 사진 선택</span>
-                        <span class="text-[10px] text-slate-400 mt-0.5 block">업로드 사진이 리포트 관찰 코멘트에 반영됩니다</span>
+                        <span class="text-[11px] text-slate-400 mt-1 block">업로드된 사진은 리포트 생성 시 체형 관찰 코멘트에 함께 반영됩니다</span>
                     </div>
                     <input type="file" accept="image/*" capture="environment" onchange="handleInstantPhoto(event)" class="absolute inset-0 opacity-0 cursor-pointer">
                 </div>
-                <p id="photoObservationHint" class="text-[10px] text-slate-500 mt-2">
-                    ※ 촬영 각도·조명·옷차림에 따라 차이가 있을 수 있으며, 의료적 진단이 아닌 시각 관찰 참고용입니다.
+                <p id="photoObservationHint" class="text-[11px] text-slate-500 mt-2">
+                    ※ 사진 각도·조명·옷차림에 따라 차이가 있을 수 있으며, 의료적 진단이 아닌 시각 관찰 참고용입니다.
                 </p>
                 <button type="button" id="removePhotoBtn" onclick="removeInstantPhoto()" class="w-full mt-2 py-1.5 bg-slate-100 border border-slate-200 text-slate-600 hover:bg-slate-200 rounded-xl text-xs font-semibold hidden">
                     사진 삭제 및 초기화
@@ -356,90 +334,57 @@
             </div>
 
             <!-- 40가지 기능 평가표 -->
-            <div id="evalCardBox" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-                <h2 class="text-sm font-extrabold text-slate-900 mb-3 flex items-center justify-between">
-                    <span class="flex items-center gap-1.5"><i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-600"></i> 40가지 증상 및 기능검사</span>
-                    <span id="checkedCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">선택 0 / 40</span>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center justify-between">
+                    <span class="flex items-center gap-2"><i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-600"></i> 40가지 증상 및 기능검사</span>
+                    <span id="checkedCountBadge" class="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">선택 0 / 40</span>
                 </h2>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl mb-3 text-[11px] font-bold text-center">
-                    <button type="button" id="regionScapulaBtn" onclick="switchRegion('scapula')" class="py-1.5 rounded-lg bg-white text-emerald-700 shadow-sm border border-slate-200">상체/목</button>
-                    <button type="button" id="regionPelvisBtn" onclick="switchRegion('pelvis')" class="py-1.5 rounded-lg text-slate-500 hover:text-slate-900">골반/코어</button>
-                    <button type="button" id="regionAnkleBtn" onclick="switchRegion('ankle')" class="py-1.5 rounded-lg text-slate-500 hover:text-slate-900">하지/발목</button>
-                    <button type="button" id="regionIntegratedBtn" onclick="switchRegion('integrated')" class="py-1.5 rounded-lg text-slate-500 hover:text-slate-900">통합동작</button>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl mb-4 text-xs font-bold text-center">
+                    <button type="button" id="regionScapulaBtn" onclick="switchRegion('scapula')" class="py-2 rounded-lg bg-white text-emerald-700 shadow-sm border border-slate-200">상체/목 (10)</button>
+                    <button type="button" id="regionPelvisBtn" onclick="switchRegion('pelvis')" class="py-2 rounded-lg text-slate-500 hover:text-slate-900">골반/코어 (10)</button>
+                    <button type="button" id="regionAnkleBtn" onclick="switchRegion('ankle')" class="py-2 rounded-lg text-slate-500 hover:text-slate-900">하지/발목 (10)</button>
+                    <button type="button" id="regionIntegratedBtn" onclick="switchRegion('integrated')" class="py-2 rounded-lg text-slate-500 hover:text-slate-900">통합동작 (10)</button>
                 </div>
 
-                <div id="evalSection" class="space-y-2 mb-3 max-h-[290px] overflow-y-auto pr-1"></div>
+                <div id="evalSection" class="space-y-2 mb-4 max-h-[320px] overflow-y-auto pr-1"></div>
 
-                <div class="space-y-1.5 pt-2.5 border-t border-slate-200">
-                    <label class="block text-[11px] font-semibold text-slate-500">추가 통증 부위 및 동작 특이사항</label>
-                    <input type="text" id="customPainInput" placeholder="예: 스쿼트 시 우측 고관절 찝힘, 팔꿈치 바깥쪽 뻐근함" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
+                <div class="space-y-2 pt-3 border-t border-slate-200">
+                    <label class="block text-xs font-semibold text-slate-500">추가 통증 부위 및 동작 특이사항</label>
+                    <input type="text" id="customPainInput" placeholder="예: 스쿼트 시 우측 고관절 찝힘, 만세할 때 어깨 통증" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
                 </div>
 
-                <button type="button" onclick="generateAiProtocol()" class="w-full mt-3.5 py-3 bg-slate-950 hover:bg-slate-800 text-amber-300 border border-amber-400/30 text-xs font-black rounded-xl shadow-md flex items-center justify-center gap-2 transition">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i> 카테고리별 리포트 및 부위별 테이핑 생성
+                <button type="button" onclick="generateAiProtocol()" class="w-full mt-4 py-3.5 bg-slate-950 hover:bg-slate-800 text-amber-300 border border-amber-400/30 text-sm font-black rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> 카테고리별 리포트 및 사진·테이핑 생성
                 </button>
             </div>
         </section>
 
-        <!-- RIGHT COLUMN (6 Cols): 전신 8부위 테이핑 · 1/2/3단 개별 사진 · 유튜브 시연 · 카테고리 리포트 · VAS 차트 -->
-        <section class="lg:col-span-6 space-y-5">
-
-            <!-- 전신 8대 부위 맞춤형 테이핑 안내 -->
-            <div id="tapingSectionBox" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <!-- RIGHT COLUMN (7 Cols): 카테고리별 분석 리포트 · 유튜브 시연 · 세션 저장 -->
+        <section class="lg:col-span-7 space-y-6">
+            <div id="reportBox" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-4">
                     <div>
-                        <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                            <i data-lucide="layers" class="w-5 h-5 text-sky-600"></i> 전신 부위별 테이핑 안내 (3단계 가이드)
-                        </h2>
-                        <p class="text-[11px] text-slate-500 mt-0.5">전신 8개 부위를 직접 선택하거나 40항목 검사에서 증상을 체크하면 해당 부위로 전환됩니다.</p>
-                    </div>
-                    <button type="button" onclick="clearBodyZoneSelection()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-[11px] font-bold transition">
-                        선택 해제
-                    </button>
-                </div>
-
-                <!-- 전신 8대 부위 선택 버튼 -->
-                <div id="bodyZoneButtonsBar" class="flex flex-wrap gap-1.5"></div>
-
-                <!-- 동적 테이핑 영역 (미선택 대기상태 또는 선택 부위 3단 카드 + 1/2/3단계 개별 이미지 슬롯) -->
-                <div id="tapingOverlaySection"></div>
-
-                <!-- 유튜브 시연 영상 리스트 -->
-                <div id="youtubeShowcaseBox" class="pt-3 border-t border-slate-100 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
-                            <i data-lucide="youtube" class="w-4 h-4 text-rose-600"></i> 유튜브 시연 영상
+                        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="file-text" class="w-5 h-5 text-emerald-600"></i> [카테고리별 컨디셔닝 리포트 · 사진 관찰 · 테이핑 시연]
                         </h3>
-                        <span id="youtubeContextBadge" class="text-[10px] text-slate-400 font-semibold">부위 선택 시 맞춤 영상 연동</span>
-                    </div>
-                    <div id="youtubeShowcaseList" class="space-y-2"></div>
-                </div>
-            </div>
-
-            <!-- AI 카테고리별 리포트 -->
-            <div id="reportBox" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hidden">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 mb-4">
-                    <div>
-                        <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                            <i data-lucide="file-text" class="w-4 h-4 text-emerald-600"></i> [카테고리별 컨디셔닝 리포트]
-                        </h3>
-                        <p id="reportGeneratedDate" class="text-[11px] font-bold text-emerald-700 mt-0.5"></p>
+                        <p id="reportGeneratedDate" class="text-xs font-bold text-emerald-700 mt-1"></p>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="copyReportAsText()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
+                        <button type="button" onclick="copyReportAsText()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold flex items-center gap-1 transition">
                             <i data-lucide="align-left" class="w-3.5 h-3.5"></i> 텍스트 복사
                         </button>
-                        <button type="button" onclick="copyReportAsHtml()" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
+                        <button type="button" onclick="copyReportAsHtml()" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold flex items-center gap-1 transition">
                             <i data-lucide="code" class="w-3.5 h-3.5"></i> HTML 복사
                         </button>
                     </div>
                 </div>
 
-                <div id="categorySummaryBar" class="mb-4 p-3 rounded-2xl bg-slate-950 text-white space-y-2.5">
+                <!-- 카테고리별 요약 및 필터 바 -->
+                <div id="categorySummaryBar" class="mb-4 p-3.5 rounded-2xl bg-slate-950 text-white space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-[11px] font-extrabold text-amber-300">카테고리별 결과 필터</span>
-                        <div id="categoryFilterButtons" class="flex flex-wrap gap-1 text-[11px] font-bold">
-                            <button type="button" data-cat-filter="all" onclick="filterReportByCategory('all')" class="cat-filter-btn px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950">전체</button>
+                        <span class="text-xs font-extrabold text-amber-300">카테고리별 체크 요약 및 결과 보기</span>
+                        <div id="categoryFilterButtons" class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                            <button type="button" data-cat-filter="all" onclick="filterReportByCategory('all')" class="cat-filter-btn px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950">전체 보기</button>
                             <button type="button" data-cat-filter="scapula" onclick="filterReportByCategory('scapula')" class="cat-filter-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700">상체/목</button>
                             <button type="button" data-cat-filter="pelvis" onclick="filterReportByCategory('pelvis')" class="cat-filter-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700">골반/코어</button>
                             <button type="button" data-cat-filter="ankle" onclick="filterReportByCategory('ankle')" class="cat-filter-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700">하지/발목</button>
@@ -449,47 +394,51 @@
                     <div id="categorySummaryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
                 </div>
 
-                <div id="reportContent" class="space-y-3 text-xs text-slate-700 font-medium"></div>
-                <div class="mt-5 pt-3 border-t border-slate-200 text-[11px] text-slate-400 text-center font-normal">
+                <!-- 시연 영상 링크 폴백 바 -->
+                <div id="fallbackVideoLinksBox" class="mb-4 p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs space-y-2">
+                    <p class="font-bold text-sky-900 flex items-center gap-1.5">
+                        <i data-lucide="video" class="w-4 h-4 text-sky-600"></i> 맞춤 시연 영상 빠른 검색 링크
+                    </p>
+                    <div id="fallbackVideoLinksList" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div id="reportContent" class="space-y-4 text-xs text-slate-700 font-medium"></div>
+                <div class="mt-6 pt-4 border-t border-slate-200 text-[11px] text-slate-400 text-center font-normal">
                     ※ 본 리포트는 의료법을 준수하며, 질환의 진단·치료가 아닌 기능적 체형 개선 및 운동 컨디셔닝 목적으로 제공됩니다.
                 </div>
             </div>
 
-            <div id="reportPlaceholder" class="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-2 shadow-sm">
-                <p class="text-xs font-bold text-slate-700">카테고리별 상세 운동 리포트 대기 중</p>
-                <p class="text-[11px] text-slate-500">증상 체크 또는 사진 업로드 후 [카테고리별 리포트 및 부위별 테이핑 생성]을 누르면 맞춤형 운동 분석 카드가 아래에 추가됩니다.</p>
+            <div id="reportPlaceholder" class="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-4 shadow-sm">
+                <div class="w-16 h-16 bg-amber-50 border border-amber-200 rounded-full flex items-center justify-center mx-auto text-amber-600">
+                    <i data-lucide="layout-template" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-base font-bold text-slate-800">카테고리별 맞춤 리포트 대기 중</h3>
+                <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+                    40가지 검사 항목 체크 및 체형 사진 업로드 후 <span class="text-slate-900 font-bold">[카테고리별 리포트 및 사진·테이핑 생성]</span>을 누르면 상체/목·골반/코어·하지/발목·통합동작별 결과와 증상 맞춤 테이핑·유튜브 시연 링크가 생성됩니다.
+                </p>
             </div>
 
-            <!-- VAS 통증 점수 기록 차트 & 세션 마감 저장 -->
-            <div id="vasChartCardBox" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                        <i data-lucide="trending-down" class="w-4 h-4 text-sky-600"></i> VAS 통증 점수 기록 (회차별 추이)
-                    </h2>
-                    <span id="vasTrendBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 font-bold">샘플 · 세션 연동</span>
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-                    <svg id="vasLineChart" viewBox="0 0 520 170" class="w-full h-36 overflow-visible"></svg>
-                </div>
-
-                <div class="pt-2 border-t border-slate-100 space-y-2.5">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <h2 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <i data-lucide="save" class="w-5 h-5 text-emerald-600"></i> 세션 마감 & 아카이브 저장
+                </h2>
+                <div class="space-y-3">
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-500 mb-1">세션 전 통증 (VAS 0~10)</label>
-                            <input type="number" id="vasBefore" min="0" max="10" placeholder="예: 6" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">세션 전 통증 (VAS)</label>
+                            <input type="number" id="vasBefore" min="0" max="10" placeholder="0-10" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-500 mb-1">세션 후 통증 (VAS 0~10)</label>
-                            <input type="number" id="vasAfter" min="0" max="10" placeholder="예: 2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">세션 후 통증 (VAS)</label>
+                            <input type="number" id="vasAfter" min="0" max="10" placeholder="0-10" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">트레이너 피드백 메모</label>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">트레이너 피드백 메모</label>
                         <textarea id="sessionMemo" rows="2" placeholder="회원 반응 및 특이사항 입력..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium"></textarea>
                     </div>
                     <button type="button" onclick="saveSessionRecord()" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1 shadow-sm">
-                        <i data-lucide="check-circle" class="w-4 h-4"></i> 세션 저장 및 VAS 차트 반영
+                        <i data-lucide="check-circle" class="w-4 h-4"></i> 세션 아카이브 저장
                     </button>
                 </div>
             </div>
@@ -722,426 +671,189 @@
             }
         };
 
-        /* 전신 8대 부위 정의 */
-        const BODY_ZONES = [
-            {
-                id: 'neck_trapezius',
-                label: '목·승모',
-                title: '목·상부승모근 정렬 보조 테이핑',
-                summary: '목 옆~어깨 꼭대기 라인 긴장을 완화하며 고개·어깨 정렬을 가볍게 보조합니다.',
-                steps: [
-                    { stepNo: 1, label: '어깨 기준점 고정', desc: '어깨 상단 시작점을 텐션 0%로 가볍게 부착합니다.' },
-                    { stepNo: 2, label: '승모 라인 적용', desc: '목 옆·승모 라인을 따라 15~20% 텐션을 줍니다.' },
-                    { stepNo: 3, label: '끝단 밀착 마무리', desc: '상단 끝부분은 텐션 없이 눌러 들뜸을 막습니다.' }
-                ],
-                videos: [
-                    { title: '거북목 / 일자목 / 굽은등 / 둥근어깨 / 라운드숄더 교정 테이핑', subtitle: '목·어깨 정렬 보조 시연', duration: '0:50', url: 'https://www.youtube.com/watch?v=rEByyfHJDas' },
-                    { title: '목 옆·승모근 긴장 완화 테이핑 방법', subtitle: '목 움직임 보조 영상 검색', duration: '0:42', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('승모근 목 테이핑 방법')}` }
-                ]
+        const SYMPTOM_TAPING_MAP = {
+            s1: {
+                tag: '목·어깨 위쪽 뭉침 맞춤',
+                title: '상부승모근·라운드숄더 보조 테이핑',
+                analysis: '목 옆~어깨 꼭대기 라인에 긴장이 쌓인 패턴으로, 어깨 정렬과 함께 목·어깨 부담을 덜어주는 시연 영상을 참고할 수 있습니다.',
+                area: '목 옆쪽 시작점 ~ 어깨 꼭대기·견갑 상부 라인',
+                tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~20% (가볍게 밀착)',
+                tip: '피부가 당겨지지 않도록 약하게 붙이고, 팔·손 저림이 생기면 바로 떼어내세요.',
+                youtubeTitle: '거북목 / 일자목 / 굽은등 / 둥근어깨 / 라운드숄더 교정 테이핑',
+                youtubeUrl: 'https://www.youtube.com/watch?v=rEByyfHJDas'
             },
-            {
-                id: 'shoulder',
-                label: '어깨',
-                title: '어깨 관절·삼각근/견갑 라인 테이핑',
-                summary: '팔을 들거나 앞으로 말릴 때 어깨 주변 움직임과 정렬을 부드럽게 돕습니다.',
-                steps: [
-                    { stepNo: 1, label: '시작점 고정', desc: '팔 외측 또는 전면 기준점을 텐션 없이 고정합니다.' },
-                    { stepNo: 2, label: '어깨 라인 감싸기', desc: '어깨 관절 라인을 따라 15~25% 텐션을 적용합니다.' },
-                    { stepNo: 3, label: '끝단 마무리', desc: '끝단 3~4cm는 텐션 없이 편하게 밀착합니다.' }
-                ],
-                videos: [
-                    { title: '라운드숄더로 인한 날개뼈, 어깨 통증에 효과적인 테이핑 방법', subtitle: '견갑·어깨 정렬 시연', duration: '0:35', url: 'https://www.youtube.com/watch?v=If_L5PNtH8A' },
-                    { title: '어깨에 통증이 있고 습관성 탈골이 있다면 어깨 테이핑 따라 해보세요', subtitle: '어깨 지지 테이핑 시연', duration: '0:48', url: 'https://www.youtube.com/watch?v=Mlj3iHsU7ZE' }
-                ]
+            s2: {
+                tag: '고개 돌릴 때 결림 맞춤',
+                title: '목·어깨·날개뼈 주변 지지 테이핑',
+                analysis: '고개 회전 시 목 측면~날개뼈 위쪽 라인이 당기는 패턴으로, 목·어깨·견갑 주변 안정화 시연 영상을 확인해 보세요.',
+                area: '목 옆·상부 ~ 날개뼈 위쪽 라인',
+                tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~25%',
+                tip: '목 주변은 자극에 예민하므로 끝부분을 문질러 뜨지 않게만 눌러주세요.',
+                youtubeTitle: '라운드숄더로 인한 날개뼈, 어깨 통증에 효과적인 테이핑 방법',
+                youtubeUrl: 'https://www.youtube.com/watch?v=If_L5PNtH8A'
             },
-            {
-                id: 'elbow_wrist',
-                label: '팔꿈치·손목',
-                title: '팔꿈치·전완/손목 지지 테이핑',
-                summary: '손목 꺾임이나 팔꿈치 바깥·안쪽 반복 부하가 있을 때 전완 라인을 지지합니다.',
-                steps: [
-                    { stepNo: 1, label: '손목/전완 고정', desc: '손목 또는 전완 기준점을 텐션 0%로 부착합니다.' },
-                    { stepNo: 2, label: '전완 라인 적용', desc: '팔꿈치 방향을 따라 15~20% 텐션을 가볍게 줍니다.' },
-                    { stepNo: 3, label: '끝단 고정', desc: '팔꿈치 근처 끝부분은 텐션 없이 가볍게 눌러줍니다.' }
-                ],
-                videos: [
-                    { title: '팔꿈치 테니스엘보 골프엘보 테이핑 방법', subtitle: '전완·팔꿈치 지지 시연 검색', duration: '0:45', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('팔꿈치 손목 테이핑 방법')}` },
-                    { title: '손목 보호 테이핑 부착 순서', subtitle: '손목 관절 지지 영상 검색', duration: '0:38', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('손목 테이핑 방법')}` }
-                ]
+            s3: {
+                tag: '굽은 어깨·앞어깨 찝힘 맞춤',
+                title: '라운드숄더·날개뼈·어깨 정렬 테이핑',
+                analysis: '어깨가 앞으로 말리며 앞쪽이 찝히는 패턴으로, 날개뼈와 어깨 정렬을 보조하는 테이핑 시연 영상을 참고할 수 있습니다.',
+                area: '어깨 전면·측면 ~ 날개뼈/상부 라인',
+                tensionDesc: '시작점 텐션 없이 고정 / 정렬 텐션 20~30%',
+                tip: '억지로 어깨를 뒤로 젖힌 채 세게 당기지 말고 편한 자세에서 적용하세요.',
+                youtubeTitle: '라운드숄더로 인한 날개뼈, 어깨 통증에 효과적인 테이핑 방법',
+                youtubeUrl: 'https://www.youtube.com/watch?v=If_L5PNtH8A'
             },
-            {
-                id: 'thoracic_back',
-                label: '등·흉추',
-                title: '등·흉추 신전 및 날개뼈 라인 테이핑',
-                summary: '등 가운데 뻣뻣함이나 날개뼈 사이 뻐근함이 있을 때 흉추 라인을 보조합니다.',
-                steps: [
-                    { stepNo: 1, label: '하단 기준점 고정', desc: '등 하단 기준점을 당김 없이 먼저 부착합니다.' },
-                    { stepNo: 2, label: '흉추 라인 적용', desc: '등 가운데 라인을 따라 15~25% 텐션을 적용합니다.' },
-                    { stepNo: 3, label: '상단 밀착 마감', desc: '상단 끝부분은 텐션 없이 가볍게 눌러 마감합니다.' }
-                ],
-                videos: [
-                    { title: 'Back Extension(등 신전 테이핑)', subtitle: '흉추·등 라인 안정화 시연', duration: '0:28', url: 'https://www.youtube.com/watch?v=EhpxrnlzvCc' },
-                    { title: 'Scapular Retraction(견갑골 후인 테이핑)', subtitle: '날개뼈 모으기 시연', duration: '0:36', url: 'https://www.youtube.com/watch?v=Ej-eiUJPv9s' }
-                ]
+            s6: {
+                tag: '등 가운데 뻐근함·회전 부족 맞춤',
+                title: '등 신전·척추 기립 라인 테이핑',
+                analysis: '등 가운데(흉추) 신전과 회전 움직임이 뻣뻣할 때 등 근육 라인을 따라 지지하는 시연 영상을 참고할 수 있습니다.',
+                area: '등 가운데 ~ 척추 기립 라인',
+                tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~25%',
+                tip: '등이 둥글게 말린 과도한 굴곡 자세보다 중립에 가까운 자세에서 붙여보세요.',
+                youtubeTitle: 'Back Extension(등 신전 테이핑)',
+                youtubeUrl: 'https://www.youtube.com/watch?v=EhpxrnlzvCc'
             },
-            {
-                id: 'lumbar_pelvis',
-                label: '허리·골반',
-                title: '허리·골반 주변 안정화 보조 테이핑',
-                summary: '허리 주변 긴장이나 골반 기울기·엉치 뻐근함을 느낄 때 자세 인지를 돕습니다.',
-                steps: [
-                    { stepNo: 1, label: '중앙 기준점 고정', desc: '허리 또는 골반 기준점을 텐션 없이 고정합니다.' },
-                    { stepNo: 2, label: '좌우/사선 라인', desc: '근육 결을 따라 15~25% 텐션을 부드럽게 줍니다.' },
-                    { stepNo: 3, label: '끝단 마무리', desc: '양쪽 끝부분은 텐션 없이 편안히 마무리합니다.' }
-                ],
-                videos: [
-                    { title: '허리 골반 테이핑 방법 시연', subtitle: '요추·골반 지지 영상 검색', duration: '0:44', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('허리 골반 테이핑 방법')}` }
-                ]
+            s9: {
+                tag: '날개뼈 사이 쑤심 맞춤',
+                title: '날개뼈 후인(모으기) 및 안쪽 통증 테이핑',
+                analysis: '양쪽 날개뼈 사이가 쑤실 때는 날개뼈를 모아주는 견갑 후인 움직임 보조 시연 영상이 적합합니다.',
+                area: '날개뼈 안쪽 ~ 척추 사이 라인',
+                tensionDesc: '시작점 텐션 없이 고정 / 지지 텐션 15~25%',
+                tip: '날개뼈가 바깥으로 벌어지지 않도록 가볍게 지지하되 숨쉬기 편한 정도로 붙이세요.',
+                youtubeTitle: 'Scapular Retraction(견갑골 후인 테이핑)',
+                youtubeUrl: 'https://www.youtube.com/watch?v=Ej-eiUJPv9s'
             },
-            {
-                id: 'hip_thigh',
-                label: '고관절·허벅지',
-                title: '고관절·허벅지 앞/뒤/옆 라인 테이핑',
-                summary: '스쿼트·런지나 보행 시 고관절·허벅지 라인의 긴장과 당김을 보조합니다.',
-                steps: [
-                    { stepNo: 1, label: '시작점 고정', desc: '허벅지 상단 또는 하단 기준점을 텐션 0%로 붙입니다.' },
-                    { stepNo: 2, label: '근육 라인 적용', desc: '허벅지 라인을 따라 15~25% 텐션을 이어갑니다.' },
-                    { stepNo: 3, label: '끝단 고정', desc: '끝부분은 텐션 없이 밀착해 말림을 방지합니다.' }
-                ],
-                videos: [
-                    { title: '허벅지 고관절 테이핑 방법', subtitle: '대퇴·고관절 보조 영상 검색', duration: '0:41', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('허벅지 고관절 테이핑 방법')}` }
-                ]
+            s10: {
+                tag: '어깨 앞쪽 줄 통증 맞춤',
+                title: '어깨 통증·삼각근 안정화 테이핑',
+                analysis: '어깨 앞쪽 세로 라인이 욱신거릴 때는 어깨 관절과 삼각근 주변을 안정화하는 테이핑 시연 영상을 참고해 보세요.',
+                area: '어깨 앞쪽 ~ 삼각근/관절 주변 라인',
+                tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~25%',
+                tip: '팔을 올릴 때 앞쪽 통증이 심해지면 각도를 줄이고 무리하지 마세요.',
+                youtubeTitle: '어깨에 통증이 있고 습관성 탈골이 있다면 어깨 테이핑 따라 해보세요',
+                youtubeUrl: 'https://www.youtube.com/watch?v=Mlj3iHsU7ZE'
             },
-            {
-                id: 'knee',
-                label: '무릎',
-                title: '무릎 관절·슬개골 주변 지지 테이핑',
-                summary: '앉았다 일어서거나 계단을 오르내릴 때 무릎 주변 지지와 궤적 인지를 돕습니다.',
-                steps: [
-                    { stepNo: 1, label: '하단 고정', desc: '무릎 아래 정강이 시작점을 텐션 0%로 고정합니다.' },
-                    { stepNo: 2, label: '슬개골 감싸기', desc: '무릎 양옆 라인을 따라 15~25% 텐션으로 감쌉니다.' },
-                    { stepNo: 3, label: '끝단 마무리', desc: '상단 끝부분은 텐션 없이 굽힌 상태에서 마감합니다.' }
-                ],
-                videos: [
-                    { title: '무릎 통증 테이핑 붙이는 법', subtitle: '무릎 관절 지지 영상 검색', duration: '0:46', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('무릎 테이핑 방법')}` }
-                ]
+            p1: {
+                tag: '골반 앞쪽 당김·허리 꺾임 맞춤',
+                title: '등·허리 신전 라인 지지 테이핑',
+                analysis: '허리가 꺾이며 뻐근할 때 척추 신전 라인과 골반 중립 감각을 함께 보조하는 영상을 참고할 수 있습니다.',
+                area: '허리 ~ 골반 후방 라인',
+                tensionDesc: '시작점 텐션 없이 고정 / 지지 텐션 20~30%',
+                tip: '허리를 과하게 젖힌 상태에서 붙이지 말고 편안한 자세에서 적용하세요.',
+                youtubeTitle: 'Back Extension(등 신전 테이핑)',
+                youtubeUrl: 'https://www.youtube.com/watch?v=EhpxrnlzvCc'
             },
-            {
-                id: 'ankle_foot',
-                label: '발목·발바닥',
-                title: '발목·아킬레스/발바닥 지지 테이핑',
-                summary: '발목 접질림 불안이나 발바닥·종아리 당김이 있을 때 발목 안정감을 보조합니다.',
-                steps: [
-                    { stepNo: 1, label: '발바닥/뒤꿈치 고정', desc: '발바닥 또는 뒤꿈치 기준점을 텐션 0%로 고정합니다.' },
-                    { stepNo: 2, label: '발목·하퇴 라인', desc: '복사뼈와 하퇴 라인을 따라 15~25% 텐션을 줍니다.' },
-                    { stepNo: 3, label: '끝단 마무리', desc: '상단 끝부분은 텐션 없이 가볍게 눌러 마감합니다.' }
-                ],
-                videos: [
-                    { title: '발목 접질림 발바닥 테이핑 방법', subtitle: '발목·족저 지지 영상 검색', duration: '0:39', url: `https://www.youtube.com/results?search_query=${encodeURIComponent('발목 발바닥 테이핑 방법')}` }
-                ]
+            a1: {
+                tag: '종아리 뻣뻣함·발목 접힘 맞춤',
+                title: '하퇴·발목 가동성 및 정렬 보조 테이핑',
+                analysis: '종아리·발목 뒤쪽이 당겨 뒤꿈치가 들릴 때는 발목 움직임과 하퇴 정렬을 함께 살펴보는 것이 좋습니다.',
+                area: '종아리 뒤쪽 ~ 아킬레스/발목 라인',
+                tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~25%',
+                tip: '뒤꿈치가 들리지 않는 범위 내에서 가볍게 밀착해 주세요.',
+                youtubeTitle: '종아리 발목 테이핑 방법 영상 보기',
+                youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('종아리 발목 테이핑 방법')}`
             }
-        ];
-
-        const SYMPTOM_TO_ZONE = {
-            s1: 'neck_trapezius', s2: 'neck_trapezius', s7: 'neck_trapezius', i4: 'neck_trapezius', i5: 'neck_trapezius',
-            s3: 'shoulder', s4: 'shoulder', s5: 'shoulder', s8: 'shoulder', s10: 'shoulder', i1: 'shoulder', i9: 'shoulder', i10: 'shoulder',
-            s6: 'thoracic_back', s9: 'thoracic_back',
-            p1: 'lumbar_pelvis', p2: 'lumbar_pelvis', p3: 'lumbar_pelvis', p8: 'lumbar_pelvis', p10: 'lumbar_pelvis', i2: 'lumbar_pelvis', i7: 'lumbar_pelvis',
-            p4: 'hip_thigh', p5: 'hip_thigh', p6: 'hip_thigh', p7: 'hip_thigh', p9: 'hip_thigh', i3: 'hip_thigh', i6: 'hip_thigh', i8: 'hip_thigh',
-            a7: 'knee', a8: 'knee',
-            a1: 'ankle_foot', a2: 'ankle_foot', a3: 'ankle_foot', a4: 'ankle_foot', a5: 'ankle_foot', a6: 'ankle_foot', a9: 'ankle_foot', a10: 'ankle_foot'
         };
 
-        /* 초기 상태는 null(고정 표시 없음) */
-        let selectedBodyZoneId = null;
-        /* 부위별 · 단계별 개별 커스텀 이미지 맵: { [zoneId]: { 1: dataUrl, 2: dataUrl, 3: dataUrl } } */
-        let zoneStepCustomPhotos = {};
-
-        function getZoneById(zoneId) {
-            return BODY_ZONES.find(z => z.id === zoneId) || null;
-        }
-
-        function getBodyZoneIllustrationSvg(zoneId, stepNo) {
-            const c = stepNo === 1 ? '#0284c7' : (stepNo === 2 ? '#059669' : '#d97706');
-            switch (zoneId) {
-                case 'neck_trapezius':
-                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
-                        <circle cx="90" cy="26" r="13" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-                        <path d="M40 68 Q90 40 140 68 L132 106 L48 106 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
-                        <path d="M77 38 L52 62" stroke="${c}" stroke-width="7" stroke-linecap="round"/>
-                        <path d="M103 38 L128 62" stroke="${c}" stroke-width="7" stroke-linecap="round"/>
-                    </svg>`;
-                case 'shoulder':
-                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
-                        <circle cx="72" cy="25" r="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-                        <path d="M36 62 Q72 42 114 56 L108 106 L42 106 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
-                        <path d="M114 56 L136 98" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/>
-                        <path d="M92 48 Q116 58 124 84" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>
-                    </svg>`;
-                case 'elbow_wrist':
-                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
-                        <path d="M24 54 L94 62 L152 80" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                        <circle cx="94" cy="62" r="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-                        <path d="M74 59 L126 72" stroke="${c}" stroke-width="7" stroke-linecap="round"/>
-                    </svg>`;
-                case 'thoracic_back':
-                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
-                        <circle cx="90" cy="22" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-                        <path d="M42 56 Q90 38 138 56 L130 108 L50 108 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
-                        <line x1="90" y1="44" x2="90" y2="98" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
-                        <path d="M72 56 L108 78" stroke="${c}" stroke-width="6" stroke-linecap="round"/>
-                        <path d="M108 56 L72 78" stroke="${c}" stroke-width="6" stroke-linecap="round"/>
-                    </svg>`;
-                case 'lumbar_pelvis':
-                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
-                        <rect x="64" y="18" width="52" height="36" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
-                        <path d="M46 66 Q90 54 134 66 L124 104 L56 104 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
-                        <path d="M54 64 Q90 76 126 64" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>
-                    </svg>`;
-                case 'hip_thigh':
-                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
-                        <path d="M62 20 L118 20 L110 56 L70 56 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
-                        <path d="M76 56 L72 106" stroke="#cbd5e1" stroke-width="22" stroke-linecap="round"/>
-                        <path d="M104 56 L108 106" stroke="#cbd5e1" stroke-width="22" stroke-linecap="round"/>
-                        <path d="M104 56 L108 98" stroke="${c}" stroke-width="7" stroke-linecap="round"/>
-                    </svg>`;
-                case 'knee':
-                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
-                        <path d="M84 16 L80 60 L92 106" stroke="#cbd5e1" stroke-width="20" stroke-linecap="round" fill="none"/>
-                        <circle cx="84" cy="60" r="11" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-                        <path d="M70 50 Q84 40 98 50" stroke="${c}" stroke-width="6" stroke-linecap="round" fill="none"/>
-                        <path d="M70 70 Q84 80 98 70" stroke="${c}" stroke-width="6" stroke-linecap="round" fill="none"/>
-                    </svg>`;
-                case 'ankle_foot':
-                default:
-                    return `<svg viewBox="0 0 180 120" class="w-full h-28 bg-slate-100 rounded-lg">
-                        <path d="M76 16 L76 84 L128 96" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                        <circle cx="76" cy="84" r="7" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-                        <path d="M66 66 L86 88 L112 94" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>
-                    </svg>`;
-            }
-        }
-
-        function renderBodyZoneButtons() {
-            const bar = document.getElementById('bodyZoneButtonsBar');
-            if (!bar) return;
-            bar.innerHTML = BODY_ZONES.map(z => {
-                const active = selectedBodyZoneId === z.id;
-                const cls = active
-                    ? 'px-2.5 py-1.5 rounded-xl text-[11px] font-black bg-sky-600 text-white shadow-sm transition'
-                    : 'px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition';
-                return `<button type="button" onclick="selectBodyZone('${z.id}')" class="${cls}">${z.label}</button>`;
-            }).join('');
-        }
-
-        function selectBodyZone(zoneId) {
-            selectedBodyZoneId = zoneId;
-            renderBodyZoneButtons();
-            renderTapingSection();
-            renderYoutubeShowcaseList();
-        }
-
-        function clearBodyZoneSelection() {
-            selectedBodyZoneId = null;
-            renderBodyZoneButtons();
-            renderTapingSection();
-            renderYoutubeShowcaseList();
-        }
-
-        function syncBodyZoneFromCheckedIds(checkedIds) {
-            if (!checkedIds || checkedIds.length === 0) {
-                return;
-            }
-            for (const id of checkedIds) {
-                if (SYMPTOM_TO_ZONE[id]) {
-                    selectedBodyZoneId = SYMPTOM_TO_ZONE[id];
-                    break;
+        function getCustomTapingItemsForSelection(checkedIds, activeRegion) {
+            const matched = [];
+            checkedIds.forEach(id => {
+                if (SYMPTOM_TAPING_MAP[id]) {
+                    matched.push({ ...SYMPTOM_TAPING_MAP[id] });
+                } else {
+                    let foundQ = null;
+                    let foundReg = activeRegion;
+                    for (const reg of ALL_REGIONS) {
+                        const q = evaluationData[reg].questions.find(item => item.id === id);
+                        if (q) {
+                            foundQ = q;
+                            foundReg = reg;
+                            break;
+                        }
+                    }
+                    if (foundQ) {
+                        const isPelvis = foundReg === 'pelvis';
+                        const isAnkle = foundReg === 'ankle';
+                        const defaultUrl = isPelvis
+                            ? 'https://www.youtube.com/watch?v=EhpxrnlzvCc'
+                            : (isAnkle
+                                ? `https://www.youtube.com/results?search_query=${encodeURIComponent(foundQ.name + ' 테이핑')}`
+                                : 'https://www.youtube.com/watch?v=If_L5PNtH8A');
+                        matched.push({
+                            tag: `${foundQ.name} 맞춤`,
+                            title: `${foundQ.name} 증상별 분석 및 테이핑 안내`,
+                            analysis: `${foundQ.why}과 관련된 증상으로, ${foundQ.standard} 여부를 확인하며 부담이 적은 범위에서 움직임을 보조하는 것이 좋습니다.`,
+                            area: `${foundQ.name} 관련 주변 근육 및 관절 라인`,
+                            tensionDesc: '시작점 텐션 없이 고정 / 본체 텐션 15~25%',
+                            tip: '통증이나 당김이 강해지면 즉시 텐션을 줄이거나 떼어내 주세요.',
+                            youtubeTitle: `${foundQ.name} 테이핑 방법 영상 보기`,
+                            youtubeUrl: defaultUrl
+                        });
+                    }
                 }
-            }
-        }
-
-        function handleStepPhotoUpload(zoneId, stepNo, e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            compressImageFile(file, 700, 0.78).then(dataUrl => {
-                if (!zoneStepCustomPhotos[zoneId]) {
-                    zoneStepCustomPhotos[zoneId] = {};
-                }
-                zoneStepCustomPhotos[zoneId][stepNo] = dataUrl;
-                renderTapingSection();
-            });
-        }
-
-        function clearStepPhoto(zoneId, stepNo) {
-            if (zoneStepCustomPhotos[zoneId] && zoneStepCustomPhotos[zoneId][stepNo]) {
-                delete zoneStepCustomPhotos[zoneId][stepNo];
-                renderTapingSection();
-            }
-        }
-
-        function renderTapingSection() {
-            const container = document.getElementById('tapingOverlaySection');
-            if (!container) return;
-
-            const zone = getZoneById(selectedBodyZoneId);
-            if (!zone) {
-                container.innerHTML = `
-                    <div class="p-6 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 text-center space-y-2">
-                        <p class="text-xs font-extrabold text-slate-800">테이핑 부위가 고정되어 있지 않습니다</p>
-                        <p class="text-[11px] text-slate-500 leading-relaxed">
-                            위의 <strong class="text-slate-800">전신 8대 부위 버튼(목·승모, 어깨, 팔꿈치·손목, 등·흉추, 허리·골반, 고관절·허벅지, 무릎, 발목·발바닥)</strong>을 누르거나, 좌측 40항목 기능평가에서 증상을 체크하면 해당 부위 3단계 테이핑 카드와 개별 사진 슬롯이 나타납니다.
-                        </p>
-                    </div>
-                `;
-                return;
-            }
-
-            const stepPhotos = zoneStepCustomPhotos[zone.id] || {};
-            const primaryVideoUrl = (zone.videos && zone.videos[0]) ? zone.videos[0].url : 'https://www.youtube.com';
-
-            const cardsHtml = zone.steps.map(st => {
-                const customImg = stepPhotos[st.stepNo];
-                const mediaHtml = customImg
-                    ? `<img src="${customImg}" alt="${zone.label} ${st.stepNo}단계" class="w-full h-28 object-cover rounded-lg">`
-                    : getBodyZoneIllustrationSvg(zone.id, st.stepNo);
-
-                return `
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex flex-col justify-between space-y-2 relative">
-                        <div class="relative">
-                            ${mediaHtml}
-                            <span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/85 text-white text-[11px] font-black flex items-center justify-center shadow">${st.stepNo}</span>
-                        </div>
-                        <div class="space-y-1">
-                            <p class="text-xs font-extrabold text-slate-900">${st.label}</p>
-                            <p class="text-[11px] text-slate-600 leading-snug">${st.desc}</p>
-                        </div>
-                        <div class="pt-1.5 border-t border-slate-200/80 flex items-center justify-between gap-1">
-                            <label class="flex-1 text-center py-1 px-1.5 bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 rounded-lg text-[10px] font-bold cursor-pointer transition">
-                                ${customImg ? `${st.stepNo}단 사진 교체` : `${st.stepNo}단 사진 넣기`}
-                                <input type="file" accept="image/*" onchange="handleStepPhotoUpload('${zone.id}', ${st.stepNo}, event)" class="hidden">
-                            </label>
-                            ${customImg ? `<button type="button" onclick="clearStepPhoto('${zone.id}', ${st.stepNo})" class="py-1 px-1.5 bg-slate-200 hover:bg-rose-100 hover:text-rose-700 text-slate-700 rounded-lg text-[10px] font-bold transition">삭제</button>` : ''}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            container.innerHTML = `
-                <div class="space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2 bg-sky-50/70 border border-sky-200/80 rounded-xl px-3.5 py-2.5">
-                        <div>
-                            <span class="text-[10px] font-extrabold text-sky-700 bg-white px-2 py-0.5 rounded border border-sky-200 mr-1.5">${zone.label}</span>
-                            <span class="text-xs font-extrabold text-slate-900">${zone.title}</span>
-                        </div>
-                        <a href="${primaryVideoUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-rose-600 hover:underline">
-                            ▶ 시연 영상 열기
-                        </a>
-                    </div>
-                    <p class="text-xs text-slate-700 leading-relaxed">${zone.summary}</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        ${cardsHtml}
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderYoutubeShowcaseList() {
-            const listEl = document.getElementById('youtubeShowcaseList');
-            const badgeEl = document.getElementById('youtubeContextBadge');
-            if (!listEl) return;
-
-            const zone = getZoneById(selectedBodyZoneId);
-            if (!zone) {
-                if (badgeEl) badgeEl.innerText = '부위 선택 전 대기 중';
-                listEl.innerHTML = `
-                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-[11px] text-slate-500 text-center">
-                        전신 8대 부위를 선택하거나 증상을 체크하면 해당 부위 맞춤 유튜브 시연 영상이 표시됩니다.
-                    </div>
-                `;
-                return;
-            }
-
-            if (badgeEl) badgeEl.innerText = `${zone.label} 맞춤 시연`;
-            const videos = zone.videos && zone.videos.length > 0 ? zone.videos : [];
-            listEl.innerHTML = videos.map(v => `
-                <a href="${v.url}" target="_blank" rel="noopener noreferrer"
-                    class="flex items-center gap-3 p-2 rounded-xl border border-slate-200 hover:border-rose-300 hover:bg-rose-50/30 transition group">
-                    <div class="relative w-24 h-14 rounded-lg bg-slate-900 flex items-center justify-center flex-shrink-0 overflow-hidden">
-                        <span class="w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-black group-hover:scale-105 transition">▶</span>
-                        <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-white text-[10px] font-bold">${v.duration}</span>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <p class="text-xs font-extrabold text-slate-900 truncate">${v.title}</p>
-                        <p class="text-[11px] text-slate-500 truncate mt-0.5">${v.subtitle}</p>
-                    </div>
-                </a>
-            `).join('');
-        }
-
-        function renderVasLineChart(sessions = []) {
-            const svg = document.getElementById('vasLineChart');
-            const badge = document.getElementById('vasTrendBadge');
-            if (!svg) return;
-
-            const pointsData = sessions.length > 0
-                ? sessions.map((s, i) => ({
-                    label: `${i + 1}회차`,
-                    val: Number(s.vasAfter !== '' && s.vasAfter != null ? s.vasAfter : (s.vasBefore || 5))
-                }))
-                : [
-                    { label: '1회차', val: 7 },
-                    { label: '2회차', val: 6 },
-                    { label: '3회차', val: 4 },
-                    { label: '4회차', val: 3 },
-                    { label: '5회차', val: 2 }
-                ];
-
-            if (badge) {
-                badge.innerText = sessions.length > 0 ? `저장된 ${sessions.length}회차 추이` : '예시 추이 · 세션 저장 시 갱신';
-            }
-
-            const width = 520;
-            const height = 160;
-            const padL = 36;
-            const padR = 24;
-            const padT = 18;
-            const padB = 28;
-            const plotW = width - padL - padR;
-            const plotH = height - padT - padB;
-
-            let gridLines = '';
-            [0, 5, 10].forEach(tick => {
-                const y = padT + plotH - (tick / 10) * plotH;
-                gridLines += `<line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1"/>
-                              <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${tick}</text>`;
             });
 
-            const coords = pointsData.map((d, idx) => {
-                const clamped = Math.max(0, Math.min(10, isNaN(d.val) ? 5 : d.val));
-                const x = pointsData.length === 1
-                    ? padL + plotW / 2
-                    : padL + (idx / (pointsData.length - 1)) * plotW;
-                const y = padT + plotH - (clamped / 10) * plotH;
-                return { x, y, label: d.label, val: clamped };
-            });
+            if (matched.length === 0) {
+                const fallbackId = activeRegion === 'pelvis' ? 'p1' : (activeRegion === 'ankle' ? 'a1' : 's9');
+                matched.push({ ...SYMPTOM_TAPING_MAP[fallbackId] });
+            }
 
-            const polylinePoints = coords.map(c => `${c.x},${c.y}`).join(' ');
-            const dotsAndLabels = coords.map(c => `
-                <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
-                <text x="${c.x}" y="${c.y - 8}" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">${c.val}</text>
-                <text x="${c.x}" y="${height - 8}" text-anchor="middle" font-size="10" fill="#64748b">${c.label}</text>
-            `).join('');
-
-            svg.innerHTML = `
-                ${gridLines}
-                <polyline points="${polylinePoints}" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                ${dotsAndLabels}
-            `;
+            return matched.slice(0, 3);
         }
 
-        function jumpToSection(id) {
-            const el = document.getElementById(id);
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        let activeTapingItems = [{ ...SYMPTOM_TAPING_MAP.s6 }];
+
+        function rebuildActiveTapingItems(checkedIds, activeRegion) {
+            activeTapingItems = getCustomTapingItemsForSelection(checkedIds, activeRegion);
+            refreshOverlayContainer();
+        }
+
+        function renderTargetedTapingCard(item) {
+            return `
+<div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold">${item.tag}</span>
+      <span class="text-xs sm:text-sm font-extrabold text-slate-900">${item.title}</span>
+    </div>
+    <a href="${item.youtubeUrl}" target="_blank" rel="noopener noreferrer"
+       class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-extrabold inline-flex items-center gap-1.5 transition shadow-sm">
+      ▶ 유튜브 시연 영상 보기
+    </a>
+  </div>
+
+  <div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200 text-xs text-slate-800 leading-relaxed">
+    <p class="font-bold text-sky-900 mb-1">🔎 증상·부위 분석</p>
+    <p>${item.analysis}</p>
+  </div>
+
+  <div class="space-y-1.5 text-xs">
+    <p class="font-bold text-slate-900 leading-relaxed">• 적용 부위: <span class="font-medium text-slate-700">${item.area}</span></p>
+    <p class="font-bold text-slate-900 leading-relaxed">• 당기는 힘(텐션): <span class="text-sky-800">${item.tensionDesc}</span></p>
+    <p class="font-bold text-slate-900 leading-relaxed">• 참고 영상: <a href="${item.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="text-rose-600 hover:underline font-bold">${item.youtubeTitle} ↗</a></p>
+    <p class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-950 font-medium leading-relaxed">💡 현장 안내: ${item.tip}</p>
+  </div>
+</div>`;
+        }
+
+        function buildTargetedTapingSectionHtml() {
+            return `
+<div id="tapingOverlaySection" class="mt-5 p-4 rounded-2xl bg-[#faf6f0] border border-amber-200 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h4 class="text-sm font-extrabold text-slate-900">선택 증상·부위별 분석 및 유튜브 테이핑 시연</h4>
+    <span class="text-[11px] font-bold text-amber-900 bg-white px-2.5 py-0.5 rounded-full border border-amber-200">선택 증상 전용 ${activeTapingItems.length}건</span>
+  </div>
+  <div id="tapingStepsList" class="space-y-3">
+    ${activeTapingItems.map(item => renderTargetedTapingCard(item)).join('')}
+  </div>
+</div>`;
+        }
+
+        function refreshOverlayContainer() {
+            const section = document.getElementById('tapingOverlaySection');
+            if (!section) return;
+            const temp = document.createElement('div');
+            temp.innerHTML = buildTargetedTapingSectionHtml();
+            section.replaceWith(temp.firstElementChild);
         }
 
         let currentRegion = 'scapula';
@@ -1153,10 +865,7 @@
             checkLicenseOnLoad();
             syncApiKeyStatusUI();
             renderEvaluationForm();
-            renderBodyZoneButtons();
-            renderTapingSection();
-            renderYoutubeShowcaseList();
-            renderVasLineChart([]);
+            rebuildActiveTapingItems([], 'scapula');
             await migrateLegacyClientsIfNeeded();
             await loadClientList();
         });
@@ -1377,18 +1086,15 @@
                     if (el) el.checked = false;
                 });
             });
-            selectedBodyZoneId = null;
-            zoneStepCustomPhotos = {};
-            renderBodyZoneButtons();
-            renderTapingSection();
-            renderYoutubeShowcaseList();
             updateCheckedCountBadge();
+            rebuildActiveTapingItems([], currentRegion);
             document.getElementById('customPainInput').value = '';
             removeInstantPhoto();
             document.getElementById('reportBox').classList.add('hidden');
             document.getElementById('reportPlaceholder').classList.remove('hidden');
             document.getElementById('reportContent').innerHTML = '';
             document.getElementById('categorySummaryCards').innerHTML = '';
+            document.getElementById('fallbackVideoLinksList').innerHTML = '';
             lastRawHtmlReport = '';
             document.getElementById('vasBefore').value = '';
             document.getElementById('vasAfter').value = '';
@@ -1442,15 +1148,15 @@
                 const list = grouped[reg] || [];
                 const previewText = list.length > 0
                     ? list.slice(0, 2).map(i => i.name).join(', ') + (list.length > 2 ? ` 외 ${list.length - 2}건` : '')
-                    : '선택 없음';
+                    : '선택 항목 없음';
                 return `
                     <button type="button" onclick="filterReportByCategory('${reg}')"
-                        class="text-left p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 transition space-y-1">
+                        class="text-left p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 transition space-y-1">
                         <div class="flex items-center justify-between">
-                            <span class="font-extrabold text-amber-300 text-[11px]">${REGION_SHORT_LABELS[reg]}</span>
+                            <span class="font-extrabold text-amber-300">${REGION_SHORT_LABELS[reg]}</span>
                             <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">${list.length}건</span>
                         </div>
-                        <p class="text-[10px] text-slate-300 truncate">${previewText}</p>
+                        <p class="text-[11px] text-slate-300 truncate">${previewText}</p>
                     </button>
                 `;
             }).join('');
@@ -1478,10 +1184,6 @@
             const ids = getCheckedIdsList();
             const badge = document.getElementById('checkedCountBadge');
             if (badge) badge.innerText = `선택 ${ids.length} / 40`;
-            syncBodyZoneFromCheckedIds(ids);
-            renderBodyZoneButtons();
-            renderTapingSection();
-            renderYoutubeShowcaseList();
         }
 
         function switchRegion(region) {
@@ -1491,10 +1193,11 @@
                 const btn = document.getElementById('region' + r.charAt(0).toUpperCase() + r.slice(1) + 'Btn');
                 if (!btn) return;
                 btn.className = (r === region)
-                    ? 'py-1.5 rounded-lg bg-white text-emerald-700 shadow-sm border border-slate-200 font-bold'
-                    : 'py-1.5 rounded-lg text-slate-500 hover:text-slate-900';
+                    ? 'py-2 rounded-lg bg-white text-emerald-700 shadow-sm border border-slate-200 font-bold'
+                    : 'py-2 rounded-lg text-slate-500 hover:text-slate-900';
             });
             renderEvaluationForm(prevChecks);
+            rebuildActiveTapingItems(getCheckedIdsList(), currentRegion);
         }
 
         function escapeAttr(val) {
@@ -1508,12 +1211,12 @@
         function renderEvaluationForm(savedChecks = {}) {
             const container = document.getElementById('evalSection');
             const data = evaluationData[currentRegion];
-            let html = `<p class="text-[11px] font-bold text-emerald-700 mb-1.5">${data.title}</p>`;
+            let html = `<p class="text-xs font-bold text-emerald-700 mb-2">${data.title}</p>`;
             data.questions.forEach(q => {
                 const isChecked = savedChecks[q.id] ? 'checked' : '';
                 html += `
-                    <div class="flex items-center justify-between p-2 rounded-xl border border-slate-200 bg-slate-50 hover:border-emerald-300 transition">
-                        <label class="flex items-center gap-2 cursor-pointer flex-1">
+                    <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-emerald-300 transition">
+                        <label class="flex items-center gap-2.5 cursor-pointer flex-1">
                             <input type="checkbox" id="${q.id}" ${isChecked} onchange="updateCheckedCountBadge()" class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 bg-white">
                             <span class="text-xs text-slate-800 font-medium">${q.label}</span>
                         </label>
@@ -1522,7 +1225,7 @@
                             data-guide-method="${escapeAttr(q.method)}"
                             data-guide-standard="${escapeAttr(q.standard)}"
                             onclick="openGuideModalFromBtn(this)"
-                            class="px-2 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg text-[10px] font-bold hover:bg-emerald-100 transition flex items-center gap-1 flex-shrink-0">
+                            class="px-2 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg text-[11px] font-bold hover:bg-emerald-100 transition flex items-center gap-1 flex-shrink-0">
                             <i data-lucide="info" class="w-3 h-3"></i> 가이드
                         </button>
                     </div>
@@ -1605,7 +1308,7 @@
             document.getElementById('photoPlaceholder').classList.remove('hidden');
             document.getElementById('removePhotoBtn').classList.add('hidden');
             document.getElementById('photoObservationHint').innerText =
-                '※ 촬영 각도·조명·옷차림에 따라 차이가 있을 수 있으며, 의료적 진단이 아닌 시각 관찰 참고용입니다.';
+                '※ 사진 각도·조명·옷차림에 따라 차이가 있을 수 있으며, 의료적 진단이 아닌 시각 관찰 참고용입니다.';
         }
 
         function extractModelHtml(rawText) {
@@ -1619,6 +1322,19 @@
                 return trimmed;
             }
             return `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 whitespace-pre-line leading-relaxed text-slate-800">${trimmed}</div>`;
+        }
+
+        function renderFallbackVideoLinks(checkedNames, customPain) {
+            const listEl = document.getElementById('fallbackVideoLinksList');
+            const queries = [];
+            checkedNames.slice(0, 3).forEach(name => queries.push(`${name} 쉬운 스트레칭 운동`));
+            if (customPain) queries.push(`${customPain} 따라하기 운동`);
+            if (queries.length === 0) queries.push('어깨 골반 코어 쉬운 교정 운동');
+
+            listEl.innerHTML = queries.map(q => {
+                const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+                return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold inline-flex items-center gap-1 transition">▶ ${q}</a>`;
+            }).join('');
         }
 
         function buildCategoryPanelsFallbackHtml(grouped, customPain, hasPhoto) {
@@ -1635,10 +1351,10 @@
                     : '';
 
                 return `
-                    <div class="category-panel p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2" data-category="${reg}">
+                    <div class="category-panel p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2" data-category="${reg}">
                         <div class="flex items-center justify-between gap-2">
-                            <h5 class="text-xs font-extrabold text-slate-900">${title}</h5>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white border border-slate-200 text-slate-700">${badgeText}</span>
+                            <h5 class="text-xs sm:text-sm font-extrabold text-slate-900">${title}</h5>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-700">${badgeText}</span>
                         </div>
                         ${itemListHtml}
                         ${extraNote}
@@ -1664,11 +1380,13 @@
 
             const grouped = getGroupedCheckedItems();
             let evaluatedItems = [];
+            let checkedNames = [];
             let checkedIds = [];
 
             ALL_REGIONS.forEach(reg => {
                 grouped[reg].forEach(q => {
                     evaluatedItems.push(`[${REGION_SHORT_LABELS[reg]}] ${q.label} (${q.why})`);
+                    checkedNames.push(q.name);
                     checkedIds.push(q.id);
                 });
             });
@@ -1679,10 +1397,7 @@
                 return;
             }
 
-            syncBodyZoneFromCheckedIds(checkedIds);
-            renderBodyZoneButtons();
-            renderTapingSection();
-            renderYoutubeShowcaseList();
+            rebuildActiveTapingItems(checkedIds, currentRegion);
             renderCategorySummaryCards(grouped);
 
             const currentDt = getCurrentKoreanDateTime();
@@ -1697,7 +1412,8 @@
 
             reportPlaceholder.classList.add('hidden');
             reportBox.classList.remove('hidden');
-            reportContent.innerHTML = `<div class="text-center py-8"><i data-lucide="loader" class="w-7 h-7 animate-spin text-emerald-600 mx-auto mb-2"></i><p class="text-xs text-slate-500 font-bold">사진 관찰과 카테고리별 맞춤 운동 리포트를 생성 중입니다...</p></div>`;
+            renderFallbackVideoLinks(checkedNames, customPain);
+            reportContent.innerHTML = `<div class="text-center py-12"><i data-lucide="loader" class="w-8 h-8 animate-spin text-emerald-600 mx-auto mb-3"></i><p class="text-xs text-slate-500 font-bold">사진 관찰과 카테고리별 맞춤 운동·테이핑 리포트를 생성 중입니다...</p></div>`;
             lucide.createIcons();
 
             const photoInstruction = instantBase64Photo
@@ -1752,8 +1468,9 @@
                     ? parsedHtml
                     : `${parsedHtml}<div class="space-y-3 mt-4">${buildCategoryPanelsFallbackHtml(grouped, customPain, Boolean(instantBase64Photo))}</div>`;
 
-                reportContent.innerHTML = dateBannerHtml + categorySectionHtml;
-                lastRawHtmlReport = dateBannerHtml + categorySectionHtml;
+                const finalHtml = dateBannerHtml + categorySectionHtml + buildTargetedTapingSectionHtml();
+                reportContent.innerHTML = finalHtml;
+                lastRawHtmlReport = finalHtml;
                 filterReportByCategory('all');
                 lucide.createIcons();
             } catch (err) {
@@ -1778,8 +1495,6 @@
             if (currentVal) {
                 select.value = currentVal;
                 await loadClientData();
-            } else {
-                renderVasLineChart([]);
             }
         }
 
@@ -1787,11 +1502,7 @@
             const id = document.getElementById('clientSelect').value;
             const infoBox = document.getElementById('clientInfoBox');
             const historyList = document.getElementById('sessionHistoryList');
-            if (!id) {
-                infoBox.classList.add('hidden');
-                renderVasLineChart([]);
-                return;
-            }
+            if (!id) { infoBox.classList.add('hidden'); return; }
 
             const clients = await getAllClientsFromDB();
             const client = clients.find(c => String(c.id) === String(id));
@@ -1799,7 +1510,6 @@
                 infoBox.classList.remove('hidden');
                 document.getElementById('infoName').innerText = client.name;
                 document.getElementById('infoSessionCount').innerText = `${client.sessions.length}회차`;
-                renderVasLineChart(client.sessions || []);
 
                 if (client.sessions.length > 0) {
                     historyList.innerHTML = client.sessions.slice().reverse().map((s, idx) => {
@@ -1833,7 +1543,7 @@
             });
 
             await upsertClientToDB(client);
-            alert('세션 기록이 IndexedDB 아카이브에 저장되고 VAS 차트에 반영되었습니다.');
+            alert('세션 기록이 IndexedDB 아카이브에 저장되었습니다.');
             document.getElementById('vasBefore').value = '';
             document.getElementById('vasAfter').value = '';
             document.getElementById('sessionMemo').value = '';
