@@ -108,7 +108,7 @@
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold tracking-wide">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 rehab-pulse-ring"></span>
-                        40가지 기능검사 · IndexedDB 저장 · 증상별 4단계 운동법 · 맞춤 테이핑 영상 바로가기
+                        40가지 기능검사 · 소도구 맞춤 4단계 운동법 · 증상·부위별 테이핑 영상 바로가기
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight text-white">
@@ -117,7 +117,7 @@
                     </h1>
 
                     <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-                        40가지 기능검사, 자동 압축 체형 사진 분석, 증상별 4단계 운동 가이드, 그리고 고객의 증상과 부위에 맞는 테이핑 영상 바로가기를 제공합니다.
+                        40가지 기능검사, 자동 압축 체형 사진 분석, 다양한 소도구를 활용한 해부학적 4단계 운동 가이드, 그리고 고객의 증상과 부위에 맞는 테이핑 영상 바로가기를 제공합니다.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -329,11 +329,53 @@
                     <button id="regionIntegratedBtn" onclick="switchRegion('integrated')" class="py-2 rounded-lg text-slate-500 hover:text-slate-900">통합동작 (10)</button>
                 </div>
 
-                <div id="evalSection" class="space-y-2 mb-4 max-h-[320px] overflow-y-auto pr-1"></div>
+                <div id="evalSection" class="space-y-2 mb-4 max-h-[300px] overflow-y-auto pr-1"></div>
 
+                <!-- 활용 소도구 선택 -->
                 <div class="space-y-2 pt-3 border-t border-slate-200">
-                    <label class="block text-xs font-semibold text-slate-500">추가 통증 부위 및 동작 특이사항</label>
-                    <input type="text" id="customPainInput" oninput="syncTapingVideoShortcuts()" placeholder="예: 스쿼트 시 우측 고관절 찝힘, 만세할 때 어깨 통증" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-slate-700">활용 소도구 선택 (맞춤 큐잉·세팅 반영)</label>
+                        <button type="button" onclick="selectAllProps()" class="text-[10px] font-bold text-emerald-700 hover:underline">전체 선택</button>
+                    </div>
+                    <div id="propSelectorGrid" class="flex flex-wrap gap-1.5">
+                        <label class="cursor-pointer">
+                            <input type="checkbox" value="맨몸·벽·매트" checked class="prop-checkbox peer hidden">
+                            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">맨몸·벽·매트</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="checkbox" value="폼롤러" checked class="prop-checkbox peer hidden">
+                            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">폼롤러</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="checkbox" value="마사지볼·땅콩볼" checked class="prop-checkbox peer hidden">
+                            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">마사지볼·땅콩볼</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="checkbox" value="미니루프밴드" checked class="prop-checkbox peer hidden">
+                            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">미니루프밴드</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="checkbox" value="세라밴드·튜빙밴드" checked class="prop-checkbox peer hidden">
+                            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">세라밴드·튜빙</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="checkbox" value="짐볼·필라테스링" class="prop-checkbox peer hidden">
+                            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">짐볼·필라테스링</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="checkbox" value="덤벨·케틀벨" class="prop-checkbox peer hidden">
+                            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">덤벨·케틀벨</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="checkbox" value="요가블록·스텝박스" class="prop-checkbox peer hidden">
+                            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">요가블록·스텝박스</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="space-y-2 pt-3 mt-3 border-t border-slate-200">
+                    <label class="block text-xs font-semibold text-slate-500">추가 통증 부위 · 동작 특이사항 · 현장 메모</label>
+                    <input type="text" id="customPainInput" oninput="syncTapingVideoShortcuts()" placeholder="예: 스쿼트 시 우측 고관절 찝힘, 만세할 때 우측 어깨 상부 찝힘" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500 font-medium">
                 </div>
 
                 <button onclick="generateAiProtocol()" class="w-full mt-4 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
@@ -382,7 +424,7 @@
                 </div>
                 <h3 class="text-base font-bold text-slate-800">회원 맞춤 시각적 리포트 대기 중</h3>
                 <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                    40가지 검사 항목을 체크하고 <span class="text-emerald-700 font-bold">[시각적 해부학 카드 리포트 생성]</span>을 누르면 현재 날짜 기준의 증상별 4단계 운동 가이드와 고객의 증상·부위에 맞는 테이핑 영상 바로가기가 생성됩니다.
+                    40가지 검사 항목과 활용할 소도구를 선택한 뒤 <span class="text-emerald-700 font-bold">[시각적 해부학 카드 리포트 생성]</span>을 누르면, 체크한 증상별 해부학적 4단계 정밀 운동법과 맞춤 테이핑 영상 바로가기가 생성됩니다.
                 </p>
             </div>
 
@@ -568,6 +610,9 @@
             });
         }
 
+        // =========================================================================
+        // 3. 40가지 기능평가 + 해부학적 타겟·4단계 운동 매핑 데이터
+        // =========================================================================
         const ALL_REGIONS = ['scapula', 'pelvis', 'ankle', 'integrated'];
         const REGION_SHORT_LABELS = {
             scapula: '상체·목',
@@ -579,64 +624,396 @@
             scapula: {
                 title: "상체 및 목 통증/기능 평가 (10가지)",
                 questions: [
-                    { id: "s1", name: "상부승모근 TP & 두통", label: "상부승모근 TP: 목 뻐근함, 관절자극 두통", why: "목 뒤쪽 긴장 및 경추 회전 제한 평가", method: "앉은 자세에서 상부승모근 긴장도 및 압통 촉진", standard: "대칭적 긴장 및 통증 유무 확인" },
-                    { id: "s2", name: "견갑거근 단축 & 락킹", label: "견갑거근: 고개 한쪽으로 돌릴 때 담 결림", why: "상견각 부착부 압박 및 견갑골 상방 회전 제한 평가", method: "목을 반대쪽으로 숙인 후 회전 시 상각 부위 통증 확인", standard: "측굴 및 회전 각도 제한 발생" },
-                    { id: "s3", name: "소흉근 단축 & 라운드숄더", label: "소흉근 단축: 어깨 전면 찝힘 및 굽은 등", why: "견갑골 전방경사 및 흉곽 정렬 평가", method: "바로 누운 상태에서 어깨 전면 및 견봉 위치 관찰", standard: "견봉이 바닥으로부터 들림" },
-                    { id: "s4", name: "전거근 약화 & 익상견갑", label: "전거근 약화: 푸시업 시 날개뼈 뜸", why: "흉벽 밀착력 저하 및 견갑골 안정화 평가", method: "벽 푸시업 시 견갑골 하각 들림 현상 관찰", standard: "하각이 흉곽에서 뜸" },
-                    { id: "s5", name: "극상근 회전근개 부하", label: "극상근 건병증: 팔 들 때 90도 구간 찌릿함", why: "견봉하 공간 협소화 및 회전근개 마찰 평가", method: "팔 외전/내회전 상태에서 90도 부근 통증 확인", standard: "특정 각도 구간 통증" },
-                    { id: "s6", name: "흉추 회전 변위 (T-Spine)", label: "흉추 회전 제한: 등 뒤 뻐근함 및 회전 각도 부족", why: "요추 보상 차단 및 흉추 분절 가동범위 측정", method: "네발 기기 자세에서 좌우 흉추 회전 각도 비교", standard: "좌우 회전 비대칭 확인" },
-                    { id: "s7", name: "사각근 증후군 (TOS)", label: "사각근 과긴장: 팔 저림 및 쇄골 아래 압통", why: "상완신경총 부하 및 경추 전측면 긴장 평가", method: "고개 회전 및 심호흡 시 감각·맥박 변화 확인", standard: "저림 또는 맥박 약화 발생" },
-                    { id: "s8", name: "대흉근 쇄골부 단축", label: "대흉근 단축: 팔 수평 외전 제한", why: "상완골 내회전 변위 및 흉곽 가동성 평가", method: "앙와위에서 팔 수평 외전 가동범위 측정", standard: "바닥 수평 도달 제한" },
-                    { id: "s9", name: "능형근 만성 긴장", label: "능형근 통증: 날개뼈 사이 쑤심", why: "견갑골 후인근 피로도 및 상체 정렬 평가", method: "견갑골 사이 능형근 촉진 및 압통 확인", standard: "국소 압통 및 긴장" },
-                    { id: "s10", name: "상완이두근 장두 건염", label: "이두근 장두: 어깨 앞쪽 홈 부위 통증", why: "결절간구 내 건마찰 및 어깨 전면 부하 평가", method: "저항 주며 어깨 굴곡 시 결절간구 압통 확인", standard: "결절간구 부위 통증 유발" }
+                    {
+                        id: "s1", name: "상부승모근 TP & 두통", label: "상부승모근 TP: 목 뻐근함, 관절자극 두통",
+                        why: "목 뒤쪽 긴장 및 경추 회전 제한 평가", method: "앉은 자세에서 상부승모근 긴장도 및 압통 촉진", standard: "대칭적 긴장 및 통증 유무 확인",
+                        targetMuscles: "상부승모근(Upper Trapezius), 후두하근, 심부경추굴곡근",
+                        step1Drill: "벽에 마사지볼·땅콩볼을 대고 목과 어깨가 만나는 상부승모근 능선 위 압통점을 찾아 턱을 당긴 채 30초 지그시 압박 이완",
+                        step2Drill: "의자 좌판을 한 손으로 잡아 어깨를 고정한 뒤 반대 손으로 머리를 대각선 앞쪽으로 당겨 상부승모근·견갑거근 신장",
+                        step3Drill: "벽에 뒤통수와 등을 붙이고 턱을 수평으로 당기는 친턱(Chin Tuck) + 세라밴드 로우 숄더 디프레션으로 하부승모근 활성",
+                        step4Drill: "밴드/케이블 스캐퓰러 리트랙션 & 오버헤드 리치 시 어깨가 귀 쪽으로 으쓱하지 않게 견갑 하강 유지"
+                    },
+                    {
+                        id: "s2", name: "견갑거근 단축 & 락킹", label: "견갑거근: 고개 한쪽으로 돌릴 때 담 결림",
+                        why: "상견각 부착부 압박 및 견갑골 상방 회전 제한 평가", method: "목을 반대쪽으로 숙인 후 회전 시 상각 부위 통증 확인", standard: "측굴 및 회전 각도 제한 발생",
+                        targetMuscles: "견갑거근(Levator Scapulae), 전거근, 하부승모근",
+                        step1Drill: "날개뼈 위쪽 안쪽 모서리(상각)와 벽 사이에 마사지볼을 대고 팔을 반대쪽 어깨로 교차해 견갑골을 벌린 뒤 압박 이완",
+                        step2Drill: "한 팔을 만세하여 머리 뒤에 얹어 날개뼈를 상방회전시킨 상태에서 고개를 반대쪽 겨드랑이 방향으로 숙여 견갑거근 신장",
+                        step3Drill: "벽에 전완을 대고 팔꿈치를 위로 미는 월 슬라이드(Wall Slide) 또는 세라밴드 손목 걸고 월 슬라이드로 상방회전 협응",
+                        step4Drill: "양팔 랜드마인 프레스 또는 밴드 오버헤드 프레스에서 목 긴장 없이 날개뼈가 부드럽게 위·바깥으로 회전하는 패턴 학습"
+                    },
+                    {
+                        id: "s3", name: "소흉근 단축 & 라운드숄더", label: "소흉근 단축: 어깨 전면 찝힘 및 굽은 등",
+                        why: "견갑골 전방경사 및 흉곽 정렬 평가", method: "바로 누운 상태에서 어깨 전면 및 견봉 위치 관찰", standard: "견봉이 바닥으로부터 들림",
+                        targetMuscles: "소흉근(Pectoralis Minor), 대흉근, 중·하부승모근",
+                        step1Drill: "쇄골 바깥쪽 아래 오훼돌기 주변에 마사지볼을 대고 벽에 기대어 가슴 앞쪽 근육을 30~45초 부드럽게 롤링 이완",
+                        step2Drill: "폼롤러를 척추 세로 방향으로 깔고 누워 양팔을 W자·Y자로 벌려 가슴 앞면과 흉곽을 중력으로 오픈",
+                        step3Drill: "세라밴드를 양손에 감고 팔꿈치를 옆구리에 붙인 상태에서 바깥으로 당기는 밴드 풀 아파트(Band Pull-Apart)로 견갑 후인·하강 활성",
+                        step4Drill: "네발기기 또는 스탠딩 T-스파인 오픈 북(Open Book) 회전과 밴드 로우를 결합해 가슴을 편 상태의 상체 당기기 패턴 확립"
+                    },
+                    {
+                        id: "s4", name: "전거근 약화 & 익상견갑", label: "전거근 약화: 푸시업 시 날개뼈 뜸",
+                        why: "흉벽 밀착력 저하 및 견갑골 안정화 평가", method: "벽 푸시업 시 견갑골 하각 들림 현상 관찰", standard: "하각이 흉곽에서 뜸",
+                        targetMuscles: "전거근(Serratus Anterior), 하부승모근, 복사근",
+                        step1Drill: "옆으로 누워 겨드랑이 아래 갈비뼈 측면(광배근·전거근 경계)에 폼롤러를 대고 호흡하며 40초 근막 이완",
+                        step2Drill: "네발기기 자세에서 한 팔을 반대쪽 겨드랑이 아래로 깊게 밀어 넣는 쓰레드 더 니들(Thread the Needle)로 흉추·견갑 가동성 확보",
+                        step3Drill: "등 뒤에 세라밴드를 두르거나 손목에 미니루프밴드를 걸고 네발기기 견갑 전인(Scapular Push-up)으로 날개뼈를 갈비뼈에 밀착",
+                        step4Drill: "폼롤러를 벽에 전완으로 밀어 올리는 베어 크롤 월 슬라이드로 상지 지지 시 익상견갑 없는 전인 안정화 유지"
+                    },
+                    {
+                        id: "s5", name: "극상근 회전근개 부하", label: "극상근 건병증: 팔 들 때 90도 구간 찌릿함",
+                        why: "견봉하 공간 협소화 및 회전근개 마찰 평가", method: "팔 외전/내회전 상태에서 90도 부근 통증 확인", standard: "특정 각도 구간 통증",
+                        targetMuscles: "극상근(Supraspinatus), 극하근, 견갑하근, 하부승모근",
+                        step1Drill: "날개뼈 가시 위·아래(극하근·소원근) 및 후면 삼각근 부위에 마사지볼을 대고 벽에서 부드럽게 압박 이완",
+                        step2Drill: "옆으로 누워 아래쪽 팔꿈치를 90도로 굽히고 반대 손으로 손목을 바닥 쪽으로 지그시 누르는 슬리퍼 스트레칭(통증 없는 범위)",
+                        step3Drill: "수건/요가블록을 옆구리와 팔꿈치 사이에 끼우고 세라밴드를 당기는 사이드라인·스탠딩 어깨 외회전(External Rotation) 등척성·동적 강화",
+                        step4Drill: "엄지가 천장을 향한 스캡션(Scaption, 견갑면 30도 앞쪽) 방향으로 가벼운 덤벨/밴드 레이즈를 통증 없는 80~110도 구간 제어"
+                    },
+                    {
+                        id: "s6", name: "흉추 회전 변위 (T-Spine)", label: "흉추 회전 제한: 등 뒤 뻐근함 및 회전 각도 부족",
+                        why: "요추 보상 차단 및 흉추 분절 가동범위 측정", method: "네발 기기 자세에서 좌우 흉추 회전 각도 비교", standard: "좌우 회전 비대칭 확인",
+                        targetMuscles: "흉추 다열근, 흉최장근, 외·내복사근, 능형근",
+                        step1Drill: "견갑골 사이 흉추 1~12번 라인에 폼롤러 또는 땅콩볼을 가로로 대고 엉덩이를 든 채 위아래로 천천히 분절 롤링",
+                        step2Drill: "옆으로 누워 위쪽 무릎을 폼롤러/요가블록 위에 고정(허리 회전 차단)한 뒤 위쪽 팔을 반원 그리며 여는 흉추 오픈 북 스트레칭",
+                        step3Drill: "네발기기 자세에서 한 손을 머리 뒤에 대고 팔꿈치를 천장으로 열며 내쉬는 호흡에 복사근·흉추 신전근 활성",
+                        step4Drill: "반무릎(Half-Kneeling) 자세에서 세라밴드 팔로프 프레스(Pallof Press) 및 흉추 로테이션 프레스로 골반 고정 후 상체 회전 통합"
+                    },
+                    {
+                        id: "s7", name: "사각근 증후군 (TOS)", label: "사각근 과긴장: 팔 저림 및 쇄골 아래 압통",
+                        why: "상완신경총 부하 및 경추 전측면 긴장 평가", method: "고개 회전 및 심호흡 시 감각·맥박 변화 확인", standard: "저림 또는 맥박 약화 발생",
+                        targetMuscles: "전·중·후사각근(Scalenes), 흉쇄유돌근, 횡격막",
+                        step1Drill: "손가락 끝으로 쇄골 위쪽 목 옆선(사각근)과 쇄골 아래 쇄골하근 부위를 강하게 누르지 않고 피부만 지그시 당기며 호흡 이완",
+                        step2Drill: "한 손을 엉덩이 아래 깔고 고개를 반대쪽으로 기울인 뒤 천장을 살짝 바라보며 횡격막 복식호흡으로 흉곽 상부 긴장 완화",
+                        step3Drill: "바로 누워 머리를 바닥에서 1cm만 살짝 띄우거나 수건을 목 뒤에 대고 지그시 누르는 심부경추굴곡근(Deep Neck Flexor) 지구력 운동",
+                        step4Drill: "짐볼/의자에 바르게 앉아 360도 횡격막 호흡을 유지하며 양팔 세라밴드 로우를 수행해 목 앞근육의 호흡 보상 제거"
+                    },
+                    {
+                        id: "s8", name: "대흉근 쇄골부 단축", label: "대흉근 단축: 팔 수평 외전 제한",
+                        why: "상완골 내회전 변위 및 흉곽 가동성 평가", method: "앙와위에서 팔 수평 외전 가동범위 측정", standard: "바닥 수평 도달 제한",
+                        targetMuscles: "대흉근 쇄골부(Pectoralis Major), 후면삼각근, 중부승모근",
+                        step1Drill: "쇄골 아래 가슴 상부 근섬유 결을 따라 마사지볼을 대고 팔을 위아래로 천천히 움직이며 능동적 근막 이완(Pin & Stretch)",
+                        step2Drill: "문틀이나 벽 모서리에 전완을 Y자(120도)와 T자(90도)로 대고 한 발 앞으로 내디뎌 가슴 앞면 25초씩 신장",
+                        step3Drill: "엎드린 자세(배 아래 수건 지지)에서 엄지를 천장으로 향하게 양팔을 Y·T자로 들어 올리는 프론 Y-T 레이즈(또는 세라밴드 Y-레이즈)",
+                        step4Drill: "스탠딩 밴드 페이스 풀(Face Pull)로 팔을 벌리면서 동시에 어깨 외회전·견갑 후인을 결합한 상체 정렬 통합"
+                    },
+                    {
+                        id: "s9", name: "능형근 만성 긴장", label: "능형근 통증: 날개뼈 사이 쑤심",
+                        why: "견갑골 후인근 피로도 및 상체 정렬 평가", method: "견갑골 사이 능형근 촉진 및 압통 확인", standard: "국소 압통 및 긴장",
+                        targetMuscles: "대·소능형근(Rhomboids), 전거근, 하부승모근",
+                        step1Drill: "척추 뼈를 피해 날개뼈 안쪽 경계와 척추 사이 근육에 마사지볼을 대고 양팔로 자기 몸을 껴안은 채 압박 호흡 이완",
+                        step2Drill: "네발기기 자세에서 양손으로 바닥을 강하게 밀어 등을 둥글게 말고 날개뼈 사이를 최대한 벌린 상태에서 등 뒤로 숨 채우기",
+                        step3Drill: "고관절 힌지 자세에서 덤벨/세라밴드 원암 로우를 수행하되 날개뼈를 과도하게 쥐어짜지 않고 흉곽을 따라 자연스럽게 후인",
+                        step4Drill: "싱글암 케틀벨/덤벨 파머스 캐리(Farmer's Carry)로 한 손에 무게를 들고 어깨 수평과 흉곽 정렬을 유지하며 보행"
+                    },
+                    {
+                        id: "s10", name: "상완이두근 장두 건염", label: "이두근 장두: 어깨 앞쪽 홈 부위 통증",
+                        why: "결절간구 내 건마찰 및 어깨 전면 부하 평가", method: "저항 주며 어깨 굴곡 시 결절간구 압통 확인", standard: "결절간구 부위 통증 유발",
+                        targetMuscles: "상완이두근 장두(Biceps Long Head), 극하근, 전거근",
+                        step1Drill: "어깨 앞쪽 힘줄이 지나가는 홈을 직접 문지르지 말고 위팔 앞쪽 이두근 근복과 전면 삼각근을 마사지볼로 부드럽게 이완",
+                        step2Drill: "손등을 허리 뒤에 대거나 벽에 손바닥을 대고 몸통을 반대쪽으로 살짝 돌려 어깨 전면과 이두근 건 길이 확보",
+                        step3Drill: "세라밴드를 이용한 팔꿈치 굽힘 등척성 버티기(통증 없는 중간 각도 10초 유지) 및 견갑골 후방경사 안정화",
+                        step4Drill: "언더핸드 그립 세라밴드 로우 시 팔꿈치가 몸통 뒤로 과도하게 빠지면서 어깨 앞머리가 앞으로 밀리지 않도록 제어"
+                    }
                 ]
             },
             pelvis: {
                 title: "골반 및 코어 통증/기능 평가 (10가지)",
                 questions: [
-                    { id: "p1", name: "장요근 단축 (Thomas 양성)", label: "장요근 단축: 골반 전방경사 및 요통", why: "요추 전만 과다 및 고관절 굴곡 제한 평가", method: "토마스 테스트 수행", standard: "반대쪽 허벅지가 바닥에서 뜸" },
-                    { id: "p2", name: "중둔근 약화 (트렌델렌버그)", label: "중둔근 약화: 보행 시 골반 낙하", why: "측방 골반 안정화 실패 평가", method: "한 발 서기 시 골반 수평 유지 관찰", standard: "지지 반대쪽 골반이 아래로 떨어짐" },
-                    { id: "p3", name: "요방형근 과사용", label: "요방형근 통증: 허리 측면 묵직함 및 결림", why: "골반 비대칭 및 측면 굴곡 제한 평가", method: "요방형근 촉진 및 측면 굴곡 확인", standard: "편측 압통 및 긴장도 차이" },
-                    { id: "p4", name: "이상근 증후군", label: "이상근 긴장: 엉덩이 깊은 곳 찌릿함 & 방사통", why: "고관절 외회전근 과긴장 및 둔부 심부 부하 평가", method: "패트릭 테스트(FABER) 수행", standard: "서혜부 또는 엉덩이 심부 통증" },
-                    { id: "p5", name: "햄스트링 단축", label: "햄스트링 타이트함: 허리 숙일 때 골반 후만", why: "골반 가동성 제한 및 하지 후면 긴장도 평가", method: "직거상 검사(SLR) 수행", standard: "70도 미만에서 당김 발생" },
-                    { id: "p6", name: "고관절 찝힘 (FAIS)", label: "고관절 찝힘: 스쿼트 시 서혜부 통증", why: "관절낭 타이트함 및 고관절 전방 충돌 패턴 평가", method: "고관절 굴곡-내회전 복합 검사", standard: "서혜부 찝힘 및 통증 발생" },
-                    { id: "p7", name: "대퇴직근 단축", label: "대퇴직근 단축: 무릎 구부릴 때 앞벅지 땡김", why: "골반 전방경사 보상 및 대퇴 전면 긴장 평가", method: "엎드려서 무릎 굽힐 때 골반 들림 확인", standard: "무릎 굴곡 시 골반이 전방으로 들림" },
-                    { id: "p8", name: "복횡근 코어 억제", label: "복압 유지 실패: 데드버그 시 허리 들림", why: "심부 안정화 근육 기능 저하 평가", method: "데드버그 동작 시 요추 전만 유지력 평가", standard: "요추 바닥 밀착 실패 및 허리 들림" },
-                    { id: "p9", name: "내전근 그룹 타이트함", label: "내전근 단축: 다리 벌릴 때 서혜부 제한", why: "고관절 외전 가동범위 및 골반 정렬 평가", method: "나비 자세에서 무릎 바닥 하강 높이 측정", standard: "좌우 비대칭 및 높이 제한" },
-                    { id: "p10", name: "천장관절(SI Joint) 불안정", label: "SI Joint 통증: 엉치 아래쪽 뻐근한 통증", why: "골반대 결합부 안정성 및 부하 전이 평가", method: "편측 체중 부하 및 골반 압박 검사", standard: "천장관절 부위 통증 유발" }
+                    {
+                        id: "p1", name: "장요근 단축 (Thomas 양성)", label: "장요근 단축: 골반 전방경사 및 요통",
+                        why: "요추 전만 과다 및 고관절 굴곡 제한 평가", method: "토마스 테스트 수행", standard: "반대쪽 허벅지가 바닥에서 뜸",
+                        targetMuscles: "장요근(Iliopsoas), 대퇴직근, 복횡근, 대둔근",
+                        step1Drill: "배꼽 옆 3~4cm 바깥쪽 복부 심부(장골근 주변)에 짐볼/부드러운 마사지볼을 대고 엎드려 호흡하며 40초 복압 이완",
+                        step2Drill: "반무릎 런지(Half-Kneeling Hip Flexor Stretch) 자세에서 꼬리뼈를 살짝 말아 골반 후방경사를 만든 뒤 앞쪽 무릎을 전진시켜 서혜부 신장",
+                        step3Drill: "바로 누워 허리를 바닥에 밀착한 데드버그(Dead Bug) 또는 미니루프밴드 발등 걸고 수파인 소아스 마치(Supine Psoas March)로 코어·고관절 분리",
+                        step4Drill: "요가블록/케틀벨 고블릿 스쿼트 하강 시 허리가 꺾이지 않고 복압과 둔근 협응으로 고관절 접힘 유지"
+                    },
+                    {
+                        id: "p2", name: "중둔근 약화 (트렌델렌버그)", label: "중둔근 약화: 보행 시 골반 낙하",
+                        why: "측방 골반 안정화 실패 평가", method: "한 발 서기 시 골반 수평 유지 관찰", standard: "지지 반대쪽 골반이 아래로 떨어짐",
+                        targetMuscles: "중둔근 후부섬유(Gluteus Medius), 소둔근, 요방형근",
+                        step1Drill: "골반 바깥쪽 능선(장골능) 바로 아래 엉덩이 옆면에 마사지볼/폼롤러를 대고 옆으로 누워 30~45초 압박 이완",
+                        step2Drill: "바닥에 앉아 한 다리를 반대쪽 무릎 위에 올리는 90/90 고관절 스트레칭 또는 비둘기 자세로 둔부 외회전 가동성 확보",
+                        step3Drill: "무릎 위 미니루프밴드를 착용하고 옆으로 누운 클램쉘(Clamshell) 및 벽에 대퇴 측면/발바닥을 미는 월 프레스 등척성 활성",
+                        step4Drill: "미니루프밴드 몬스터 워크(Monster Walk) 또는 스텝박스 싱글레그 스텝다운 시 지지 다리 골반 수평과 무릎 정렬 유지"
+                    },
+                    {
+                        id: "p3", name: "요방형근 과사용", label: "요방형근 통증: 허리 측면 묵직함 및 결림",
+                        why: "골반 비대칭 및 측면 굴곡 제한 평가", method: "요방형근 촉진 및 측면 굴곡 확인", standard: "편측 압통 및 긴장도 차이",
+                        targetMuscles: "요방형근(Quadratus Lumborum), 내·외복사근, 중둔근",
+                        step1Drill: "갈비뼈 맨 아래선과 골반 뼈(장골능) 사이 허리 옆구리 근육에 마사지볼을 대고 벽이나 매트에 기대어 35초 호흡 이완",
+                        step2Drill: "반무릎 자세에서 같은 쪽 팔을 머리 위로 뻗어 반대쪽으로 몸통을 측굴시키는 측면 체간 스트레칭(갈비뼈 사이 호흡 확장)",
+                        step3Drill: "무릎을 굽힌 모디파이드 사이드 플랭크(Side Plank)로 아래쪽 복사근과 중둔근을 동시에 깨워 요방형근 과부하 분산",
+                        step4Drill: "한 손에만 덤벨/케틀벨을 드는 수트케이스 캐리(Suitcase Carry)로 몸통이 한쪽으로 기울지 않게 코어 측방 안정화 통합"
+                    },
+                    {
+                        id: "p4", name: "이상근 증후군", label: "이상근 긴장: 엉덩이 깊은 곳 찌릿함 & 방사통",
+                        why: "고관절 외회전근 과긴장 및 둔부 심부 부하 평가", method: "패트릭 테스트(FABER) 수행", standard: "서혜부 또는 엉덩이 심부 통증",
+                        targetMuscles: "이상근(Piriformis), 심부외회전근, 대둔근",
+                        step1Drill: "엉덩이 정중앙 깊은 부위에 마사지볼을 대고 반대쪽 발목을 무릎 위에 올린 4자 자세로 앉아 좌골신경 저림이 없는 강도로 30초 이완",
+                        step2Drill: "바로 누운 상태에서 한쪽 발목을 반대쪽 허벅지에 걸치고 양손으로 허벅지 뒤를 당기는 4자(Figure-4) 둔근 스트레칭",
+                        step3Drill: "무릎 위 미니루프밴드를 걸고 엉덩이를 드는 밴드 글루트 브릿지(Glute Bridge)로 대둔근 주동근 활성 및 이상근 보상 감소",
+                        step4Drill: "고관절 힌지 기반 케틀벨/맨몸 굿모닝 또는 힙 힌지 드릴로 엉덩이 뒤로 빼며 대둔근·햄스트링 협응 학습"
+                    },
+                    {
+                        id: "p5", name: "햄스트링 단축", label: "햄스트링 타이트함: 허리 숙일 때 골반 후만",
+                        why: "골반 가동성 제한 및 하지 후면 긴장도 평가", method: "직거상 검사(SLR) 수행", standard: "70도 미만에서 당김 발생",
+                        targetMuscles: "대퇴이두근, 반건양근, 반막양근, 복횡근",
+                        step1Drill: "의자나 스텝박스 위에 앉아 허벅지 뒤쪽 중앙과 아래에 폼롤러/마사지볼을 대고 무릎을 천천히 펴고 굽히며 이완",
+                        step2Drill: "바로 누워 발바닥에 세라밴드/수건을 걸고 반대쪽 다리는 바닥에 고정한 채 다리를 들어 올리는 액티브 SLR 스트레칭",
+                        step3Drill: "발뒤꿈치를 폼롤러/짐볼 위에 올리고 엉덩이를 들어 당기는 햄스트링 브릿지(Hamstring Bridge)로 신장성·단축성 근력 강화",
+                        step4Drill: "요가블록을 허벅지 사이에 끼우고 수행하는 루마니안 데드리프트(RDL)로 요추 중립 유지하며 고관절 접힘 가동범위 확장"
+                    },
+                    {
+                        id: "p6", name: "고관절 찝힘 (FAIS)", label: "고관절 찝힘: 스쿼트 시 서혜부 통증",
+                        why: "관절낭 타이트함 및 고관절 전방 충돌 패턴 평가", method: "고관절 굴곡-내회전 복합 검사", standard: "서혜부 찝힘 및 통증 발생",
+                        targetMuscles: "고관절 후방관절낭, 대둔근, 장요근, 내전근",
+                        step1Drill: "엉덩이 바깥쪽·뒤쪽 관절낭 주변(대전자 후방)에 마사지볼을 대고 옆으로 누워 35초 압박 이완",
+                        step2Drill: "기둥에 두꺼운 밴드를 걸어 사타구니(대퇴골 근위부)에 밀착시킨 뒤 네발기기 자세에서 엉덩이를 뒤로 빼는 밴드 고관절 후방 글라이드",
+                        step3Drill: "네발기기 자세에서 무릎을 넓게 벌리고 허리 말림 직전까지만 엉덩이를 뒤로 보내는 락백(Quadruped Rock-Back)으로 통증 없는 고관절 굴곡 학습",
+                        step4Drill: "스텝박스/벤치 높이를 맞춘 박스 스쿼트(Box Squat)로 서혜부 찝힘 각도 직전까지 안전하게 앉았다 일어나는 패턴 확립"
+                    },
+                    {
+                        id: "p7", name: "대퇴직근 단축", label: "대퇴직근 단축: 무릎 구부릴 때 앞벅지 땡김",
+                        why: "골반 전방경사 보상 및 대퇴 전면 긴장 평가", method: "엎드려서 무릎 굽힐 때 골반 들림 확인", standard: "무릎 굴곡 시 골반이 전방으로 들림",
+                        targetMuscles: "대퇴직근(Rectus Femoris), 외측광근, 대둔근, 복직근",
+                        step1Drill: "엎드린 자세에서 허벅지 앞쪽 정중앙(고관절 아래부터 무릎 위까지)에 폼롤러를 대고 무릎을 살짝 굽혔다 펴며 40초 롤링",
+                        step2Drill: "뒤쪽 발등을 벤치/폼롤러 위에 올린 카우치 스트레칭(Couch Stretch) 자세에서 복부와 엉덩이에 힘을 주어 골반 후방경사 유지",
+                        step3Drill: "바로 누워 폼롤러/짐볼을 발로 누르는 90-90 힙 리프트(골반 후방경사 + 햄스트링·복횡근 동시 활성)",
+                        step4Drill: "앞발에 체중을 싣고 상체를 약간 숙인 스플릿 스쿼트(Split Squat)로 뒷다리 앞허벅지가 당기지 않는 보행 추진력 강화"
+                    },
+                    {
+                        id: "p8", name: "복횡근 코어 억제", label: "복압 유지 실패: 데드버그 시 허리 들림",
+                        why: "심부 안정화 근육 기능 저하 평가", method: "데드버그 동작 시 요추 전만 유지력 평가", standard: "요추 바닥 밀착 실패 및 허리 들림",
+                        targetMuscles: "복횡근(Transversus Abdominis), 횡격막, 골반기저근, 다열근",
+                        step1Drill: "바로 누워 무릎을 세운 뒤 갈비뼈 아래쪽(횡격막 부착부)을 손끝으로 부드럽게 쓸어주며 긴 내쉬는 호흡으로 흉곽 하강 유도",
+                        step2Drill: "네발기기 자세에서 숨을 마시며 등을 오목하게, 내쉬며 등을 둥글게 마는 캣-카우(Cat-Cow)로 요추·골반 중립 범위 인지",
+                        step3Drill: "짐볼/필라테스링을 양손과 양무릎 사이에 끼우고 내쉬는 호흡마다 30% 힘으로 지그시 누르며 한 다리씩 뻗는 데드버그",
+                        step4Drill: "세라밴드 팔로프 프레스(Pallof Press) 또는 버드독(Bird-Dog) 동작에서 허리 꺾임 없이 360도 복압 유지 통합"
+                    },
+                    {
+                        id: "p9", name: "내전근 그룹 타이트함", label: "내전근 단축: 다리 벌릴 때 서혜부 제한",
+                        why: "고관절 외전 가동범위 및 골반 정렬 평가", method: "나비 자세에서 무릎 바닥 하강 높이 측정", standard: "좌우 비대칭 및 높이 제한",
+                        targetMuscles: "장내전근, 박근, 대내전근, 중둔근",
+                        step1Drill: "엎드려 한쪽 다리를 개구리처럼 옆으로 90도 굽힌 뒤 허벅지 안쪽(내전근) 아래에 폼롤러를 대고 좌우로 천천히 롤링 이완",
+                        step2Drill: "네발기기 자세에서 한 다리를 옆으로 곧게 뻗어 발바닥을 바닥에 붙이고 엉덩이를 뒤로 밀어내는 어덕터 락백(Adductor Rock-Back)",
+                        step3Drill: "무릎 사이에 요가블록/필라테스링을 끼우고 엉덩이를 들어 올리는 글루트 브릿지 홀드(골반저·내전근·둔근 협응)",
+                        step4Drill: "케틀벨/덤벨 사이드 런지(Lateral Lunge)로 지지 다리 엉덩이를 뒤로 빼면서 반대쪽 내전근의 신장성 제어 강화"
+                    },
+                    {
+                        id: "p10", name: "천장관절(SI Joint) 불안정", label: "SI Joint 통증: 엉치 아래쪽 뻐근한 통증",
+                        why: "골반대 결합부 안정성 및 부하 전이 평가", method: "편측 체중 부하 및 골반 압박 검사", standard: "천장관절 부위 통증 유발",
+                        targetMuscles: "대둔근, 광배근(후방사선사슬), 다열근, 복횡근",
+                        step1Drill: "엉치뼈(천골) 바로 옆 엉덩이 상부 근육(천골뼈 위는 피함)에 부드러운 마사지볼을 대고 30초 가볍게 압박 이완",
+                        step2Drill: "바로 누워 한쪽 무릎을 가슴으로 당기고 반대쪽 다리는 바닥에 길게 뻗어 골반 전·후방 회전 균형 맞추기",
+                        step3Drill: "요가블록을 무릎 사이에 끼우고 5초 수축 후 미니루프밴드를 무릎 밖으로 5초 미는 메트 에너지(MET) 골반 정렬 안정화",
+                        step4Drill: "반대쪽 팔과 다리를 동시에 뻗는 버드독(Bird-Dog) 또는 싱글레그 브릿지로 천장관절 압박 잠금(Force Closure) 강화"
+                    }
                 ]
             },
             ankle: {
                 title: "하지 및 발목 통증/기능 평가 (10가지)",
                 questions: [
-                    { id: "a1", name: "가자미근/비복근 단축", label: "종아리 타이트함: 스쿼트 시 발뒤꿈치 들림", why: "발목 배측굴곡 제한 평가", method: "무릎 벽 테스트(WBTD) 수행", standard: "발뒤꿈치 들림 또는 10cm 미만" },
-                    { id: "a2", name: "무릎 내측 무너짐 (Valgus)", label: "무릎 내회전/외반: 스쿼트 시 무릎 안쪽 모임", why: "족부 아치 및 대퇴 내전근 협응 평가", method: "싱글 레그 스쿼트 정렬 관찰", standard: "무릎이 발가락 안쪽 방향으로 모임" },
-                    { id: "a3", name: "족저근막 타이트함", label: "족저근막염: 아침에 첫 걸을 때 발바닥 찌릿", why: "발바닥 윈들라스 메커니즘 평가", method: "윈들라스 테스트(엄지발가락 신전)", standard: "발바닥 내측 팽팽함 및 통증" },
-                    { id: "a4", name: "전경골근 약화", label: "전경골근 피로: 걸을 때 발등이 잘 안 들림", why: "발목 배측굴곡 보상 및 정강이 전면 평가", method: "보행 시 발끝 끌림 또는 저항 테스트", standard: "배측굴곡 근력 저하 확인" },
-                    { id: "a5", name: "후경골근/평발화", label: "주상골 낙하: 과도한 평발 및 발목 안쪽 무너짐", why: "발바닥 내재근 및 회내 변위 평가", method: "서 있는 상태에서 주상골 높이 및 아치 관찰", standard: "주상골 과도 하강" },
-                    { id: "a6", name: "비골근 긴장 (외측 안정성)", label: "비골근 단축: 발목 외측 뻐근함 & 잦은 접질림", why: "발목 외측 안정근 과긴장 평가", method: "발목 외번 저항 테스트 및 촉진", standard: "외측 복사뼈 아래 압통 및 긴장" },
-                    { id: "a7", name: "슬개골 정렬 이상 (Tracking)", label: "슬개골 연골 마찰: 계단 내려갈 때 무릎 앞쪽 통증", why: "대퇴사두근 내/외측 불균형 평가", method: "슬개골 수동 활주 검사 및 궤적 관찰", standard: "외측으로 편위되어 이동" },
-                    { id: "a8", name: "무릎 과신전 (Back Knee)", label: "무릎 과신전: 서 있을 때 무릎이 뒤로 꺾임", why: "관절 후방 스트레스 및 정렬 평가", method: "스탠딩 시 측면 슬관절 정렬 관찰", standard: "슬관절이 신전 0도를 넘어 뒤로 꺾임" },
-                    { id: "a9", name: "아킬레스건 건병증", label: "아킬레스건 비대: 건 부위 압통 및 뻣뻣함", why: "종건 이행부 부하 및 탄성 평가", method: "아킬레스건 중부 촉진 및 탄성 확인", standard: "국소 비대 및 압통 발생" },
-                    { id: "a10", name: "발목 전방 관절 충돌", label: "발목 앞쪽 찝힘: 깊게 앉을 때 발등 앞쪽 통증", why: "족관절 전방 관절낭 유착 및 가동범위 평가", method: "발목 최대 배측굴곡 시 압통 확인", standard: "관절 전방부 골성/연부 조직 찝힘" }
+                    {
+                        id: "a1", name: "가자미근/비복근 단축", label: "종아리 타이트함: 스쿼트 시 발뒤꿈치 들림",
+                        why: "발목 배측굴곡 제한 평가", method: "무릎 벽 테스트(WBTD) 수행", standard: "발뒤꿈치 들림 또는 10cm 미만",
+                        targetMuscles: "가자미근(Soleus), 비복근(Gastrocnemius), 전경골근",
+                        step1Drill: "바닥에 앉아 종아리 아래(비복근 및 하단 가자미근)에 폼롤러/땅콩볼을 대고 발목을 안팎으로 돌리며 40초 압박 이완",
+                        step2Drill: "벽 앞에 한 발을 두고 뒤꿈치가 떨어지지 않는 선에서 무릎을 벽에 터치하는 니투월(Knee-to-Wall) + 밴드 거골 후방 글라이드",
+                        step3Drill: "벽에 엉덩이를 기대고 서서 발 앞꿈치를 정강이 쪽으로 당기는 티비알리스 레이즈(Tibialis Raise)로 발목 전방 근육 활성",
+                        step4Drill: "요가블록/웨지를 뒤꿈치 아래 받친 스쿼트에서 점차 평지 스쿼트로 전환하며 발목 배측굴곡 가동성 통합"
+                    },
+                    {
+                        id: "a2", name: "무릎 내측 무너짐 (Valgus)", label: "무릎 내회전/외반: 스쿼트 시 무릎 안쪽 모임",
+                        why: "족부 아치 및 대퇴 내전근 협응 평가", method: "싱글 레그 스쿼트 정렬 관찰", standard: "무릎이 발가락 안쪽 방향으로 모임",
+                        targetMuscles: "중둔근, 대둔근, 후경골근, 내측광근",
+                        step1Drill: "허벅지 바깥쪽(대퇴근막장근·외측광근)과 안쪽 내전근에 폼롤러를 대고 35초씩 압박해 무릎 회전 장력 완화",
+                        step2Drill: "발바닥 아치 아래 마사지볼을 굴려 족부 내재근 긴장을 풀고 엄지발가락 기저부 접지 감각 회복",
+                        step3Drill: "무릎 위 미니루프밴드를 걸고 무릎이 두 번째 발가락 라인을 향하도록 바깥으로 밀며 수행하는 밴드 스쿼트/월 싯",
+                        step4Drill: "발바닥 삼각점(엄지뿌리·새끼뿌리·뒤꿈치)을 고정한 싱글레그 스쿼트 또는 스플릿 스쿼트 정렬 제어"
+                    },
+                    {
+                        id: "a3", name: "족저근막 타이트함", label: "족저근막염: 아침에 첫 걸을 때 발바닥 찌릿",
+                        why: "발바닥 윈들라스 메커니즘 평가", method: "윈들라스 테스트(엄지발가락 신전)", standard: "발바닥 내측 팽팽함 및 통증",
+                        targetMuscles: "족저근막, 무지외전근, 가자미근, 후경골근",
+                        step1Drill: "의자에 앉아 발바닥 중앙 아치부터 뒤꿈치 앞쪽까지 마사지볼을 체중의 30~50%만 실어 30초 천천히 롤링(통증 강도 4/10 이하)",
+                        step2Drill: "앉아서 한쪽 발을 반대쪽 무릎에 올리고 한 손으로 발뒤꿈치를 고정한 채 다른 손으로 엄지발가락을 발등 쪽으로 20초 신장",
+                        step3Drill: "바닥에 수건을 깔고 발가락으로 끌어당기는 타월 컬 및 엄지발가락만 바닥에 누르고 나머지 네 발가락을 드는 숏풋(Short Foot)",
+                        step4Drill: "요가블록/수건 위에 발가락을 살짝 걸치고 수행하는 느린 템포 카프 레이즈(3초 상승-2초 정지-3초 하강)"
+                    },
+                    {
+                        id: "a4", name: "전경골근 약화", label: "전경골근 피로: 걸을 때 발등이 잘 안 들림",
+                        why: "발목 배측굴곡 보상 및 정강이 전면 평가", method: "보행 시 발끝 끌림 또는 저항 테스트", standard: "배측굴곡 근력 저하 확인",
+                        targetMuscles: "전경골근(Tibialis Anterior), 장지신근, 비복근",
+                        step1Drill: "정강이 뼈 바깥쪽 근육(전경골근)에 폼롤러/마사지볼을 대고 네발기기 자세에서 부드럽게 롤링 이완(뼈 위 직접 압박 금지)",
+                        step2Drill: "발등을 바닥에 대고 무릎을 꿇고 앉아(필요 시 발목 아래 수건 받침) 발목 전면과 정강이 라인을 20초 신장",
+                        step3Drill: "발등에 미니루프밴드 또는 세라밴드를 걸고 발끝을 정강이 쪽으로 천천히 당겼다 버티는 저항 배측굴곡 운동",
+                        step4Drill: "발뒤꿈치로 걷기(Heel Walk)와 정강이 각도를 전방으로 기울이는 런지 하강 동작 연결"
+                    },
+                    {
+                        id: "a5", name: "후경골근/평발화", label: "주상골 낙하: 과도한 평발 및 발목 안쪽 무너짐",
+                        why: "발바닥 내재근 및 회내 변위 평가", method: "서 있는 상태에서 주상골 높이 및 아치 관찰", standard: "주상골 과도 하강",
+                        targetMuscles: "후경골근(Tibialis Posterior), 장비골근, 족부 내재근",
+                        step1Drill: "안쪽 복사뼈 뒤쪽 정강이 내측 라인과 발바닥 아치에 마사지볼을 대고 부드럽게 압박 이완",
+                        step2Drill: "발가락 사이에 손가락을 끼워 벌리고 발목을 안팎으로 크게 원 그리며 족근골 관절 가동성 확보",
+                        step3Drill: "세라밴드를 발 안쪽에 걸어 발바닥을 안쪽으로 모으는 인버전(Inversion) 운동 + 엄지발가락 뿌리를 누르는 숏풋 아치 홀드",
+                        step4Drill: "발목 사이에 마사지볼/테니스공을 끼우고 뒤꿈치를 들어 올리는 카프 레이즈로 아치 무너짐 없이 발목 수직 지지 통합"
+                    },
+                    {
+                        id: "a6", name: "비골근 긴장 (외측 안정성)", label: "비골근 단축: 발목 외측 뻐근함 & 잦은 접질림",
+                        why: "발목 외측 안정근 과긴장 평가", method: "발목 외번 저항 테스트 및 촉진", standard: "외측 복사뼈 아래 압통 및 긴장",
+                        targetMuscles: "장·단비골근(Peroneals), 전경골근, 중둔근",
+                        step1Drill: "옆으로 누워 종아리 바깥쪽(무릎 아래 비골두부터 외측 복사뼈 위까지)에 폼롤러를 대고 35초 롤링 이완",
+                        step2Drill: "앉아서 발바닥을 안쪽으로 살짝 기울인 상태에서 종아리 바깥쪽과 발등 외측 라인을 20초 부드럽게 신장",
+                        step3Drill: "발 바깥쪽에 세라밴드를 걸어 새끼발가락 쪽으로 당기는 에버전(Eversion) 운동과 한 발 서기 눈 감고 균형 잡기",
+                        step4Drill: "스텝박스/요가블록 위에서 한 발로 착지 후 3초 정지하는 랜드 앤 홀드(Land & Hold)로 외측 발목 반사 안정성 확립"
+                    },
+                    {
+                        id: "a7", name: "슬개골 정렬 이상 (Tracking)", label: "슬개골 연골 마찰: 계단 내려갈 때 무릎 앞쪽 통증",
+                        why: "대퇴사두근 내/외측 불균형 평가", method: "슬개골 수동 활주 검사 및 궤적 관찰", standard: "외측으로 편위되어 이동",
+                        targetMuscles: "내측광근(VMO), 외측광근, 대둔근, 중둔근",
+                        step1Drill: "허벅지 바깥쪽(외측광근·장경인대 주변)과 앞벅지 상부에 폼롤러를 대고 40초 롤링해 슬개골을 바깥으로 당기는 장력 해소",
+                        step2Drill: "무릎을 편 앉은 자세에서 힘을 빼고 무릎뼈(슬개골)를 안쪽·위아래로 손가락으로 15초씩 부드럽게 가동",
+                        step3Drill: "무릎 뒤에 돌돌 만 수건/세라밴드를 걸고 무릎을 끝까지 펴는 터미널 니 익스텐션(TKE) + 내전근 동시 수축",
+                        step4Drill: "스텝박스 위에서 뒤꿈치부터 천천히 내려오는 폴로퀸 스텝다운(Poliquin Step-Down)으로 대퇴사두근·둔근 협응 강화"
+                    },
+                    {
+                        id: "a8", name: "무릎 과신전 (Back Knee)", label: "무릎 과신전: 서 있을 때 무릎이 뒤로 꺾임",
+                        why: "관절 후방 스트레스 및 정렬 평가", method: "스탠딩 시 측면 슬관절 정렬 관찰", standard: "슬관절이 신전 0도를 넘어 뒤로 꺾임",
+                        targetMuscles: "슬와근(Popliteus), 햄스트링, 가자미근, 복횡근",
+                        step1Drill: "오금(무릎 뒤 정중앙)은 피하고 종아리 상단(비복근)과 허벅지 하단(햄스트링)을 폼롤러로 30초씩 부드럽게 이완",
+                        step2Drill: "발앞꿈치를 수건/요가블록에 올리고 무릎을 5도 살짝 굽힌 상태에서 종아리 심부(가자미근)를 25초 신장",
+                        step3Drill: "무릎을 10~15도 살짝 굽힌(Soft Knee) 상태로 한 발 서기를 20초씩 유지하며 햄스트링과 종아리의 동시 수축 감각 학습",
+                        step4Drill: "체중을 발뒤꿈치에만 싣지 않고 발 중앙에 둔 채 수행하는 고블릿 스쿼트 및 힙 힌지로 관절 잠금 습관 교정"
+                    },
+                    {
+                        id: "a9", name: "아킬레스건 건병증", label: "아킬레스건 비대: 건 부위 압통 및 뻣뻣함",
+                        why: "종건 이행부 부하 및 탄성 평가", method: "아킬레스건 중부 촉진 및 탄성 확인", standard: "국소 비대 및 압통 발생",
+                        targetMuscles: "아킬레스건, 가자미근, 비복근",
+                        step1Drill: "아킬레스건 자체를 세게 누르지 말고 위쪽 비복근·가자미근 근복을 폼롤러/마사지볼로 40초 부드럽게 이완",
+                        step2Drill: "벽에 손을 대고 뒷다리의 무릎을 편 상태(비복근)와 살짝 굽힌 상태(가자미근)로 각각 20초씩 통증 없는 범위 신장",
+                        step3Drill: "스텝박스/평지에서 양발로 뒤꿈치를 든 뒤 통증 있는 쪽 발로만 3~5초 천천히 내려오는 편심성(Eccentric) 카프 레이즈",
+                        step4Drill: "무릎을 살짝 굽힌 시티드 카프 레이즈(허벅지 위 덤벨/케틀벨 얹기)로 가자미근 건 부하 수용력 강화"
+                    },
+                    {
+                        id: "a10", name: "발목 전방 관절 충돌", label: "발목 앞쪽 찝힘: 깊게 앉을 때 발등 앞쪽 통증",
+                        why: "족관절 전방 관절낭 유착 및 가동범위 평가", method: "발목 최대 배측굴곡 시 압통 확인", standard: "관절 전방부 골성/연부 조직 찝힘",
+                        targetMuscles: "거퇴관절(Talocrural Joint), 가자미근, 후경골근",
+                        step1Drill: "종아리 하단과 발바닥 아치를 마사지볼로 35초 이완해 발목 관절을 위로 끌어당기는 후방 긴장 완화",
+                        step2Drill: "기둥에 세라밴드/루프밴드를 걸어 발목 접히는 주름 바로 아래(거골)에 감고 무릎을 앞으로 밀어내는 밴드 발목 후방 글라이드",
+                        step3Drill: "스텝박스 위에 앞발을 올리고 밴드 견인을 유지한 채 반동 없이 무릎을 3초 전진·2초 정지하는 가동범위 내 제어",
+                        step4Drill: "발목 전방 찝힘이 없는 깊이까지 템포 스쿼트(3초 하강)를 수행하며 발목-무릎-고관절 협응 통합"
+                    }
                 ]
             },
             integrated: {
                 title: "전신 통합 움직임 및 체형 패턴 평가 (10가지)",
                 questions: [
-                    { id: "i1", name: "오버헤드 스쿼트 팔 전방 낙하", label: "OHS 팔 앞으로 쏠림: 만세 스쿼트 시 팔 낙하", why: "광배근/대흉근 단축 및 견갑 협응 평가", method: "양팔 만세 후 스쿼트 하강 시 팔 각도 관찰", standard: "귀 라인 앞으로 팔이 떨어짐" },
-                    { id: "i2", name: "스쿼트 버트 윙크 (Butt Wink)", label: "하단 골반 말림: 스쿼트 최하단에서 꼬리뼈 말림", why: "고관절 굴곡 한계 및 요추 굴곡 보상 평가", method: "측면에서 스쿼트 하강 시 골반 후방경사 관찰", standard: "하단에서 요추·골반이 말림" },
-                    { id: "i3", name: "싱글 레그 데드리프트 체간 흔들림", label: "싱글레그 RDL 흔들림: 한 발 힌지 시 골반 회전", why: "둔근 협응, 족부 접지력, 코어 안정성 평가", method: "한 발 지지 힙 힌지 시 골반·체간 정렬 관찰", standard: "골반 열림 또는 체간 측방 흔들림" },
-                    { id: "i4", name: "전방 머리 자세 (Forward Head)", label: "거북목 정렬: 측면 입상에서 귓구멍 전방 이동", why: "경추 신전근 과활성 및 심부 굴곡근 평가", method: "측면 자연 입상에서 귀와 견봉 수직선 확인", standard: "귀가 견봉보다 전방 위치" },
-                    { id: "i5", name: "호흡 패턴 편중 (흉식/상부 호흡)", label: "상부 흉식 호흡: 호흡 시 어깨 들림 및 갈비뼈 벌림", why: "횡격막 하강 제한 및 복압 협응 평가", method: "호흡 시 흉곽 360도 팽창 관찰", standard: "어깨가 들리고 복부·측면 팽창 적음" },
-                    { id: "i6", name: "런지 시 전방 무릎 흔들림", label: "런지 무릎 흔들림: 스플릿/런지 시 무릎 내·외측 동요", why: "고관절·족관절 협응 및 둔근 안정화 평가", method: "런지 하강 시 전방 무릎 직선 궤적 확인", standard: "무릎이 안쪽 또는 바깥쪽으로 흔들림" },
-                    { id: "i7", name: "푸시업 시 코어 처짐/과신전", label: "푸시업 허리 처짐: 플랭크/푸시업 중 요추 꺼짐", why: "전면 코어·둔근 협응 및 견갑 안정성 평가", method: "푸시업 자세에서 전신 직선 유지 관찰", standard: "골반이 처지거나 요추가 과신전됨" },
-                    { id: "i8", name: "고관절 내회전 좌우 비대칭", label: "고관절 내회전 제한: 좌위/복와위 내회전 각도 차이", why: "고관절 관절낭 타이트함 및 비대칭 평가", method: "고관절 내회전 각도 좌우 비교", standard: "좌우 내회전 각도 차이 발생" },
-                    { id: "i9", name: "어깨 외회전 가동범위 제한", label: "어깨 외회전 제한: 팔꿈치 90도 굴곡 후 외회전 제한", why: "견갑하근/대원근 단축 및 후방 관절낭 평가", method: "외회전 각도 좌우 비교", standard: "좌우 차이 또는 가동범위 제한" },
-                    { id: "i10", name: "보행 시 팔 스윙 비대칭", label: "보행 팔 스윙 불균형: 걸을 때 좌우 팔 흔들기 차이", why: "흉추 회전 및 교차 패턴 협응 평가", method: "자연스러운 보행 시 양팔 스윙 관찰", standard: "한쪽 팔 스윙이 현저히 줄어듦" }
+                    {
+                        id: "i1", name: "오버헤드 스쿼트 팔 전방 낙하", label: "OHS 팔 앞으로 쏠림: 만세 스쿼트 시 팔 낙하",
+                        why: "광배근/대흉근 단축 및 견갑 협응 평가", method: "양팔 만세 후 스쿼트 하강 시 팔 각도 관찰", standard: "귀 라인 앞으로 팔이 떨어짐",
+                        targetMuscles: "광배근(Latissimus Dorsi), 소흉근, 흉추 신전근, 하부승모근",
+                        step1Drill: "옆으로 누워 겨드랑이 아래 흉곽 측면(광배근·대원근)에 폼롤러를 대고 팔을 머리 위로 뻗은 채 40초 롤링 이완",
+                        step2Drill: "폼롤러/짐볼 위에 양손날(엄지 천장)을 올리고 무릎을 꿇은 채 가슴을 바닥으로 낮추는 프레이어(Prayer) 광배근·흉추 스트레칭",
+                        step3Drill: "벽에 엉덩이와 등을 붙이고 세라밴드를 손목에 건 채 팔을 Y자로 들어 올리는 월 엔젤(Wall Angel)",
+                        step4Drill: "세라밴드/가벼운 봉을 머리 위로 당겨 펼친 오버헤드 스쿼트(필요 시 뒤꿈치 요가블록 보조)로 상·하체 사슬 통합"
+                    },
+                    {
+                        id: "i2", name: "스쿼트 버트 윙크 (Butt Wink)", label: "하단 골반 말림: 스쿼트 최하단에서 꼬리뼈 말림",
+                        why: "고관절 굴곡 한계 및 요추 굴곡 보상 평가", method: "측면에서 스쿼트 하강 시 골반 후방경사 관찰", standard: "하단에서 요추·골반이 말림",
+                        targetMuscles: "고관절 굴곡근, 내전근, 다열근, 복횡근",
+                        step1Drill: "엉덩이 후방 관절낭과 허벅지 안쪽 내전근을 폼롤러·마사지볼로 35초씩 이완해 깊은 스쿼트 공간 확보",
+                        step2Drill: "네발기기 락백(Rock-Back)에서 허리 곡선이 무너지기 직전 지점을 찾아 고관절 접힘 끝범위 학습",
+                        step3Drill: "덤벨/케틀벨을 가슴 앞에 드는 고블릿 스쿼트 홀드(최하단에서 팔꿈치로 무릎을 살짝 밀며 5초 정지)로 코어·둔근 활성",
+                        step4Drill: "스텝박스/벤치로 개인별 중립 한계 깊이를 설정한 템포 스쿼트(3초 하강-1초 정지-상승) 반복"
+                    },
+                    {
+                        id: "i3", name: "싱글 레그 데드리프트 체간 흔들림", label: "싱글레그 RDL 흔들림: 한 발 힌지 시 골반 회전",
+                        why: "둔근 협응, 족부 접지력, 코어 안정성 평가", method: "한 발 지지 힙 힌지 시 골반·체간 정렬 관찰", standard: "골반 열림 또는 체간 측방 흔들림",
+                        targetMuscles: "중둔근, 대둔근, 햄스트링, 내·외복사근, 족부 내재근",
+                        step1Drill: "지지 발의 발바닥 아치와 엉덩이 외측(중둔근)을 마사지볼로 30초씩 이완해 지면 반발력 감각 활성화",
+                        step2Drill: "뒤쪽 발끝을 바닥에 살짝 대는 킥스탠드(Kickstand) 자세로 고관절을 뒤로 접어 햄스트링·둔근 신장",
+                        step3Drill: "벽에 뒤쪽 발바닥을 밀어 고정하거나 한 손으로 폼롤러/기둥을 가볍게 짚고 수행하는 싱글레그 RDL(골반 헤드라이트 정면 유지)",
+                        step4Drill: "반대쪽 손에 케틀벨/덤벨을 든 컨트랄래터럴 싱글레그 RDL로 족부-둔근-코어 대각선 사슬 통합"
+                    },
+                    {
+                        id: "i4", name: "전방 머리 자세 (Forward Head)", label: "거북목 정렬: 측면 입상에서 귓구멍 전방 이동",
+                        why: "경추 신전근 과활성 및 심부 굴곡근 평가", method: "측면 자연 입상에서 귀와 견봉 수직선 확인", standard: "귀가 견봉보다 전방 위치",
+                        targetMuscles: "심부경추굴곡근, 후두하근, 하부승모근, 흉추 신전근",
+                        step1Drill: "뒤통수 아래 뼈 경계(후두하근)에 땅콩볼/마사지볼을 대고 바로 누워 고개를 좌우로 1cm씩 도리도리하며 40초 이완",
+                        step2Drill: "흉추 중앙에 폼롤러를 가로로 대고 양손으로 머리를 받친 채 등을 뒤로 젖히는 흉추 신전 스트레칭",
+                        step3Drill: "벽에 뒤통수·등·엉덩이를 붙이고 턱을 목 쪽으로 수평 이동시키는 월 친턱(Wall Chin Tuck) 5초 × 8회",
+                        step4Drill: "세라밴드 페이스 풀(Face Pull) 수행 시 머리가 앞으로 나가지 않고 귓구멍과 어깨선 일직선 유지"
+                    },
+                    {
+                        id: "i5", name: "호흡 패턴 편중 (흉식/상부 호흡)", label: "상부 흉식 호흡: 호흡 시 어깨 들림 및 갈비뼈 벌림",
+                        why: "횡격막 하강 제한 및 복압 협응 평가", method: "호흡 시 흉곽 360도 팽창 관찰", standard: "어깨가 들리고 복부·측면 팽창 적음",
+                        targetMuscles: "횡격막(Diaphragm), 복횡근, 내·외복사근, 골반기저근",
+                        step1Drill: "쇄골 아래 가슴 상부와 옆구리 늑간근을 손끝으로 부드럽게 쓸어주며 목·어깨 보조 호흡근 긴장 해제",
+                        step2Drill: "아기 자세(Child's Pose)에서 이마를 매트에 대고 숨을 들이마실 때 등 뒤쪽 갈비뼈가 부풀어 오르도록 확장",
+                        step3Drill: "발을 벽이나 짐볼 위에 올린 90-90 호흡(코로 4초 흡기 → 입으로 6초 끝까지 호기 → 2초 정지)으로 갈비뼈 하강·복압 형성",
+                        step4Drill: "짐볼/세라밴드를 활용한 데드버그 또는 팔로프 프레스 중 어깨 으쓱 없이 360도 호흡 리듬 유지"
+                    },
+                    {
+                        id: "i6", name: "런지 시 전방 무릎 흔들림", label: "런지 무릎 흔들림: 스플릿/런지 시 무릎 내·외측 동요",
+                        why: "고관절·족관절 협응 및 둔근 안정화 평가", method: "런지 하강 시 전방 무릎 직선 궤적 확인", standard: "무릎이 안쪽 또는 바깥쪽으로 흔들림",
+                        targetMuscles: "중둔근, 대둔근, 대퇴사두근, 후경골근",
+                        step1Drill: "허벅지 바깥쪽(외측광근)과 엉덩이 옆면(중둔근)을 폼롤러로 35초 이완해 좌우 흔들림 유발 장력 정리",
+                        step2Drill: "런지 보폭을 잡은 상태에서 앞발 발목 배측굴곡과 뒷다리 고관절 신전을 번갈아 가동",
+                        step3Drill: "앞무릎 바깥쪽에 세라밴드를 걸어 안쪽으로 당기는 저항을 이겨내며 수행하는 밴드 RNT 스플릿 스쿼트",
+                        step4Drill: "덤벨/케틀벨을 양손에 들고 뒤로 디디는 리버스 런지(Reverse Lunge)로 앞무릎 정면 궤적 제어"
+                    },
+                    {
+                        id: "i7", name: "푸시업 시 코어 처짐/과신전", label: "푸시업 허리 처짐: 플랭크/푸시업 중 요추 꺼짐",
+                        why: "전면 코어·둔근 협응 및 견갑 안정성 평가", method: "푸시업 자세에서 전신 직선 유지 관찰", standard: "골반이 처지거나 요추가 과신전됨",
+                        targetMuscles: "복직근, 복횡근, 대둔근, 전거근",
+                        step1Drill: "허벅지 앞쪽(대퇴직근)과 가슴 앞면(소흉근)을 폼롤러/마사지볼로 이완해 골반 전방경사와 어깨 말림 완화",
+                        step2Drill: "네발기기 자세에서 골반을 전방·후방으로 기울여 허리가 꺾이지 않는 코어 중립 위치 설정",
+                        step3Drill: "스텝박스/벤치에 손을 올린 인클라인 플랭크에서 엉덩이와 복부를 조여 머리부터 발뒤꿈치까지 일직선 20초 유지",
+                        step4Drill: "인클라인 푸시업(스텝박스 활용)에서 바닥 플랭크 푸시업으로 점진적 하강하며 전거근·복압 통합"
+                    },
+                    {
+                        id: "i8", name: "고관절 내회전 좌우 비대칭", label: "고관절 내회전 제한: 좌위/복와위 내회전 각도 차이",
+                        why: "고관절 관절낭 타이트함 및 비대칭 평가", method: "고관절 내회전 각도 좌우 비교", standard: "좌우 내회전 각도 차이 발생",
+                        targetMuscles: "고관절 후방관절낭, 이상근, 소둔근 전방섬유, 내전근",
+                        step1Drill: "제한이 큰 쪽 엉덩이 바깥쪽·뒤쪽 근육(외회전근군)에 마사지볼을 대고 옆으로 누워 40초 압박 이완",
+                        step2Drill: "바닥에 앉아 양 무릎을 90도로 굽혀 좌우로 쓰러뜨리는 90/90 힙 윈드실드 와이퍼(Hip Windshield Wiper)",
+                        step3Drill: "90/90 자세에서 뒤쪽 다리의 발목만 바닥에서 들어 올리는 힙 내회전 리프트 오프(Lift-Off)로 능동 가동범위 강화",
+                        step4Drill: "무릎 사이에 요가블록을 끼우고 수행하는 힙 힌지 또는 싱글레그 스탠스 골반 회전 제어로 좌우 균형 통합"
+                    },
+                    {
+                        id: "i9", name: "어깨 외회전 가동범위 제한", label: "어깨 외회전 제한: 팔꿈치 90도 굴곡 후 외회전 제한",
+                        why: "견갑하근/대원근 단축 및 후방 관절낭 평가", method: "외회전 각도 좌우 비교", standard: "좌우 차이 또는 가동범위 제한",
+                        targetMuscles: "견갑하근(Subscapularis), 대원근, 광배근, 극하근",
+                        step1Drill: "옆으로 누워 겨드랑이 뒤쪽 벽(대원근·광배근)과 가슴 앞쪽(대흉근)에 폼롤러·마사지볼을 대고 35초 이완",
+                        step2Drill: "요가블록/폼롤러를 팔꿈치 아래 받치고 막대기나 세라밴드를 이용해 통증 없는 범위에서 수동적 어깨 외회전 스트레칭",
+                        step3Drill: "세라밴드를 양손에 잡고 팔꿈치를 90도로 고정한 채 바깥으로 여는 90/90 밴드 외회전(극하근·소원근 활성)",
+                        step4Drill: "가벼운 덤벨/케틀벨 바텀업 프레스(Bottoms-Up Press) 또는 페이스 풀 외회전으로 견갑-상완 리듬 통합"
+                    },
+                    {
+                        id: "i10", name: "보행 시 팔 스윙 비대칭", label: "보행 팔 스윙 불균형: 걸을 때 좌우 팔 흔들기 차이",
+                        why: "흉추 회전 및 교차 패턴 협응 평가", method: "자연스러운 보행 시 양팔 스윙 관찰", standard: "한쪽 팔 스윙이 현저히 줄어듦",
+                        targetMuscles: "광배근, 대둔근(후방사선사슬), 복사근, 흉추 회전근",
+                        step1Drill: "팔 스윙이 줄어든 쪽 가슴 앞면(소흉근)과 반대쪽 엉덩이(대둔근)를 마사지볼·폼롤러로 35초씩 이완",
+                        step2Drill: "스플릿 스탠스(한 발 앞, 한 발 뒤) 자세에서 앞발 반대쪽 팔을 앞뒤로 크게 흔들며 흉추와 골반의 반대 회전(Counter-Rotation) 유도",
+                        step3Drill: "네발기기 버드독(Bird-Dog) 또는 데드버그에서 팔과 반대쪽 다리의 대각선 코어 연결감 강화",
+                        step4Drill: "세라밴드 스플릿 스탠스 싱글암 로우 & 프레스 교차 동작으로 보행 추진력과 팔 스윙 리듬 통합"
+                    }
                 ]
             }
         };
+
+        function getSelectedProps() {
+            const checkboxes = document.querySelectorAll('.prop-checkbox:checked');
+            const list = Array.from(checkboxes).map(cb => cb.value);
+            return list.length > 0 ? list : ['맨몸·벽·매트'];
+        }
+
+        function selectAllProps() {
+            const checkboxes = document.querySelectorAll('.prop-checkbox');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            checkboxes.forEach(cb => { cb.checked = !allChecked; });
+        }
 
         function collectSelectedSymptomsAndRegions() {
             const items = [];
@@ -646,11 +1023,9 @@
                     const el = document.getElementById(q.id);
                     if (el && el.checked) {
                         items.push({
+                            ...q,
                             region: reg,
-                            regionLabel: REGION_SHORT_LABELS[reg] || reg,
-                            name: q.name,
-                            label: q.label,
-                            why: q.why
+                            regionLabel: REGION_SHORT_LABELS[reg] || reg
                         });
                         regionSet.add(reg);
                     }
@@ -752,12 +1127,23 @@
 </div>`;
         }
 
-        // 증상별 4단계 운동법 카드 생성기 (AI 응답 보완용)
-        function buildSymptomFourStepCardsHtml(selectedItems, customPain) {
+        // 증상별 해부학적 4단계 정밀 운동법 카드 생성기 (평가 데이터 + 선택 소도구 기반)
+        function buildSymptomFourStepCardsHtml(selectedItems, customPain, selectedProps) {
+            const propsLabel = selectedProps.join(', ');
             const targetList = selectedItems.length > 0
                 ? selectedItems
                 : (customPain
-                    ? [{ regionLabel: REGION_SHORT_LABELS[currentRegion] || '맞춤 부위', name: customPain, label: customPain, why: '추가 입력 특이사항 중심 움직임 개선' }]
+                    ? [{
+                        regionLabel: REGION_SHORT_LABELS[currentRegion] || '맞춤 부위',
+                        name: customPain,
+                        label: customPain,
+                        why: '추가 입력 특이사항 중심 기능적 정렬 및 움직임 개선',
+                        targetMuscles: '해당 관절 주동근·길항근 및 심부 안정화 근육',
+                        step1Drill: `${customPain} 주변 과긴장된 표층 근육에 ${propsLabel} 중 이완 소도구를 대고 통증 4/10 이하 강도로 압박 이완`,
+                        step2Drill: `반동 없이 ${customPain} 관련 관절의 제한된 방향을 호흡과 함께 부드럽게 신장`,
+                        step3Drill: `${propsLabel} 저항을 활용해 관절 중심화(Centration)를 유지하는 등척성·단축성 안정화 운동`,
+                        step4Drill: `통증 없는 가동범위 내에서 전신 협응 패턴과 연결된 기능적 움직임 연습`
+                    }]
                     : []);
 
             if (targetList.length === 0) return '';
@@ -765,48 +1151,51 @@
             return `
 <div class="mt-5 space-y-4">
   <div class="flex flex-wrap items-center justify-between gap-2">
-    <h4 class="text-sm font-extrabold text-slate-900">증상별 4단계 맞춤 운동법 (1단계 풀기 → 2단계 늘리기 → 3단계 깨우기 → 4단계 협응)</h4>
-    <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">총 ${targetList.length}개 증상</span>
+    <h4 class="text-sm font-extrabold text-slate-900">증상별 해부학적 4단계 정밀 운동 처방 (1단계 이완 → 2단계 가동성 → 3단계 안정화 → 4단계 통합)</h4>
+    <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">선택 소도구: ${propsLabel}</span>
   </div>
   ${targetList.map((item, idx) => {
       const cleanName = item.name.split('(')[0].trim();
-      const step1Url = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanName + ' 마사지볼 폼롤러 이완')}`;
-      const step2Url = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanName + ' 스트레칭 가동성')}`;
-      const step3Url = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanName + ' 안정화 운동')}`;
-      const step4Url = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.regionLabel + ' 협응 움직임 운동')}`;
+      const step1Url = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanName + ' 폼롤러 마사지볼 이완')}`;
+      const step2Url = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanName + ' 스트레칭 가동성 운동')}`;
+      const step3Url = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanName + ' 밴드 재활 안정화 운동')}`;
+      const step4Url = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.regionLabel + ' ' + cleanName + ' 교정 운동')}`;
       return `
-  <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
-      <div>
-        <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded mr-1.5">${item.regionLabel}</span>
-        <span class="text-xs font-extrabold text-slate-900">${idx + 1}. ${item.label}</span>
+  <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3 shadow-2xs">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+      <div class="space-y-0.5">
+        <div>
+          <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded mr-1.5">${item.regionLabel}</span>
+          <span class="text-xs font-extrabold text-slate-900">${idx + 1}. ${item.label}</span>
+        </div>
+        <p class="text-[11px] text-slate-600"><strong class="text-slate-800">타겟 해부학:</strong> ${item.targetMuscles || item.why}</p>
       </div>
-      <span class="text-[11px] text-slate-500">${item.why}</span>
+      <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50/60 px-2.5 py-1 rounded-lg">${item.why}</span>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-        <p class="font-extrabold text-slate-900">1단계: 뭉친 곳 부드럽게 풀기</p>
-        <p class="text-slate-700 leading-relaxed">• 방법: ${cleanName} 주변 단단한 부위에 마사지볼·폼롤러를 대고 숨을 내쉬며 천천히 압박합니다.</p>
-        <p class="text-slate-600 text-[11px]">• 호흡/횟수: 코로 3초 들이마시고 입으로 4초 내쉬며 30~60초 × 2세트 (찌릿한 신경통·저림 시 즉시 중단)</p>
-        <a href="${step1Url}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-sky-700 hover:underline pt-0.5">▶ 1단계 영상 보기</a>
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+        <p class="font-extrabold text-slate-900">1단계: 과긴장 연부조직 정밀 이완 (Release)</p>
+        <p class="text-slate-700 leading-relaxed">• <strong>세팅·수행:</strong> ${item.step1Drill}</p>
+        <p class="text-slate-600 text-[11px]">• <strong>호흡·강도:</strong> 코로 3초 흡기 · 입으로 5초 호기하며 30~45초 × 2세트 (뼈 직접 압박 및 저림·찌릿함 시 즉시 중단)</p>
+        <a href="${step1Url}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-sky-700 hover:underline pt-0.5">▶ 1단계 시연 영상 검색</a>
       </div>
-      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-        <p class="font-extrabold text-slate-900">2단계: 굳은 관절·근육 부드럽게 늘리기</p>
-        <p class="text-slate-700 leading-relaxed">• 방법: 반동을 주지 않고 ${cleanName} 관련 부위가 편안히 당기는 위치까지 천천히 늘립니다.</p>
-        <p class="text-slate-600 text-[11px]">• 호흡/횟수: 20~30초 유지 × 2~3세트, 날카로운 통증이나 관절 찝힘이 생기면 각도를 줄입니다.</p>
-        <a href="${step2Url}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-sky-700 hover:underline pt-0.5">▶ 2단계 영상 보기</a>
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+        <p class="font-extrabold text-slate-900">2단계: 제한 관절·근육 가동성 확보 (Mobility)</p>
+        <p class="text-slate-700 leading-relaxed">• <strong>세팅·수행:</strong> ${item.step2Drill}</p>
+        <p class="text-slate-600 text-[11px]">• <strong>호흡·강도:</strong> 반동 없이 끝범위에서 20~30초 유지 또는 6~8회 천천히 왕복 × 2~3세트 (관절 찝힘 시 각도 축소)</p>
+        <a href="${step2Url}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-sky-700 hover:underline pt-0.5">▶ 2단계 시연 영상 검색</a>
       </div>
-      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-        <p class="font-extrabold text-slate-900">3단계: 약해진 속근육·지지 근육 깨우기</p>
-        <p class="text-slate-700 leading-relaxed">• 방법: 주변 관절이 흔들리지 않도록 고정한 상태에서 ${item.regionLabel} 지지 근육에 가벼운 힘을 줍니다.</p>
-        <p class="text-slate-600 text-[11px]">• 호흡/횟수: 버티거나 움직일 때 숨을 참지 말고 8~12회 × 3세트 진행합니다.</p>
-        <a href="${step3Url}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-sky-700 hover:underline pt-0.5">▶ 3단계 영상 보기</a>
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+        <p class="font-extrabold text-slate-900">3단계: 심부 안정근 및 억제 근육 활성 (Activation)</p>
+        <p class="text-slate-700 leading-relaxed">• <strong>세팅·수행:</strong> ${item.step3Drill}</p>
+        <p class="text-slate-600 text-[11px]">• <strong>호흡·강도:</strong> 수축 2초 정지 · 3초 천천히 복귀, 8~12회 × 3세트 (보상 움직임 발생 전까지만 반복)</p>
+        <a href="${step3Url}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-sky-700 hover:underline pt-0.5">▶ 3단계 시연 영상 검색</a>
       </div>
-      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-        <p class="font-extrabold text-slate-900">4단계: 바른 자세로 전신 움직임 익히기</p>
-        <p class="text-slate-700 leading-relaxed">• 방법: ${item.regionLabel} 정렬을 유지하며 일상 동작과 연결된 천천히 제어하는 움직임을 연습합니다.</p>
-        <p class="text-slate-600 text-[11px]">• 호흡/횟수: 6~10회 × 2~3세트, 자세가 무너지거나 통증이 올라오면 멈춥니다.</p>
-        <a href="${step4Url}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-sky-700 hover:underline pt-0.5">▶ 4단계 영상 보기</a>
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+        <p class="font-extrabold text-slate-900">4단계: 정렬 유지 기능적 통합 움직임 (Integration)</p>
+        <p class="text-slate-700 leading-relaxed">• <strong>세팅·수행:</strong> ${item.step4Drill}</p>
+        <p class="text-slate-600 text-[11px]">• <strong>호흡·강도:</strong> 신장성 3초 제어 · 단축성 1초 수행, 6~10회 × 2~3세트 (선택 소도구: ${propsLabel} 활용)</p>
+        <a href="${step4Url}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-sky-700 hover:underline pt-0.5">▶ 4단계 시연 영상 검색</a>
       </div>
     </div>
   </div>`;
@@ -1115,7 +1504,7 @@
                             <input type="checkbox" id="${q.id}" ${isChecked} onchange="updateCheckedCountBadge()" class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 bg-white">
                             <span class="text-xs text-slate-800 font-medium">${q.label}</span>
                         </label>
-                        <button type="button" onclick="openGuideModal('${escapeJsString(q.name)}', '${escapeJsString(q.method)}', '${escapeJsString(q.standard)}')" class="px-2 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg text-[10px] font-bold hover:bg-emerald-100 transition flex items-center gap-1 flex-shrink-0">
+                        <button type="button" onclick="openGuideModal('${escapeJsString(q.name)}', '${escapeJsString(q.method)}', '${escapeJsString(q.standard)}', '${escapeJsString(q.targetMuscles)}')" class="px-2 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg text-[10px] font-bold hover:bg-emerald-100 transition flex items-center gap-1 flex-shrink-0">
                             <i data-lucide="info" class="w-3 h-3"></i> 가이드
                         </button>
                     </div>
@@ -1126,10 +1515,11 @@
             updateCheckedCountBadge();
         }
 
-        function openGuideModal(title, method, standard) {
+        function openGuideModal(title, method, standard, targetMuscles = '') {
             document.getElementById('guideModalTitle').innerHTML = `<i data-lucide="help-circle" class="w-5 h-5 text-emerald-600"></i> ${title} 매뉴얼`;
             document.getElementById('guideModalContent').innerHTML = `
-                <p><strong class="text-slate-900 font-bold">🔍 검사 방법:</strong><br>${method}</p>
+                ${targetMuscles ? `<p><strong class="text-emerald-800 font-bold">🦴 관련 해부학·근육:</strong><br>${targetMuscles}</p>` : ''}
+                <p class="${targetMuscles ? 'pt-2 border-t border-slate-200' : ''}"><strong class="text-slate-900 font-bold">🔍 검사 방법:</strong><br>${method}</p>
                 <p class="pt-2 border-t border-slate-200"><strong class="text-slate-900 font-bold">📊 판정 기준:</strong><br>${standard}</p>
             `;
             document.getElementById('guideModal').classList.remove('hidden');
@@ -1227,10 +1617,10 @@
             }
 
             const { items: selectedItems, regions } = collectSelectedSymptomsAndRegions();
-            const evaluatedItems = selectedItems.map(item => `[${evaluationData[item.region].title}] ${item.label} (${item.why})`);
-
+            const selectedProps = getSelectedProps();
             const customPain = document.getElementById('customPainInput').value.trim();
-            if (evaluatedItems.length === 0 && !customPain && !instantBase64Photo) {
+
+            if (selectedItems.length === 0 && !customPain && !instantBase64Photo) {
                 alert('40가지 평가 항목 체크, 통증 입력 또는 체형 사진 중 하나 이상을 입력해 주세요.');
                 return;
             }
@@ -1249,34 +1639,55 @@
 
             reportPlaceholder.classList.add('hidden');
             reportBox.classList.remove('hidden');
-            reportContent.innerHTML = `<div class="text-center py-12"><i data-lucide="loader" class="w-8 h-8 animate-spin text-emerald-600 mx-auto mb-3"></i><p class="text-xs text-slate-500 font-bold">선택된 증상별 4단계 운동 가이드와 맞춤 테이핑 영상 바로가기를 생성 중입니다...</p></div>`;
+            reportContent.innerHTML = `<div class="text-center py-12"><i data-lucide="loader" class="w-8 h-8 animate-spin text-emerald-600 mx-auto mb-3"></i><p class="text-xs text-slate-500 font-bold">선택된 평가 소견과 소도구(${selectedProps.join(', ')})를 바탕으로 해부학적 4단계 정밀 운동 처방을 생성 중입니다...</p></div>`;
             lucide.createIcons();
 
-            const symptomListForPrompt = selectedItems.length > 0
-                ? selectedItems.map((it, i) => `${i + 1}. ${it.label} (${it.name} / ${it.why})`).join('\n')
-                : '선택 항목 없음';
+            const detailedAssessmentContext = selectedItems.length > 0
+                ? selectedItems.map((it, i) => `
+[${i + 1}] 영역: ${it.regionLabel} | 항목: ${it.label}
+- 평가 목적: ${it.why}
+- 검사 방법/판정 기준: ${it.method} / ${it.standard}
+- 관련 해부학/근육: ${it.targetMuscles}
+- 기준 1단계(이완): ${it.step1Drill}
+- 기준 2단계(가동성): ${it.step2Drill}
+- 기준 3단계(안정화): ${it.step3Drill}
+- 기준 4단계(통합): ${it.step4Drill}`).join('\n')
+                : '체크된 40개 항목 없음 (추가 통증 특이사항 및 체형 사진 기준으로 분석)';
 
             const promptText = `
-당신은 리햅프로(Rehab Pro)의 수석 운동 컨디셔닝 코치입니다.
+당신은 리햅프로(Rehab Pro)의 수석 운동역학·컨디셔닝 디렉터입니다.
 오늘 날짜는 반드시 "${currentDt.full}"입니다. 리포트 상단과 본문에 다른 연도나 과거 날짜를 절대 적지 말고 반드시 "${currentDt.dateOnly}" 기준으로 작성하십시오.
 
-선택된 각 증상별로 일반 회원도 집에서 혼자 바로 따라 할 수 있는 **증상별 4단계 운동법**과 쉬운 한국어 HTML 카드 리포트를 작성하십시오.
+아래 [선택된 40가지 기능평가 정밀 데이터], [선택 소도구], [추가 특이사항], 그리고 첨부된 체형 사진(있는 경우)에 **100% 근거하여** 일반 회원과 트레이너 모두가 현장에서 바로 쓸 수 있는 **초고밀도 한국어 HTML 카드 리포트**를 작성하십시오.
 
-[선택된 증상 목록 - 반드시 증상마다 4단계 운동법을 모두 작성]
-${symptomListForPrompt}
+[절대 엄수 규칙 - 평가 데이터 이탈 금지]
+1. **첨부·선택된 평가 소견에서 절대 벗어나지 말 것**: 아래 나열된 각 증상의 해부학적 타겟, 판정 기준, 1~4단계 운동 원리를 정확히 따르십시오. 선택되지 않은 엉뚱한 부위의 일반론을 끼워 넣지 마십시오.
+2. **선택 소도구 적극 활용**: 현재 선택된 소도구(${selectedProps.join(', ')})를 각 단계의 구체적인 세팅과 동작 변형에 실제로 적용해 설명하십시오.
+3. **체형 사진 분석 반영**: 체형 사진이 첨부된 경우, 사진에서 관찰되는 좌우 어깨 높이, 흉추 후만, 골반 경사, 무릎·발목 정렬 소견을 평가 항목과 연결해 먼저 요약하십시오.
+4. **각 증상별 4단계 운동법 필수 구성 (허술한 한 줄 요약 금지)**:
+   선택된 모든 증상 각각에 대해 아래 4단계를 반드시 구분하여 작성하고, 각 단계마다 5가지 세부 항목을 구체적으로 적으십시오:
+   - **1단계: 과긴장 연부조직 정밀 이완 (Release)**
+   - **2단계: 제한 관절·근육 가동성 확보 (Mobility)**
+   - **3단계: 심부 안정근 및 억제 근육 활성 (Activation)**
+   - **4단계: 정렬 유지 기능적 통합 움직임 (Integration)**
+   - [각 단계 필수 5대 항목]
+     ① **소도구 및 해부학적 시작 자세**: 어떤 소도구(${selectedProps.join('/')})를 몸의 정확한 뼈·근육 기준점 어디에 대고 어떤 정렬로 시작하는지
+     ② **정밀 수행 동작 & 보상작용 방지 큐잉**: 관절 움직임 방향과 허리 꺾임·어깨 으쓱·무릎 모임 등 보상작용을 막는 핵심 큐잉
+     ③ **호흡법과 템포**: 코 흡기/입 호기 시간과 신장성·단축성 속도(예: 3초 내리고 1초 정지)
+     ④ **정상 타겟 자극 vs 즉시 중단 신호**: 정확히 어느 근육에 자극이 와야 맞는지, 어떤 찝힘·저림이 나면 멈춰야 하는지
+     ⑤ **권장 세트·횟수 및 소도구 난이도 조절(쉬운 단계 / 강화 단계)**
+5. **어려운 의학·해부학 용어 병기**: 전문 용어(예: 전거근, 중둔근, 배측굴곡)를 정확히 쓰되 괄호 안에 일반 회원이 이해할 쉬운 우리말 설명을 함께 적으십시오.
+6. **의료법 준수 표현**: '진단', '처방', '치료' 대신 '기능적 체형 분석', '맞춤 운동 가이드', '움직임 개선', '지지 보조' 표현만 사용하십시오.
+7. 출력은 반드시 \`\`\`html ... \`\`\` 코드블록 안에 깔끔한 Tailwind CSS 카드 형태로 작성하십시오.
+
+[선택된 40가지 기능평가 정밀 데이터]
+${detailedAssessmentContext}
+
+[활용 가능 소도구]
+${selectedProps.join(', ')}
 
 [추가 통증/동작 특이사항]
 ${customPain || '특이사항 없음'}
-
-[필수 작성 원칙]
-1. **증상별 4단계 운동법 필수 제공**: 체크된 각 증상마다 빠짐없이 아래 4단계를 모두 작성하십시오.
-   - 1단계: 뭉친 곳 부드럽게 풀기
-   - 2단계: 굳은 관절·근육 부드럽게 늘리기
-   - 3단계: 약해진 속근육·지지 근육 깨우기
-   - 4단계: 바른 자세로 전신 움직임 익히기
-2. **어려운 영어/의학 약어 풀이**: 어려운 용어만 쓰지 말고 쉬운 우리말 설명을 함께 적으십시오.
-3. **안전 표현**: '진단', '처방', '치료' 대신 '체형 패턴 분석', '맞춤 운동 가이드', '움직임 개선', '지지 보조' 표현을 사용하십시오.
-4. 출력은 반드시 \`\`\`html ... \`\`\` 코드블록 안에 깔끔한 Tailwind CSS 카드 형태로 작성하십시오.
 `;
 
             let contentsParts = [{ text: promptText }];
@@ -1300,9 +1711,9 @@ ${customPain || '특이사항 없음'}
                 const parsedHtml = extractModelHtml(rawText);
                 const dateBannerHtml = `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span class="font-extrabold text-emerald-900">📅 평가 및 리포트 생성 시점: ${currentDt.full}</span>
-                    <span class="text-[11px] font-bold text-emerald-700">리햅프로(REHAB PRO) 증상별 4단계 운동 가이드</span>
+                    <span class="text-[11px] font-bold text-emerald-700">활용 소도구: ${selectedProps.join(', ')}</span>
                 </div>`;
-                const symptomFourStepHtml = buildSymptomFourStepCardsHtml(selectedItems, customPain);
+                const symptomFourStepHtml = buildSymptomFourStepCardsHtml(selectedItems, customPain, selectedProps);
                 const finalHtml = dateBannerHtml + parsedHtml + symptomFourStepHtml + buildReportTapingVideoSectionHtml(selectedItems, regions, customPain);
                 reportContent.innerHTML = finalHtml;
                 lastRawHtmlReport = finalHtml;
