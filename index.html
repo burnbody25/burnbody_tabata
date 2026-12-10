@@ -1332,18 +1332,77 @@
             const customPainEl = document.getElementById('customPainInput');
             const customPain = customPainEl ? customPainEl.value.trim() : '';
             const shortcuts = buildTapingVideoShortcuts(items, regions, customPain);
+            const guides = buildSymptomDetailedTapingGuides(items, regions, customPain);
 
-            listEl.innerHTML = shortcuts.map(sc => `
+            const linksPart = `<div class="flex flex-wrap gap-2">${shortcuts.map(sc => `
                 <a href="${sc.url}" target="_blank" rel="noopener noreferrer"
                    class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold inline-flex items-center gap-1.5 shadow-2xs transition">
                     <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 text-[10px] font-extrabold">${sc.badgeText}</span>
                     <span>▶ ${sc.title}</span>
                 </a>
-            `).join('');
+            `).join('')}</div>`;
+
+            const textGuidePart = `<div class="w-full mt-2 p-3 rounded-xl bg-white border border-sky-200/80 space-y-1.5 text-[11px] text-slate-700">
+                <p class="font-extrabold text-sky-950">${guides[0].title}</p>
+                <p><strong class="text-slate-900">• 고객 증상:</strong> ${guides[0].symptomDetail}</p>
+                <p><strong class="text-slate-900">• 자세·부착 방법:</strong> ${guides[0].positioning} ${guides[0].applicationSteps}</p>
+                <p><strong class="text-emerald-900">• 체감 큐잉:</strong> ${guides[0].customerCue}</p>
+                <p class="text-rose-700"><strong>• 주의사항:</strong> ${guides[0].precautions}</p>
+            </div>`;
+
+            listEl.innerHTML = linksPart + textGuidePart;
+        }
+
+        function buildSymptomDetailedTapingGuides(selectedItems, regions, customPain) {
+            const guides = [];
+
+            if (customPain && customPain.trim()) {
+                const cp = customPain.trim();
+                guides.push({
+                    badge: '특이사항 증상',
+                    title: `${cp} 맞춤형 테이핑 가이드`,
+                    symptomDetail: `고객이 호소하는 '${cp}' 증상 양상에 맞춰, 움직임 중 해당 부위에 쏠리는 과도한 당김이나 마찰을 줄이고 정렬·지지를 돕는 테이핑 적용 가이드입니다.`,
+                    positioning: `통증이 유발되는 자세가 아닌 '불편감이 줄어드는 편안한 정렬 자세(근육·관절을 살짝 늘리거나 중립에 둔 상태)'에서 시작합니다.`,
+                    applicationSteps: `1) 시작점(앵커)은 당김 없이 피부에 부드럽게 밀착해 고정합니다. 2) '${cp}' 증상이 나타나는 라인을 따라 테이프 중앙부를 15~25% 내외의 가벼운 탄성으로 감싸듯 부착합니다. 3) 끝부분(테일)은 늘리지 않고 평평하게 마무리한 뒤 손바닥 마찰열로 고르게 밀착합니다.`,
+                    customerCue: `"테이프가 피부를 뜯어내듯 당기지 않고, 움직일 때 '${cp}' 부위가 살짝 기대는 듯 안정되는 느낌이면 적당합니다."`,
+                    precautions: `가려움·따가움·저림이 생기거나 테이프가 꽉 조이는 느낌이 들면 즉시 제거하고, 샤워 후에는 수건으로 톡톡 두드려 말려 주세요.`
+                });
+            }
+
+            selectedItems.forEach((item, idx) => {
+                const cleanName = item.name.split('(')[0].trim();
+                guides.push({
+                    badge: `${item.regionLabel} · 증상 ${idx + 1}`,
+                    title: `${item.label} 테이핑 적용 설명`,
+                    symptomDetail: `증상 양상: ${item.label}. 평가 목적은 '${item.why}'이며, 주로 '${item.targetMuscles}' 부위의 긴장·약화·협응 불균형과 연관되어 나타납니다.`,
+                    positioning: `증상 부위가 과도하게 찝히거나 뭉치지 않도록 '${item.why}' 기준에 맞춰 중립 또는 살짝 늘어난 편안한 자세를 취합니다.`,
+                    applicationSteps: `1) 부위 주변 피부 유분·땀을 닦고 시작점(앵커)을 0% 장력으로 고정합니다. 2) '${cleanName}' 관련 통증·불편 부위(${item.targetMuscles})를 감싸듯 15~30% 정도의 완만한 텐션으로 주행 방향에 맞춰 붙입니다. 3) 끝단 3~4cm는 당기지 않고 붙여 들뜸을 막고, 끝부분을 문질러 접착력을 높입니다.`,
+                    customerCue: `"움직일 때 '${cleanName}' 부위가 혼자 버티는 느낌이 줄어들고, 주변이 부드럽게 받쳐 주는 느낌이 드는지 확인해 보세요."`,
+                    precautions: `피부 발적·가려움·박동감·저림이 나타나면 바로 떼어내고, 제거 시에는 피부를 한 손으로 누르며 결 방향으로 천천히 떼어내세요.`
+                });
+            });
+
+            if (guides.length === 0) {
+                const activeReg = (regions && regions[0]) || currentRegion || 'scapula';
+                const rLabel = REGION_SHORT_LABELS[activeReg] || '상체·목';
+                guides.push({
+                    badge: `${rLabel} 기본 안내`,
+                    title: `${rLabel} 증상 기반 테이핑 적용 설명`,
+                    symptomDetail: `${rLabel} 영역에서 흔히 나타나는 긴장·뻐근함·피로 누적 증상을 기준으로, 움직임 중 부담을 덜고 정렬 인식을 돕는 기본 테이핑 안내입니다.`,
+                    positioning: `해당 부위가 찌릿하거나 찝히지 않는 편안한 기본 자세에서 시작합니다.`,
+                    applicationSteps: `1) 시작점은 늘림 없이 밀착 고정합니다. 2) 뻐근하거나 피로가 쌓인 라인을 따라 15~25% 내외의 약한 장력으로 부착합니다. 3) 끝부분은 당김 없이 붙여 말림을 방지합니다.`,
+                    customerCue: `"조이거나 당기는 통증 없이, 해당 부위가 편안하게 지지되는 느낌이면 올바르게 적용된 것입니다."`,
+                    precautions: `피부 자극이나 불편감이 느껴지면 즉시 제거해 주세요.`
+                });
+            }
+
+            return guides.slice(0, 5);
         }
 
         function buildReportTapingVideoSectionHtml(selectedItems, regions, customPain) {
             const shortcuts = buildTapingVideoShortcuts(selectedItems, regions, customPain);
+            const guides = buildSymptomDetailedTapingGuides(selectedItems, regions, customPain);
+
             const linksHtml = shortcuts.map(sc => `
                 <a href="${sc.url}" target="_blank" rel="noopener noreferrer"
                    class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-900 border border-emerald-200 font-bold inline-flex items-center gap-2 transition">
@@ -1352,15 +1411,32 @@
                 </a>
             `).join('');
 
+            const guidesHtml = guides.map(g => `
+                <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                        <h5 class="font-extrabold text-slate-900">${g.title}</h5>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">${g.badge}</span>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed"><strong class="text-slate-900">• 고객 증상 상세:</strong> ${g.symptomDetail}</p>
+                    <p class="text-slate-700 leading-relaxed"><strong class="text-slate-900">• 적용 자세 준비:</strong> ${g.positioning}</p>
+                    <p class="text-slate-700 leading-relaxed"><strong class="text-slate-900">• 부착 순서 및 강도:</strong> ${g.applicationSteps}</p>
+                    <p class="text-emerald-900 bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-100 leading-relaxed"><strong>• 고객 체감 큐잉:</strong> ${g.customerCue}</p>
+                    <p class="text-[11px] text-rose-700 leading-relaxed"><strong>• 주의사항:</strong> ${g.precautions}</p>
+                </div>
+            `).join('');
+
             return `
-<div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+<div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
   <div class="flex flex-wrap items-center justify-between gap-2">
-    <h4 class="text-sm font-extrabold text-slate-900">고객 증상 및 부위별 테이핑 영상 바로가기</h4>
-    <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">맞춤 시연 링크</span>
+    <h4 class="text-sm font-extrabold text-slate-900">고객 증상 및 부위별 테이핑 영상 &amp; 상세 실행 가이드</h4>
+    <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">영상 + 증상별 텍스트 설명</span>
   </div>
-  <p class="text-[11px] text-slate-500">선택된 증상과 부위에 맞춰 테이핑 시연 영상을 바로 확인할 수 있습니다.</p>
-  <div class="flex flex-wrap gap-2 pt-1">
+  <p class="text-[11px] text-slate-500">테이핑 시연 영상과 함께 고객 증상 중심의 자세·부착 순서·체감 큐잉·주의사항을 바로 확인할 수 있습니다.</p>
+  <div class="flex flex-wrap gap-2 pt-0.5">
     ${linksHtml}
+  </div>
+  <div class="space-y-2.5 pt-1">
+    ${guidesHtml}
   </div>
 </div>`;
         }
