@@ -1345,6 +1345,8 @@
             const textGuidePart = `<div class="w-full mt-2 p-3 rounded-xl bg-white border border-sky-200/80 space-y-1.5 text-[11px] text-slate-700">
                 <p class="font-extrabold text-sky-950">${guides[0].title}</p>
                 <p><strong class="text-slate-900">• 고객 증상:</strong> ${guides[0].symptomDetail}</p>
+                <p><strong class="text-sky-900">• [이완 시작점]:</strong> ${guides[0].relaxStart} (${guides[0].relaxRule})</p>
+                <p><strong class="text-amber-900">• [수축·지지 시작점]:</strong> ${guides[0].facilitateStart} (${guides[0].facilitateRule})</p>
                 <p><strong class="text-slate-900">• 자세·부착 방법:</strong> ${guides[0].positioning} ${guides[0].applicationSteps}</p>
                 <p><strong class="text-emerald-900">• 체감 큐잉:</strong> ${guides[0].customerCue}</p>
                 <p class="text-rose-700"><strong>• 주의사항:</strong> ${guides[0].precautions}</p>
@@ -1353,31 +1355,156 @@
             listEl.innerHTML = linksPart + textGuidePart;
         }
 
+        function resolveAnatomicalTapingSpec(itemOrText, regionFallback = 'scapula') {
+            const rawText = typeof itemOrText === 'string'
+                ? itemOrText
+                : `${itemOrText.name || ''} ${itemOrText.label || ''} ${itemOrText.targetMuscles || ''} ${itemOrText.why || ''}`;
+            const t = rawText.toLowerCase();
+
+            // 1. 광배근 (Latissimus Dorsi)
+            if (t.includes('광배근') || t.includes('팔 전방 낙하') || t.includes('ohs')) {
+                return {
+                    muscleLabel: '광배근 (척추 하부·골반 후면 ↔ 상완골 상부 결절간구/겨드랑이 앞·옆선)',
+                    relaxStart: '근육 정지점(상완골 상부·겨드랑이 옆/앞쪽)에서 시작 → 척추 하부·허리/골반 후면 방향(기시점)으로 진행',
+                    facilitateStart: '근육 기시점(척추 하부·골반 후면 방향)에서 시작 → 상완골 상부·겨드랑이 옆/앞쪽 방향(정지점)으로 진행',
+                    relaxRule: '과긴장·만세 시 팔 들림 방해가 주된 경우: 겨드랑이/상완 쪽에서 시작해 척추 하부 방향으로 가볍게(15~25%) 늘리며 이완 유도',
+                    facilitateRule: '견갑·상체 협응 지지나 당기는/고정하는 출력 보조가 필요한 경우: 척추 하부·골반 쪽에서 시작해 겨드랑이/상완 쪽으로 20~30% 탄성 지지',
+                    positionTip: '팔을 살짝 들어 올려 광배근 주행 선이 부드럽게 펴진 자세에서 시작(억지 만세 통증 구간은 피함)'
+                };
+            }
+
+            // 2. 상부승모근 & 경추/어깨 상부
+            if (t.includes('상부승모근') || t.includes('두통') || t.includes('거북목') || t.includes('전방 머리')) {
+                return {
+                    muscleLabel: '상부승모근 (후두골·경추 극돌기 ↔ 쇄골 외측·견봉)',
+                    relaxStart: '근육 정지점(어깨 끝·견봉/쇄골 외측)에서 시작 → 목 옆·뒤/후두부 방향(기시점)으로 진행',
+                    facilitateStart: '근육 기시점(목 뒤·후두부/경추 중앙)에서 시작 → 어깨 끝·견봉/쇄골 외측 방향(정지점)으로 진행',
+                    relaxRule: '목·어깨가 뻐근하고 관절자극 두통이 있을 때: 어깨 끝(견봉) 쪽에서 시작해 목·후두부 방향으로 15% 내외 약한 장력으로 이완',
+                    facilitateRule: '어깨 하강·거북목 정렬 유지 보조가 필요할 때: 목/경추 기시부에서 시작해 견봉·쇄골 방향으로 20% 내외 탄성 보조',
+                    positionTip: '고개를 반대쪽으로 살짝 기울이고 어깨를 내린 편안한 자세에서 시작'
+                };
+            }
+
+            // 3. 견갑거근
+            if (t.includes('견갑거근') || t.includes('락킹') || t.includes('담 결림')) {
+                return {
+                    muscleLabel: '견갑거근 (상부 경추 횡돌기 ↔ 견갑골 상각)',
+                    relaxStart: '근육 정지점(견갑골 상각·날개뼈 위 안쪽 모서리)에서 시작 → 목 옆/상부 경추 방향(기시점)으로 진행',
+                    facilitateStart: '근육 기시점(목 옆/경추 횡돌기)에서 시작 → 견갑골 상각 방향(정지점)으로 진행',
+                    relaxRule: '고개 돌릴 때 담 결림·당김이 주될 때: 날개뼈 상각에서 시작해 목 옆 방향으로 15% 약한 장력으로 이완',
+                    facilitateRule: '견갑 상방회전·정렬 지지가 필요할 때: 목 옆 기시점에서 시작해 날개뼈 상각 방향으로 20% 탄성 보조',
+                    positionTip: '통증이 없는 범위에서 목을 반대쪽·앞쪽으로 살짝 숙인 자세에서 시작'
+                };
+            }
+
+            // 4. 소흉근 / 대흉근 / 라운드숄더
+            if (t.includes('소흉근') || t.includes('대흉근') || t.includes('라운드숄더') || t.includes('수평 외전')) {
+                return {
+                    muscleLabel: '소흉근·대흉근 (늑골/흉골·쇄골 ↔ 오훼돌기/상완골 상부)',
+                    relaxStart: '근육 정지점(어깨 앞쪽 오훼돌기·상완골 상부)에서 시작 → 흉골·늑골/쇄골 안쪽 방향(기시점)으로 진행',
+                    facilitateStart: '근육 기시점(흉골·늑골·쇄골 안쪽)에서 시작 → 어깨 앞쪽/상완골 상부 방향(정지점)으로 진행',
+                    relaxRule: '어깨가 앞으로 말리고 전면 찝힘이 있을 때: 어깨 앞쪽에서 시작해 가슴 안쪽(흉골/늑골) 방향으로 15~25% 이완 유도',
+                    facilitateRule: '가슴 앞쪽 안정화·프레스 지지 보조가 필요할 때: 가슴 중앙/갈비뼈 쪽에서 시작해 어깨 앞쪽으로 20% 탄성 보조',
+                    positionTip: '어깨가 과도하게 말리지 않도록 가슴을 살짝 연 중립 자세에서 시작'
+                };
+            }
+
+            // 5. 전거근 / 능형근 / 회전근개 / 어깨
+            if (t.includes('전거근') || t.includes('익상견갑') || t.includes('능형근') || t.includes('극상근') || t.includes('이두근') || t.includes('어깨 외회전')) {
+                return {
+                    muscleLabel: '견갑대·어깨 안정근군 (흉곽/척추 ↔ 견갑골/상완골)',
+                    relaxStart: '근육 정지점(견갑골 또는 상완골 부착부)에서 시작 → 척추·흉곽 기시점 방향으로 진행',
+                    facilitateStart: '근육 기시점(척추·흉곽 또는 견갑골 기시부)에서 시작 → 견갑골/상완골 정지점 방향으로 진행',
+                    relaxRule: '과긴장·국소 압통이 주된 경우: 정지점(견갑/상완)에서 시작해 기시점 방향으로 15~20% 이완 유도',
+                    facilitateRule: '날개뼈 뜸(익상견갑)이나 어깨 지지력 부족이 주된 경우: 기시점(척추/흉곽/견갑)에서 시작해 정지점 방향으로 20~30% 수축·지지 보조',
+                    positionTip: '어깨 찝힘 통증이 유발되지 않는 편안한 각도에서 시작'
+                };
+            }
+
+            // 6. 장요근 / 고관절 찝힘 / 대퇴직근
+            if (t.includes('장요근') || t.includes('고관절 찝힘') || t.includes('fais') || t.includes('대퇴직근') || t.includes('서혜부')) {
+                return {
+                    muscleLabel: '고관절 굴곡근군 (요추/골반 전방 ↔ 대퇴골 소전자/대퇴직근)',
+                    relaxStart: '근육 정지점(대퇴골 상부·앞벅지 방향)에서 시작 → 골반 전방·복부/요추 방향(기시점)으로 진행',
+                    facilitateStart: '근육 기시점(골반 전방·장골능/요추 방향)에서 시작 → 대퇴골/앞벅지 방향(정지점)으로 진행',
+                    relaxRule: '골반 전방경사·서혜부 찝힘·앞벅지 당김이 있을 때: 앞벅지/대퇴 정지점 쪽에서 시작해 골반·복부 방향으로 15~25% 이완 유도',
+                    facilitateRule: '고관절 굴곡·스텝 지지 보조가 필요할 때: 골반/요추 기시점 쪽에서 시작해 대퇴 방향으로 20% 탄성 보조',
+                    positionTip: '서혜부 앞쪽이 찝히지 않는 중립~약간 신전된 편안한 자세에서 시작'
+                };
+            }
+
+            // 7. 중둔근 / 이상근 / 햄스트링 / 골반·둔부
+            if (t.includes('중둔근') || t.includes('이상근') || t.includes('햄스트링') || t.includes('si joint') || t.includes('천장관절') || t.includes('버트 윙크') || t.includes('싱글레그') || t.includes('골반') || t.includes('엉덩이')) {
+                return {
+                    muscleLabel: '둔부·후면 사슬 근육군 (장골능/천골/좌골결절 ↔ 대퇴골 대전자/경골)',
+                    relaxStart: '근육 정지점(대퇴골 대전자·무릎 뒤/경골 쪽)에서 시작 → 골반·천골/좌골결절 방향(기시점)으로 진행',
+                    facilitateStart: '근육 기시점(골반·천골/좌골결절 방향)에서 시작 → 대퇴골 대전자·경골 방향(정지점)으로 진행',
+                    relaxRule: '이상근·햄스트링 과긴장이나 엉치 뻐근함이 있을 때: 정지점(대퇴 외측/무릎 뒤)에서 시작해 골반·천골 기시점 방향으로 15~25% 이완 유도',
+                    facilitateRule: '중둔근 약화(골반 낙하·흔들림)나 둔부 지지력이 필요할 때: 기시점(장골능/천골)에서 시작해 대퇴 대전자 방향으로 20~30% 수축·안정화 보조',
+                    positionTip: '골반이 틀어지거나 허리가 말리지 않는 중립 자세에서 시작'
+                };
+            }
+
+            // 8. 코어 / 요방형근 / 호흡
+            if (t.includes('복횡근') || t.includes('코어') || t.includes('요방형근') || t.includes('호흡') || t.includes('허리')) {
+                return {
+                    muscleLabel: '코어·체간 안정화/측면 근육군 (늑골 하부/흉요근막 ↔ 장골능/치골)',
+                    relaxStart: '근육 정지점(장골능·골반 능선 쪽)에서 시작 → 갈비뼈/흉추 하부 방향(기시점)으로 진행',
+                    facilitateStart: '근육 기시점(갈비뼈 하부·흉요근막 중심선)에서 시작 → 장골능/골반 쪽(정지점)으로 진행',
+                    relaxRule: '요방형근·갈비뼈 주변 과긴장 시: 골반 능선 쪽에서 시작해 갈비뼈 방향으로 15~20% 이완 유도',
+                    facilitateRule: '복압·코어 안정화 및 허리 지지 보조 시: 기시점(갈비뼈·척추 중심)에서 시작해 골반 쪽으로 20~25% 지지 보조',
+                    positionTip: '숨을 자연스럽게 내쉰 뒤 갈비뼈가 들리지 않는 중립 자세에서 시작'
+                };
+            }
+
+            // 9. 하지 / 무릎 / 발목 / 발바닥
+            return {
+                muscleLabel: '하지·무릎·발목 정렬 근육군 (대퇴/경골/비골 ↔ 슬개골/종골/족저)',
+                relaxStart: '근육 정지점(발뒤꿈치·발목/무릎 주변 정지부)에서 시작 → 종아리 상부·허벅지 기시점 방향으로 진행',
+                facilitateStart: '근육 기시점(허벅지·종아리 기시부)에서 시작 → 발목·발뒤꿈치/족부 정지점 방향으로 진행',
+                relaxRule: '종아리·비골근·족저근막 과긴장 시: 정지점(발목/발뒤꿈치/발바닥)에서 시작해 종아리·허벅지 기시점 방향으로 15~25% 이완 유도',
+                facilitateRule: '무릎 내측 쏠림(Valgus)·발목 지지 부족 시: 기시점(대퇴 외측/종아리 상부)에서 시작해 무릎·발목 정렬 방향으로 20~30% 수축·지지 보조',
+                positionTip: '발바닥 전체가 지면에 편하게 닿고 통증이 없는 중립 자세에서 시작'
+            };
+        }
+
         function buildSymptomDetailedTapingGuides(selectedItems, regions, customPain) {
             const guides = [];
 
             if (customPain && customPain.trim()) {
                 const cp = customPain.trim();
+                const spec = resolveAnatomicalTapingSpec(cp, (regions && regions[0]) || currentRegion);
                 guides.push({
                     badge: '특이사항 증상',
                     title: `${cp} 맞춤형 테이핑 가이드`,
+                    musclePath: spec.muscleLabel,
                     symptomDetail: `고객이 호소하는 '${cp}' 증상 양상에 맞춰, 움직임 중 해당 부위에 쏠리는 과도한 당김이나 마찰을 줄이고 정렬·지지를 돕는 테이핑 적용 가이드입니다.`,
-                    positioning: `통증이 유발되는 자세가 아닌 '불편감이 줄어드는 편안한 정렬 자세(근육·관절을 살짝 늘리거나 중립에 둔 상태)'에서 시작합니다.`,
-                    applicationSteps: `1) 시작점(앵커)은 당김 없이 피부에 부드럽게 밀착해 고정합니다. 2) '${cp}' 증상이 나타나는 라인을 따라 테이프 중앙부를 15~25% 내외의 가벼운 탄성으로 감싸듯 부착합니다. 3) 끝부분(테일)은 늘리지 않고 평평하게 마무리한 뒤 손바닥 마찰열로 고르게 밀착합니다.`,
-                    customerCue: `"테이프가 피부를 뜯어내듯 당기지 않고, 움직일 때 '${cp}' 부위가 살짝 기대는 듯 안정되는 느낌이면 적당합니다."`,
+                    relaxStart: spec.relaxStart,
+                    relaxRule: spec.relaxRule,
+                    facilitateStart: spec.facilitateStart,
+                    facilitateRule: spec.facilitateRule,
+                    positioning: `${spec.positionTip}. 통증이 유발되는 자세가 아닌 '불편감이 줄어드는 편안한 정렬 자세'에서 시작합니다.`,
+                    applicationSteps: `1) 목적(이완 vs 수축·지지)에 따라 부착 시작점(앵커)을 정하고 0% 장력으로 피부에 고정합니다. 2) '${cp}' 증상이 나타나는 라인을 따라 테이프 중앙부를 15~30% 내외 탄성으로 감싸듯 부착합니다. 3) 끝부분(테일 3~4cm)은 늘리지 않고 평평하게 마무리한 뒤 손바닥 마찰열로 고르게 밀착합니다.`,
+                    customerCue: `"테이프가 피부를 뜯어내듯 당기지 않고, '${cp}' 부위가 이완될 때는 긴장이 풀리고, 지지할 때는 안정적으로 받쳐지는 느낌이면 적당합니다."`,
                     precautions: `가려움·따가움·저림이 생기거나 테이프가 꽉 조이는 느낌이 들면 즉시 제거하고, 샤워 후에는 수건으로 톡톡 두드려 말려 주세요.`
                 });
             }
 
             selectedItems.forEach((item, idx) => {
                 const cleanName = item.name.split('(')[0].trim();
+                const spec = resolveAnatomicalTapingSpec(item, item.region || currentRegion);
                 guides.push({
                     badge: `${item.regionLabel} · 증상 ${idx + 1}`,
                     title: `${item.label} 테이핑 적용 설명`,
+                    musclePath: spec.muscleLabel,
                     symptomDetail: `증상 양상: ${item.label}. 평가 목적은 '${item.why}'이며, 주로 '${item.targetMuscles}' 부위의 긴장·약화·협응 불균형과 연관되어 나타납니다.`,
-                    positioning: `증상 부위가 과도하게 찝히거나 뭉치지 않도록 '${item.why}' 기준에 맞춰 중립 또는 살짝 늘어난 편안한 자세를 취합니다.`,
-                    applicationSteps: `1) 부위 주변 피부 유분·땀을 닦고 시작점(앵커)을 0% 장력으로 고정합니다. 2) '${cleanName}' 관련 통증·불편 부위(${item.targetMuscles})를 감싸듯 15~30% 정도의 완만한 텐션으로 주행 방향에 맞춰 붙입니다. 3) 끝단 3~4cm는 당기지 않고 붙여 들뜸을 막고, 끝부분을 문질러 접착력을 높입니다.`,
-                    customerCue: `"움직일 때 '${cleanName}' 부위가 혼자 버티는 느낌이 줄어들고, 주변이 부드럽게 받쳐 주는 느낌이 드는지 확인해 보세요."`,
+                    relaxStart: spec.relaxStart,
+                    relaxRule: spec.relaxRule,
+                    facilitateStart: spec.facilitateStart,
+                    facilitateRule: spec.facilitateRule,
+                    positioning: `${spec.positionTip}. '${item.why}' 기준에 맞춰 중립 또는 살짝 늘어난 편안한 자세를 취합니다.`,
+                    applicationSteps: `1) 부위 주변 피부 유분·땀을 닦고, 아래 [이완 시작점] 또는 [수축·지지 시작점] 중 오늘 세션 목적에 맞는 시작점(앵커)을 0% 장력으로 고정합니다. 2) '${cleanName}' 관련 부위(${item.targetMuscles}) 주행선을 따라 완만한 텐션으로 부착합니다. 3) 끝단 3~4cm는 당기지 않고 붙여 들뜸을 막고, 끝부분을 문질러 접착력을 높입니다.`,
+                    customerCue: `"움직일 때 '${cleanName}' 부위가 혼자 버티는 느낌이 줄어들고, 이완 목적이면 긴장이 풀리고 수축/지지 목적이면 움직임이 부드럽게 받쳐지는지 확인해 보세요."`,
                     precautions: `피부 발적·가려움·박동감·저림이 나타나면 바로 떼어내고, 제거 시에는 피부를 한 손으로 누르며 결 방향으로 천천히 떼어내세요.`
                 });
             });
@@ -1385,12 +1512,18 @@
             if (guides.length === 0) {
                 const activeReg = (regions && regions[0]) || currentRegion || 'scapula';
                 const rLabel = REGION_SHORT_LABELS[activeReg] || '상체·목';
+                const spec = resolveAnatomicalTapingSpec(rLabel, activeReg);
                 guides.push({
                     badge: `${rLabel} 기본 안내`,
                     title: `${rLabel} 증상 기반 테이핑 적용 설명`,
+                    musclePath: spec.muscleLabel,
                     symptomDetail: `${rLabel} 영역에서 흔히 나타나는 긴장·뻐근함·피로 누적 증상을 기준으로, 움직임 중 부담을 덜고 정렬 인식을 돕는 기본 테이핑 안내입니다.`,
-                    positioning: `해당 부위가 찌릿하거나 찝히지 않는 편안한 기본 자세에서 시작합니다.`,
-                    applicationSteps: `1) 시작점은 늘림 없이 밀착 고정합니다. 2) 뻐근하거나 피로가 쌓인 라인을 따라 15~25% 내외의 약한 장력으로 부착합니다. 3) 끝부분은 당김 없이 붙여 말림을 방지합니다.`,
+                    relaxStart: spec.relaxStart,
+                    relaxRule: spec.relaxRule,
+                    facilitateStart: spec.facilitateStart,
+                    facilitateRule: spec.facilitateRule,
+                    positioning: `${spec.positionTip}. 해당 부위가 찌릿하거나 찝히지 않는 편안한 기본 자세에서 시작합니다.`,
+                    applicationSteps: `1) 목적(이완 vs 수축·지지)에 맞는 시작점을 0% 장력으로 고정합니다. 2) 뻐근하거나 피로가 쌓인 라인을 따라 부착합니다. 3) 끝부분은 당김 없이 붙여 말림을 방지합니다.`,
                     customerCue: `"조이거나 당기는 통증 없이, 해당 부위가 편안하게 지지되는 느낌이면 올바르게 적용된 것입니다."`,
                     precautions: `피부 자극이나 불편감이 느껴지면 즉시 제거해 주세요.`
                 });
@@ -1418,6 +1551,19 @@
                         <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">${g.badge}</span>
                     </div>
                     <p class="text-slate-700 leading-relaxed"><strong class="text-slate-900">• 고객 증상 상세:</strong> ${g.symptomDetail}</p>
+                    <p class="text-slate-700 leading-relaxed"><strong class="text-slate-900">• 해부학 주행 경로:</strong> ${g.musclePath}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-0.5">
+                        <div class="p-2.5 rounded-lg bg-sky-50/70 border border-sky-200 space-y-1">
+                            <p class="font-extrabold text-sky-950 text-[11px]">[이완 목적 테이핑] 부착 시작점</p>
+                            <p class="text-slate-700 text-[11px] leading-relaxed">${g.relaxStart}</p>
+                            <p class="text-sky-900 text-[11px] leading-relaxed">${g.relaxRule}</p>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-amber-50/70 border border-amber-200 space-y-1">
+                            <p class="font-extrabold text-amber-950 text-[11px]">[수축·지지 목적 테이핑] 부착 시작점</p>
+                            <p class="text-slate-700 text-[11px] leading-relaxed">${g.facilitateStart}</p>
+                            <p class="text-amber-900 text-[11px] leading-relaxed">${g.facilitateRule}</p>
+                        </div>
+                    </div>
                     <p class="text-slate-700 leading-relaxed"><strong class="text-slate-900">• 적용 자세 준비:</strong> ${g.positioning}</p>
                     <p class="text-slate-700 leading-relaxed"><strong class="text-slate-900">• 부착 순서 및 강도:</strong> ${g.applicationSteps}</p>
                     <p class="text-emerald-900 bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-100 leading-relaxed"><strong>• 고객 체감 큐잉:</strong> ${g.customerCue}</p>
