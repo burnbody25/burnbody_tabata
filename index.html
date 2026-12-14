@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>REHAB PRO — Clinical Movement &amp; Functional Biomechanics System (v7.2)</title>
+    <title>REHAB PRO — Clinical Movement &amp; Functional Biomechanics System (v7.4)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
@@ -99,7 +99,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-bold text-slate-900 tracking-tight text-base">REHAB PRO</span>
-                            <span class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">v7.2 CLINICAL</span>
+                            <span class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">v7.4 CLINICAL</span>
                             <span id="landingDemoChip" class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">2일 무료체험</span>
                         </div>
                         <p class="text-[11px] text-slate-500 hidden sm:block">Clinical Movement &amp; Functional Biomechanics System</p>
@@ -140,7 +140,7 @@
                         20개 핵심 기능평가 항목을 입력하면 <strong>관절·근육·신경근 패턴을 자동 분석</strong>하고,
                         <strong>4단계 교정운동 처방</strong>과 <strong>구체적 실행방법·정렬/호흡 큐·시연 영상 URL</strong>,
                         그리고 <strong>근골격 테이핑 가이드</strong>를 즉시 생성합니다.
-                        업데이트 시에도 기존 라이선스 키와 대상자 기록이 그대로 유지됩니다.
+                        코드 업데이트 시에도 기존 라이선스 키와 만료일, 대상자 기록이 초기화되지 않고 그대로 유지됩니다.
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
@@ -169,9 +169,9 @@
                                 <span class="step-badge bg-slate-800 text-white">3</span>
                                 <i data-lucide="shield-check" class="w-4 h-4 text-teal-600"></i>
                             </div>
-                            <h3 class="text-sm font-bold text-slate-900">인증·데이터 영속 보존</h3>
+                            <h3 class="text-sm font-bold text-slate-900">기간·만료 자동관리 &amp; 보존</h3>
                             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                                기존 저장 키(<span class="font-mono-num">rehab_pro_license_v7</span> 등) 유지 및 JSON 백업/복원
+                                기간제/만료일 자동 종료 및 버전 수정 시에도 인증 상태 유지 (<span class="font-mono-num">rehab_pro_license_v7</span>)
                             </p>
                         </div>
                     </div>
@@ -179,7 +179,7 @@
                     <div class="clinical-subpanel rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
                         <div class="flex items-center gap-2">
                             <i data-lucide="shield-check" class="w-4 h-4 text-teal-600 shrink-0"></i>
-                            <span>로컬 브라우저 저장(LocalStorage) 유지로 버전 업데이트 시 인증 초기화 방지</span>
+                            <span>동일 출처(origin) 로컬 저장소 보존으로 코드 수정·업데이트 시 인증 풀림 방지</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <i data-lucide="printer" class="w-4 h-4 text-slate-700 shrink-0"></i>
@@ -208,7 +208,7 @@
                             <div>
                                 <p class="font-semibold" id="landingAuthStatusTitle">현재 미인증 상태 (2일 무료체험)</p>
                                 <p class="text-amber-800/90 mt-0.5" id="landingAuthStatusDesc">
-                                    미인증 상태에서도 워크스페이스에서 <strong>2일 무료체험</strong>을 이용할 수 있습니다. 정품 인증 시 체험 제한 없이 무제한 이용 가능합니다.
+                                    미인증 상태에서도 워크스페이스에서 <strong>2일 무료체험</strong>을 이용할 수 있습니다. 정품 인증 시 체험 제한 없이 이용 가능합니다.
                                 </p>
                             </div>
                         </div>
@@ -230,10 +230,31 @@
                                         체험용 표준키 자동입력
                                     </button>
                                 </div>
-                                <input id="landingLicenseInput" type="text" placeholder="예: REHAB-PRO-2026-XXXX" class="w-full px-3.5 py-2.5 text-sm font-mono-num rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600 transition bg-white uppercase" />
+                                <input id="landingLicenseInput" type="text" placeholder="예: REHAB-30D-2026-XXXX 또는 REHAB-UNL-2026-XXXX" class="w-full px-3.5 py-2.5 text-sm font-mono-num rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600 transition bg-white uppercase" />
                                 <p class="text-[11px] text-slate-400 mt-1">
-                                    * 형식 예시: <span class="font-mono-num">REHAB-XXXX-XXXX-XXXX</span> (오프라인/로컬 검증 키 지원)
+                                    * 코드에 기간 힌트(<span class="font-mono-num">-30D-</span>, <span class="font-mono-num">-90D-</span>, <span class="font-mono-num">-365D-</span>, <span class="font-mono-num">-UNL-</span>)가 있거나 아래에서 기간/만료일을 지정할 수 있습니다.
                                 </p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label for="landingPlanDaysSelect" class="block text-[11px] font-semibold text-slate-700 mb-1">
+                                        이용 기간 설정 (자동 만료)
+                                    </label>
+                                    <select id="landingPlanDaysSelect" class="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30">
+                                        <option value="AUTO">코드 규칙/기본값 따름 (기본 365일)</option>
+                                        <option value="30">30일 이용권</option>
+                                        <option value="90">90일 이용권</option>
+                                        <option value="365">365일 이용권</option>
+                                        <option value="UNLIMITED">무제한 (만료 없음)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="landingCustomExpireDate" class="block text-[11px] font-semibold text-slate-700 mb-1">
+                                        특정 만료일 지정 (선택)
+                                    </label>
+                                    <input id="landingCustomExpireDate" type="date" class="w-full px-2.5 py-1.5 text-xs font-mono-num rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30" />
+                                </div>
                             </div>
 
                             <div class="pt-1 flex flex-col gap-2.5">
@@ -328,7 +349,7 @@
                     <span id="workspaceDemoText">미인증 상태입니다. 워크스페이스에서 2일 무료체험을 이용할 수 있습니다.</span>
                 </div>
                 <button onclick="openLicenseModal()" class="font-semibold text-amber-900 underline hover:text-amber-700 cursor-pointer">
-                    정품 키 입력하기 →
+                    정품 키 입력/갱신하기 →
                 </button>
             </div>
         </div>
@@ -529,7 +550,6 @@
                         </div>
                     </div>
 
-                    <!-- 4-Phase Corrective Exercise Prescription Card with Execution Steps & Video URLs -->
                     <div class="clinical-card rounded-xl p-5 print-break-before">
                         <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
                             <div>
@@ -549,7 +569,6 @@
                         <div id="correctiveProtocolBox" class="space-y-3 text-xs"></div>
                     </div>
 
-                    <!-- Musculoskeletal Taping Guide Card with Execution Steps & Video URLs -->
                     <div class="clinical-card rounded-xl p-5">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3.5">
                             <div>
@@ -582,7 +601,7 @@
             <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
                 <div>
                     <span class="text-[11px] font-mono-num font-bold text-teal-700 uppercase">License Verification</span>
-                    <h3 class="text-lg font-bold text-slate-900 mt-0.5">정품 라이선스 인증</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mt-0.5">정품 라이선스 인증 및 기간 관리</h3>
                 </div>
                 <button onclick="closeLicenseModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
@@ -601,7 +620,24 @@
                             표준키 채우기
                         </button>
                     </div>
-                    <input id="modalLicenseInput" type="text" placeholder="REHAB-XXXX-XXXX-XXXX" class="w-full px-3 py-2 text-sm font-mono-num uppercase rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600" />
+                    <input id="modalLicenseInput" type="text" placeholder="REHAB-30D-2026-XXXX" class="w-full px-3 py-2 text-sm font-mono-num uppercase rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="modalPlanDaysSelect" class="block text-[11px] font-semibold text-slate-700 mb-1">기간 설정</label>
+                        <select id="modalPlanDaysSelect" class="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30">
+                            <option value="AUTO">코드 규칙/기본값 (365일)</option>
+                            <option value="30">30일 이용권</option>
+                            <option value="90">90일 이용권</option>
+                            <option value="365">365일 이용권</option>
+                            <option value="UNLIMITED">무제한 (만료 없음)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="modalCustomExpireDate" class="block text-[11px] font-semibold text-slate-700 mb-1">만료일 직접 지정</label>
+                        <input id="modalCustomExpireDate" type="date" class="w-full px-2.5 py-1.5 text-xs font-mono-num rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30" />
+                    </div>
                 </div>
 
                 <div id="modalCurrentLicenseInfo" class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600"></div>
@@ -628,17 +664,17 @@
             <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
                 <i data-lucide="lock" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-lg font-bold text-slate-900">2일 무료체험 기간이 종료되었습니다</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                미인증 상태의 <strong>2일 무료체험</strong> 기간이 만료되었습니다.
-                리포트 생성 및 지속적인 임상 기록 관리를 위해 정품 라이선스 키를 등록해 주세요.
+            <h3 id="demoLimitTitle" class="text-lg font-bold text-slate-900">이용 기간 또는 2일 무료체험이 종료되었습니다</h3>
+            <p id="demoLimitDesc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                등록된 라이선스 기간이 만료되었거나 <strong>2일 무료체험</strong> 기간이 종료되었습니다.
+                리포트 생성 및 지속적인 임상 기록 관리를 위해 정품 라이선스 키를 등록하거나 갱신해 주세요.
             </p>
             <div class="mt-5 flex items-center justify-end gap-2">
                 <button onclick="closeDemoLimitModal()" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">
                     닫기
                 </button>
                 <button onclick="closeDemoLimitModal(); openLicenseModal();" class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#0F2942] hover:bg-[#163A5C] text-white cursor-pointer">
-                    정품 인증 등록
+                    정품 인증 / 갱신
                 </button>
             </div>
         </div>
@@ -662,6 +698,14 @@
                     <p><strong class="text-amber-700 font-mono-num">1점:</strong> 통증은 없으나 인접 관절 과가동, 체간 흔들림, 견갑 거상 등 현저한 보상 패턴이 동반되는 상태</p>
                     <p><strong class="text-sky-700 font-mono-num">2점:</strong> 목표 가동범위나 정렬에 근접하나 말단 또는 고부하 구간에서 경미한 보상·협응 저하가 관찰되는 상태</p>
                     <p><strong class="text-emerald-700 font-mono-num">3점:</strong> 불필요한 보상 없이 정렬·가동성·신경근 제어(motor control)가 깔끔하게 통합된 상태</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200/80 space-y-1">
+                    <p class="font-bold text-teal-900">기간 자동 종료 및 코드 업데이트 시 인증 유지 안내</p>
+                    <p class="text-slate-600">
+                        • 라이선스 키에 <span class="font-mono-num">-30D-</span>, <span class="font-mono-num">-90D-</span>, <span class="font-mono-num">-365D-</span>, <span class="font-mono-num">-UNL-</span>이 포함되거나 기간/만료일을 지정하면 만료 시 자동으로 종료 상태로 전환됩니다.<br />
+                        • HTML 소스코드를 수정하거나 새 버전으로 덮어써도 동일 브라우저/도메인의 <span class="font-mono-num">rehab_pro_license_v7</span> 저장 데이터는 유지됩니다. (단, 브라우저 시크릿 창이나 다른 도메인/파일 경로로 열면 별도 저장소로 취급됩니다.)
+                    </p>
                 </div>
 
                 <p class="text-slate-500">
@@ -693,7 +737,7 @@
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
                     <div>
                         <div class="font-bold text-slate-800">전체 데이터 내보내기 (.json)</div>
-                        <div class="text-slate-500 mt-0.5">등록된 모든 대상자와 평가 점수를 파일로 저장합니다.</div>
+                        <div class="text-slate-500 mt-0.5">등록된 모든 대상자와 평가 점수(및 라이선스 상태)를 저장합니다.</div>
                     </div>
                     <button onclick="exportSubjectsJson()" class="px-3 py-2 rounded-lg bg-[#0F2942] text-white font-semibold hover:bg-[#163A5C] transition shrink-0 cursor-pointer">
                         JSON 다운로드
@@ -736,161 +780,304 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- CLINICAL ENGINE & APPLICATION LOGIC (v7.2 MERGED)                     -->
+    <!-- CLINICAL ENGINE & APPLICATION LOGIC (v7.3 MERGED)                     -->
     <!-- ===================================================================== -->
     <script>
-        const PRESCRIPTION_GUIDES = {
-            '후두하근(Suboccipitals), 흉쇄유돌근(SCM)': {
-                howTo: '폼롤러나 마사지볼을 뒤통수 하단 경계(후두하)에 대고 턱을 살짝 당긴 채 목 힘을 빼고 30~60초 유지합니다. 이어 쇄골 내측 상단에서 귀 뒤 유양돌기 방향으로 이어지는 라인을 가볍게 이완합니다.',
-                cue: '눈동자와 턱을 과도하게 움직이지 말고 목 뒤·목 앞쪽 근육이 가라앉도록 호흡합니다.',
-                caution: '어지러움, 시야 흐림, 목 앞쪽 통증이나 경동맥 압박감이 있으면 즉시 중단합니다.',
-                videoUrl: 'https://www.youtube.com/watch?v=U9EDdblCj8Q'
+                const PRESCRIPTION_GUIDES = {
+            '뒷목 아래·목 옆선 가볍게 풀기': {
+                howTo: '① 천장을 보고 누워 마사지볼(또는 폼롤러)을 뒤통수 바로 아래 오목한 부위에 댑니다.\n② 턱을 목 쪽으로 살짝 당긴 채 고개를 좌우로 아주 작게 5~10회 흔들어 줍니다.\n③ 이어서 귀 뒤에서 쇄골 안쪽으로 이어지는 목 옆선을 손끝으로 위에서 아래로 부드럽게 쓸어내립니다.',
+                cue: '세게 문지르지 말고, 숨을 길게 내쉬면서 목 뒤 긴장이 바닥으로 스르르 풀리게 두세요.',
+                caution: '어지럽거나 눈앞이 흐려지면 즉시 멈추고, 목 앞쪽(기도·혈관 부위)은 강하게 누르지 마세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=zlahbBPIn2A'
             },
-            '상부승모근(Upper Trapezius), 견갑거근(Levator Scapulae)': {
-                howTo: '상부승모근과 견갑골 상각 내측의 견갑거근 부위에 볼/손가락으로 지긋이 압박을 가한 뒤, 어깨를 아래로 내리며 30~60초 이완합니다.',
-                cue: '승모근을 강하게 문지르기보다 숨을 내쉴 때 어깨가 바닥/발끝 쪽으로 가라앉게 합니다.',
-                caution: '목 뒤 방사통이나 신경 증상이 나타나면 압박 강도를 낮추거나 중단합니다.',
+            '승모근·어깨 위쪽 뭉침 풀기': {
+                howTo: '① 의자에 바르게 앉아 한손으로 반대쪽 어깨 위(목과 어깨 사이 볼록한 부위)를 지긋이 눌러 잡습니다.\n② 누른 손은 고정한 채 고개를 반대쪽 대각선 아래로 천천히 숙여 20~30초 유지합니다.\n③ 양쪽 번갈아 2세트 진행합니다.',
+                cue: '어깨가 귀 쪽으로 올라가지 않게 반대쪽 손바닥을 바닥 쪽으로 지긋이 내리면서 진행하세요.',
+                caution: '팔이나 손끝까지 저린 느낌이 들면 당기는 각도를 절반으로 줄이세요.',
                 videoUrl: 'https://www.youtube.com/watch?v=QxqShYbnVro'
             },
-            '복직근 상부, 흉곽 전면 연부조직': {
-                howTo: '갈비뼈 전면과 흉곽 하부 연부조직의 과긴장을 줄인 뒤 폼롤러 위에서 흉추 분절 신전을 부드럽게 유도합니다.',
-                cue: '날숨과 함께 갈비뼈가 안쪽으로 닫히도록 호흡하며 흉추 가동을 준비합니다.',
-                caution: '명치·흉곽 전면에 날카로운 통증이 있으면 과도한 신장을 피합니다.',
+            '가슴 앞쪽·갈비뼈 주변 긴장 풀기': {
+                howTo: '① 폼롤러를 가로로 두고 등 중간(날개뼈 아래쪽)에 댄 채 무릎을 세우고 눕습니다.\n② 양손으로 머리 뒤를 받치고 숨을 내쉬며 상체를 뒤로 천천히 젖혔다가 돌아옵니다(8~10회).\n③ 이어서 문틀이나 벽에 팔꿈치를 90도로 대고 한 발 앞으로 나가 가슴 앞쪽을 20초간 늘립니다.',
+                cue: '허리가 꺾이지 않도록 아랫배에 살짝 힘을 주고, 등 윗부분만 펴진다는 느낌으로 움직이세요.',
+                caution: '명치나 어깨 앞쪽에 찌르는 통증이 있으면 범위를 줄이세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=BFIMeOdkyq4'
+            },
+            '옆구리·갈비뼈 옆선 호흡으로 풀기': {
+                howTo: '① 옆으로 누워 무릎을 90도로 구부리고 양팔을 앞으로 나란히 포갭니다.\n② 위쪽 팔을 크게 반원을 그리며 반대쪽 바닥으로 넘기면서 시선도 손끝을 따라갑니다.\n③ 끝 지점에서 코로 들이마시고 입으로 길게 내쉬며 3회 호흡 후 돌아옵니다(좌우 각 5회).',
+                cue: '무릎이 바닥에서 떨어지지 않게 고정해야 허리가 비틀리지 않고 등·갈비뼈만 시원하게 회전합니다.',
+                caution: '허리 한쪽이 찝히거나 당기면 무릎 사이에 쿠션을 끼우고 범위를 줄이세요.',
                 videoUrl: 'https://www.youtube.com/watch?v=9Y11Kc0E0og'
             },
-            '동측 외복사근/요방형근 과활성': {
-                howTo: '측와위 또는 좌위에서 갈비뼈와 장골능 사이 측복부·요방형근 긴장을 완화하고 호흡으로 흉곽 회전을 준비합니다.',
-                cue: '갈비뼈와 골반 사이 공간이 넓어지도록 옆구리 호흡을 천천히 이어갑니다.',
-                caution: '허리 한쪽에 찌르는 듯한 통증이 생기면 즉시 멈춥니다.',
-                videoUrl: 'https://www.youtube.com/watch?v=9Y11Kc0E0og'
+            '고관절 앞쪽(사타구니 라인)·허리 긴장 풀기': {
+                howTo: '① 한쪽 무릎은 바닥(매트)에 대고 반대쪽 발은 앞에 세워 런지 자세로 앉습니다.\n② 엉덩이에 힘을 살짝 주어 골반을 세운 뒤, 상체를 세운 채 골반만 앞으로 지긋이 밀어줍니다.\n③ 고관절 앞쪽(바지 주머니 라인)이 기분 좋게 늘어나는 지점에서 25~30초 유지합니다(좌우 2세트).',
+                cue: '상체를 뒤로 젖히면 허리만 꺾입니다. 배꼽을 살짝 당긴 상태에서 골반만 앞으로 이동하세요.',
+                caution: '무릎 바닥이 불편하면 수건을 접어 대고, 사타구니 앞쪽이 찝히면 보폭을 줄이세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=EHIPSVKI3ps'
             },
-            '장요근(Iliopsoas), 요추 기립근': {
-                howTo: '하프 닐링(한쪽 무릎 착지) 자세에서 골반을 중립으로 세운 뒤 앞발 쪽으로 체중을 살짝 옮겨 고관절 앞쪽을 늘리고 요추 기립근 긴장을 낮춥니다.',
-                cue: '허리가 꺾이지 않도록 아랫배를 가볍게 조인 상태에서 체중을 이동합니다.',
-                caution: '서혜부(사타구니) 앞쪽 찝힘이나 요추 압박감이 있으면 각도를 줄입니다.',
-                videoUrl: 'https://www.youtube.com/watch?v=JEfYw9ch3sw&vl=ko'
-            },
-            '요추 기립근 과긴장': {
-                howTo: '네발기기 또는 앙와위 무릎 포옹 자세에서 요추 기립근의 과도한 수축을 풀고 고관절 힌지 움직임으로 전환합니다.',
-                cue: '허리를 과도하게 말아 누르지 말고 호흡으로 허리 뒤쪽 긴장을 풀어냅니다.',
-                caution: '허리 통증이 증가하면 가동범위를 제한합니다.',
+            '허리 뒤쪽 뭉침 풀기 & 무릎 당기기': {
+                howTo: '① 천장을 보고 누워 두 무릎을 세운 뒤, 양손으로 한쪽(또는 양쪽) 무릎을 가슴 쪽으로 천천히 당깁니다.\n② 허리 뒤쪽이 바닥에 넓게 닿는 느낌으로 20~30초간 깊게 호흡합니다.\n③ 이어서 네발기기 자세에서 등을 둥글게 말았다가 편하게 펴는 동작을 8회 반복합니다.',
+                cue: '목과 어깨에 힘을 빼고, 숨을 내쉴 때 허리 근육이 바닥으로 퍼지듯 이완하세요.',
+                caution: '허리 디스크 병력이 있거나 당길 때 다리 저림이 생기면 한쪽 무릎씩만 가볍게 진행하세요.',
                 videoUrl: 'https://www.youtube.com/watch?v=2x3DTG4Xdc4'
             },
-            '견갑거근, 소흉근(Pectoralis Minor)': {
-                howTo: '오훼돌기(견갑골 앞쪽 돌출부) 하방 소흉근과 견갑거근 부위를 부드럽게 이완해 견갑골 전방경사·거상 유인을 줄입니다.',
-                cue: '어깨가 앞으로 말리지 않도록 흉곽 앞면을 넓게 유지합니다.',
-                caution: '상지 저림이나 찌릿함이 나타나면 즉시 중단합니다.',
+            '가슴 앞쪽(소흉근) 열어주고 날개뼈 위치 잡기': {
+                howTo: '① 벽 모서리나 문틀에 팔꿈치와 전완을 대고 가슴을 열어 한 발 앞으로 내딛습니다.\n② 어깨 앞쪽과 가슴 바깥쪽이 당기는 지점에서 25초 유지합니다.\n③ 마사지볼이 있다면 쇄골 바깥쪽 아래 오목한 부위를 벽에 대고 20초간 지긋이 눌러줍니다.',
+                cue: '어깨가 앞으로 말리거나 위로 솟지 않도록 가슴을 펴고 날개뼈를 뒤·아래로 살짝 내리세요.',
+                caution: '팔이나 손가락이 저리면 팔 높이를 어깨보다 낮춰서 진행하세요.',
                 videoUrl: 'https://www.youtube.com/watch?v=Qa4LPRjj0Yw'
             },
-            '후면 관절낭 긴장, 극하근/소원근 과긴장': {
-                howTo: '견갑골 외측연 및 후면 관절선 주변을 부드럽게 이완해 견관절 내회전 가동범위를 확보합니다.',
-                cue: '견갑골이 들리지 않도록 바닥이나 지지면에 안정적으로 고정합니다.',
-                caution: '어깨 관절 내부 통증이나 찝힘이 느껴지면 강도를 낮춥니다.',
+            '어깨 뒤쪽 뭉침 풀기(슬리퍼·크로스바디 스트레칭)': {
+                howTo: '① 한쪽 팔을 가슴 앞으로 수평으로 건너편으로 뻗고, 반대쪽 팔뚝으로 팔꿈치 위를 감싸 몸 쪽으로 지긋이 당깁니다.\n② 어깨 뒤쪽이 시원하게 늘어나는 느낌으로 25초 유지합니다(좌우 2세트).\n③ 벽에 등을 대고 어깨 뒤쪽을 마사지볼로 30초간 가볍게 눌러줍니다.',
+                cue: '당기는 쪽 어깨가 따라 올라가지 않도록 어깨를 아래로 내린 상태를 유지하세요.',
+                caution: '어깨 앞쪽이 찝히는 느낌이 나면 팔 각도를 약간 아래로 내려서 진행하세요.',
                 videoUrl: 'https://www.youtube.com/watch?v=4oj5V-xZ2xE'
             },
-            '대흉근, 광배근, 대원근': {
-                howTo: '대흉근·광배근 라인을 이완해 팔 거상 시 갈비뼈 들림과 견갑 하방회전 고정을 완화합니다.',
-                cue: '날숨에 맞춰 겨드랑이와 가슴 앞쪽이 길어지도록 유지합니다.',
-                caution: '어깨 전·후방 관절 통증이 발생하면 즉시 멈춥니다.',
+            '등 옆선(광배근)·가슴 활짝 늘리기': {
+                howTo: '① 네발기기 자세에서 양손을 앞으로 멀리 뻗으며 엉덩이를 뒤꿈치 쪽으로 천천히 내립니다(기도 자세).\n② 양손을 오른쪽으로 한 뼘 옮겨 왼쪽 겨드랑이부터 옆구리까지 길게 20초 늘리고, 반대쪽도 동일하게 진행합니다.',
+                cue: '허리가 꺾이지 않도록 배를 살짝 당긴 채 겨드랑이를 바닥 쪽으로 지긋이 눌러주세요.',
+                caution: '팔을 끝까지 뻗었을 때 어깨 위쪽이 찝히면 팔 간격을 어깨너비보다 넓게 벌리세요.',
                 videoUrl: 'https://www.youtube.com/watch?v=Qa4LPRjj0Yw'
             },
-            '상부승모근 과활성': {
-                howTo: '상부승모근 긴장을 낮춘 뒤 전거근과 하부승모근이 견갑골을 안정화하도록 세팅합니다.',
-                cue: '팔을 뻗거나 지탱할 때 귀와 어깨 사이 거리를 넓게 유지합니다.',
-                caution: '목·어깨 통증이 생기면 지지 각도를 높여 부하를 줄입니다.',
+            '목·어깨 힘 빼고 날개뼈 밀어내는 감각 익히기': {
+                howTo: '① 벽을 보고 서서 양손(또는 팔뚝)을 어깨높이로 벽에 댑니다.\n② 팔꿈치를 편 상태에서 가슴을 벽에서 멀리 밀어내듯 날개뼈를 양옆으로 넓게 벌립니다(10회).\n③ 어깨가 올라가지 않게 유지하며 3초 버텼다가 천천히 돌아옵니다.',
+                cue: '귀와 어깨 사이 거리를 최대한 멀게 유지하고, 겨드랑이 아래쪽(옆갈비뼈)에 힘이 들어오는지 확인하세요.',
+                caution: '목 뒤가 뻐근해지면 손을 벽의 조금 더 아래쪽에 대고 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=SGODJkf3_8w'
+            },
+            '손목·팔뚝 긴장 풀고 바르게 바닥 짚기': {
+                howTo: '① 네발기기 자세에서 손가락이 무릎 쪽을 향하도록 손바닥을 바닥에 대고 엉덩이를 뒤로 살짝 빼서 팔뚝 안쪽을 20초 늘립니다.\n② 이어서 손가락을 정면으로 두고 엄지·검지 뿌리까지 손바닥 전체로 바닥을 고르게 누르며 체중을 좌우로 천천히 이동합니다(8회).',
+                cue: '손목 한곳에 체중이 쏠리지 않도록 다섯 손가락 끝과 손바닥 전체로 바닥을 밀어내세요.',
+                caution: '손목 통증이 있다면 덤벨이나 푸시업 바를 잡고 손목을 일직선으로 세워 진행하세요.',
                 videoUrl: 'https://www.youtube.com/watch?v=E5Mj7LCvmmE'
             },
-            '전완 굴곡근/상부승모근 긴장': {
-                howTo: '전완 굴곡근과 상부승모근의 긴장을 풀고 손목·팔꿈치·견갑 정렬을 맞춘 뒤 체중부하를 적용합니다.',
-                cue: '손바닥 전체로 바닥을 고르게 누르며 어깨를 안정화합니다.',
-                caution: '손목이나 팔꿈치 통증이 있으면 중립 그립/받침대를 활용합니다.',
-                videoUrl: 'https://www.youtube.com/watch?v=4oj5V-xZ2xE'
+            '허벅지 앞쪽·고관절 앞선 길게 늘리기': {
+                howTo: '① 한쪽 무릎을 바닥에 대고 런지 자세를 취한 뒤, 뒤쪽 발등을 손(또는 의자/벽)으로 잡아 엉덩이 쪽으로 당깁니다.\n② 허벅지 앞쪽과 고관절 앞부분이 동시에 늘어나는 지점에서 25초 유지합니다(좌우 2세트).',
+                cue: '허리가 꺾이지 않도록 엉덩이에 힘을 주고 아랫배를 살짝 당긴 상태를 유지하세요.',
+                caution: '무릎 앞쪽에 통증이 있으면 발을 잡지 말고 의자 위에 발등만 올려놓고 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=9MBstr6sJcc'
             },
-            '장요근, 대퇴직근(Rectus Femoris)': {
-                howTo: '고관절 굴곡근과 대퇴직근 전면을 이완해 골반 전방경사를 줄이고 중립 정렬을 회복합니다.',
-                cue: '골반이 앞으로 기울지 않게 아랫배와 엉덩이에 가벼운 긴장을 유지합니다.',
-                caution: '무릎이나 고관절 앞쪽 당김이 과도하면 스트레칭 강도를 줄입니다.',
-                videoUrl: 'https://www.youtube.com/watch?v=JEfYw9ch3sw&vl=ko'
-            },
-            '장요근 단축, 요추 기립근 과활성': {
-                howTo: '장요근과 요추 기립근 긴장을 낮춰 고관절 신전 시 요추 과신전이 선행되지 않도록 합니다.',
-                cue: '엉덩이를 쥐어짜기 전 골반 중립과 복부 지지를 먼저 잡습니다.',
-                caution: '허리 통증이 발생하면 동작을 즉시 중단합니다.',
-                videoUrl: 'https://www.youtube.com/watch?v=JEfYw9ch3sw&vl=ko'
-            },
-            '이상근(Piriformis) 및 심부 외회선근 긴장': {
-                howTo: '둔부 후외측 심부 외회선근·이상근 부위를 마사지볼이나 폼롤러로 부드럽게 이완해 고관절 회전 균형을 맞춥니다.',
-                cue: '통증 강도 NRS 4 이하에서 호흡을 고르게 유지하며 압박합니다.',
-                caution: '하지 후면으로 내려가는 신경통·저림이 있으면 즉시 중단합니다.',
+            '엉덩이 옆선·깊은 속근육 마사지볼로 풀기': {
+                howTo: '① 바닥에 앉아 한쪽 엉덩이 바깥쪽 아래에 마사지볼(또는 폼롤러)을 댑니다.\n② 반대쪽 발을 세워 체중을 조절하면서 엉덩이 옆·뒤쪽 뭉친 부위를 30~40초간 지긋이 눌러줍니다(좌우 교대).',
+                cue: '숨을 참지 말고 천천히 내쉬면서 뭉친 부위가 폼롤러/볼에 녹아내리도록 기다리세요.',
+                caution: '다리 뒤쪽으로 찌릿한 저림이 내려가면 즉시 위치를 조금 바깥쪽으로 옮기세요.',
                 videoUrl: 'https://www.youtube.com/watch?v=Iddb3ne8Nwg'
             },
-            '대퇴근막장근(TFL) / 요방형근 과보상': {
-                howTo: '고관절 외측 TFL과 측복부 요방형근의 과보상 긴장을 풀어 중둔근의 단독 활성화를 돕습니다.',
-                cue: '골반이 한쪽으로 기울지 않도록 좌우 수평을 맞춥니다.',
-                caution: '외측 고관절·장경인대 부위 통증이 심하면 강도를 줄입니다.',
-                videoUrl: 'https://www.youtube.com/watch?v=Iddb3ne8Nwg'
+            '골반 바깥쪽(중둔근)·허벅지 옆선 풀고 깨우기': {
+                howTo: '① 옆으로 누워 아래쪽 다리는 살짝 구부리고, 위쪽 다리를 몸통과 일직선(또는 살짝 뒤)으로 뻗습니다.\n② 골반이 뒤로 넘어가지 않게 고정한 채 위쪽 다리를 천장으로 천천히 들어 올렸다가 내립니다(12~15회, 좌우 2세트).',
+                cue: '허벅지 앞쪽이 아니라 엉덩이 위·바깥쪽에 뻐근한 힘이 들어오는지 손으로 짚어 확인하세요.',
+                caution: '고관절 바깥쪽에서 뚝뚝 소리가 나거나 통증이 있으면 다리 올리는 높이를 낮추세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=iuQSVXgto9A'
             },
-            '장요근, 대퇴직근': {
-                howTo: '장요근과 대퇴직근 단축을 완화해 고관절 신전과 슬관절 굴곡 협응을 개선합니다.',
-                cue: '상체가 뒤로 젖혀지지 않도록 복부 중립을 유지합니다.',
-                caution: '관절 통증이 나타나면 범위를 줄입니다.',
-                videoUrl: 'https://www.youtube.com/watch?v=JEfYw9ch3sw&vl=ko'
-            },
-            '내전근군, TFL, 비복근/가자미근': {
-                howTo: '스쿼트 하강을 방해하는 내전근·TFL·종아리(비복근/가자미근) 긴장을 먼저 이완합니다.',
-                cue: '발바닥 세 지점(엄지발가락·새끼발가락·뒤꿈치) 체중 분배를 확인합니다.',
-                caution: '발목 뒤쪽이나 무릎 통증이 있으면 가동범위를 제한합니다.',
+            '허벅지 안쪽·종아리 근육 풀고 스쿼트 준비하기': {
+                howTo: '① 폼롤러 위에 종아리를 올리고 반대쪽 다리를 얹어 발목부터 무릎 아래까지 30초간 천천히 굴려줍니다.\n② 이어서 네발기기에서 한쪽 다리를 옆으로 길게 뻗고 엉덩이를 뒤로 빼며 허벅지 안쪽을 20초간 늘립니다(좌우 교대).',
+                cue: '발끝을 몸쪽으로 당겼다 폈다 하면서 종아리의 뭉친 지점을 꼼꼼히 풀어주세요.',
+                caution: '무릎 뒤쪽 오금 부위는 혈관·신경이 지나가므로 직접 누르지 마세요.',
                 videoUrl: 'https://www.youtube.com/shorts/3RoRqUrIZ_c'
             },
-            'TFL, 대퇴직근, 비복근': {
-                howTo: '단하지 지지 시 무릎 내측 쏠림과 발목 제한을 유발하는 TFL·비복근 긴장을 이완합니다.',
-                cue: '지지하는 발의 아치와 골반 수평을 먼저 잡은 뒤 움직입니다.',
-                caution: '무릎·발목 통증이 있으면 체중부하 강도를 낮춥니다.',
+            '발목 굽힘(배굴) 가동성 늘리기 (벽 터치 운동)': {
+                howTo: '① 벽에서 주먹 하나(약 8~10cm) 떨어져 한쪽 발을 앞에 두고 런지 자세로 섭니다.\n② 발뒤꿈치가 바닥에서 절대 떨어지지 않게 누른 채, 무릎을 두 번째 발가락 방향으로 밀어 벽에 터치합니다.\n③ 2초 머물렀다 돌아오기를 10~12회 반복합니다(좌우 2세트).',
+                cue: '무릎이 안쪽으로 무너지지 않게 새끼발가락 쪽으로 살짝 유도하면서 앞으로 보내세요.',
+                caution: '발목 앞쪽이 찝히는 느낌이 나면 발을 벽 쪽으로 조금 더 가까이 대고 진행하세요.',
                 videoUrl: 'https://www.youtube.com/shorts/3RoRqUrIZ_c'
             },
-            '비복근(Gastrocnemius), 가자미근(Soleus)': {
-                howTo: '발뒤꿈치를 바닥에 고정한 상태에서 무릎을 발끝 방향으로 천천히 전진시켜 비복근·가자미근 및 족관절 배굴 가동성을 확보합니다.',
-                cue: '발뒤꿈치가 들리거나 무릎이 안쪽으로 무너지지 않게 일직선으로 보냅니다.',
-                caution: '발목 앞쪽 충돌 통증이 있으면 무릎 전진 범위를 제한합니다.',
-                videoUrl: 'https://www.youtube.com/shorts/3RoRqUrIZ_c'
-            },
-            '요추 기립근, 장요근 과동원': {
-                howTo: '플랭크나 코어 동작 시 요추 기립근과 장요근이 과동원되지 않도록 호흡과 골반 중립을 먼저 정렬합니다.',
-                cue: '갈비뼈를 내리고 아랫배를 가볍게 조인 상태에서 호흡을 유지합니다.',
-                caution: '허리가 처지거나 통증이 생기면 즉시 중단합니다.',
-                videoUrl: 'https://www.youtube.com/shorts/BXvDBxRbue4'
+            '허리 꺾임 방지 & 코어 안정화 (데드버그·버드독)': {
+                howTo: '① 천장을 보고 누워 두 팔은 천장으로, 두 무릎은 90도로 들어 올립니다(데드버그 준비 자세).\n② 허리와 바닥 사이 틈이 뜨지 않도록 배에 힘을 준 채, 오른팔과 왼다리를 바닥 쪽으로 천천히 뻗었다가 돌아옵니다.\n③ 좌우 번갈아 10회씩 2~3세트 진행합니다.',
+                cue: '팔다리를 끝까지 내리는 것보다 허리가 바닥에서 들리지 않는 범위까지만 내리는 것이 핵심입니다.',
+                caution: '허리가 뜨거나 뻐근하면 팔은 고정하고 다리만 한쪽씩 발뒤꿈치로 바닥을 살짝 터치하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=NPRK7lAs8_g'
             }
         };
 
         const ASSESSMENT_ITEMS = [
-            { id: 'cervical_flex_posture', code: 'F01', region: 'SPINE_THORAX', regionLabel: '척추·흉추', name: '경추 심부굴곡근 지구력 &amp; 두부 전방 정렬', cue: '앙와위 턱 당김 유지 시간 및 입식 중 귀-견봉 수직 정렬 평가', inhibit: '후두하근(Suboccipitals), 흉쇄유돌근(SCM)', lengthen: '경추 전방/후두하 연부조직', activate: '경추 심부굴곡근(Deep Cervical Flexors), 하부승모근', integrate: 'Chin Tuck Hold → Quadruped Neck Neutral Row' },
-            { id: 'cervical_rotation', code: 'F02', region: 'SPINE_THORAX', regionLabel: '척추·흉추', name: '경추 좌·우 회전 대칭성 및 가동범위', cue: '좌·우 회전 각도(목표 70~80°) 및 견갑 거상·체간 동반 회전 여부', inhibit: '상부승모근(Upper Trapezius), 견갑거근(Levator Scapulae)', lengthen: '동측/반대측 경추 회전 제한근', activate: '심부 경추 안정화근, 하부승모근', integrate: 'Seated Thoracic/Cervical Rotation Reach' },
-            { id: 'thoracic_extension', code: 'F03', region: 'SPINE_THORAX', regionLabel: '척추·흉추', name: '흉추 신전(Thoracic Extension) 가동성', cue: '요추 과신전 없이 상·중부 흉추 신전 각도 확보 여부', inhibit: '복직근 상부, 흉곽 전면 연부조직', lengthen: '흉추 굴곡 제한 분절 및 대흉근', activate: '흉추 기립근(Thoracic Erectors), 중·하부승모근', integrate: 'Foam Roller Thoracic Extension → Prone Y-Raise' },
-            { id: 'thoracic_rotation', code: 'F04', region: 'SPINE_THORAX', regionLabel: '척추·흉추', name: '흉추 분절 회전(Thoracic Rotation) 제어', cue: '골반 고정 상태에서 상체 회전 시 요추 비틀림·골반 따라옴 여부', inhibit: '동측 외복사근/요방형근 과활성', lengthen: '흉곽 외측/회선 제한 연부조직', activate: '내복사근·다열근 협응', integrate: 'Open Book / Side-Lying Thoracic Rotation' },
-            { id: 'lumbar_pelvic_neutral', code: 'F05', region: 'SPINE_THORAX', regionLabel: '척추·흉추', name: '요추-골반 중립 제어(Lumbo-Pelvic Control)', cue: '하지 신전/하강 시 요추 들림(Arching) 또는 후방 말림 제어', inhibit: '장요근(Iliopsoas), 요추 기립근', lengthen: '요추 신전 제한근 및 고관절 굴곡근', activate: '복횡근(Transversus Abdominis), 골반기저근', integrate: 'Dead Bug (Heel Tap) → Bird-Dog' },
-            { id: 'lumbar_hinge_pattern', code: 'F06', region: 'SPINE_THORAX', regionLabel: '척추·흉추', name: '고관절 경첩(Hip Hinge) vs 요추 굴곡 분리', cue: '상체 숙임 시 요추 둥근 말림 없이 고관절 축 굴곡 유지 여부', inhibit: '요추 기립근 과긴장', lengthen: '햄스트링 말단 긴장 및 요배근막', activate: '대둔근(Gluteus Maximus), 복부 코어 브레이싱', integrate: 'Dowel Hip Hinge → Romanian Deadlift Pattern' },
+            {
+                id: 'cervical_flex_posture', code: 'F01', region: 'SPINE_THORAX', regionLabel: '척추·흉추',
+                name: '거북목 정렬 & 목 앞쪽 깊은 근육 버티기',
+                cue: '누워서 턱을 당긴 채 고개 들기 유지 시간 및 서 있을 때 귀와 어깨선 일치 여부 확인',
+                inhibit: '뒷목 아래·목 옆선 가볍게 풀기',
+                lengthen: '승모근·어깨 위쪽 뭉침 풀기',
+                activate: '누워서 턱 당기기 (목 깊은 근육 깨우기)',
+                integrate: '네발기기 턱 당긴 채 등 당기기(로우)'
+            },
+            {
+                id: 'cervical_rotation', code: 'F02', region: 'SPINE_THORAX', regionLabel: '척추·흉추',
+                name: '고개 좌·우 회전 각도 및 어깨 따라옴 여부',
+                cue: '고개를 좌우로 70~80° 돌릴 때 어깨가 들리거나 몸통이 같이 돌아가는지 확인',
+                inhibit: '승모근·어깨 위쪽 뭉침 풀기',
+                lengthen: '뒷목 아래·목 옆선 가볍게 풀기',
+                activate: '누워서 턱 당기기 (목 깊은 근육 깨우기)',
+                integrate: '앉아서 가슴 펴고 상체·고개 회전 스트레칭'
+            },
+            {
+                id: 'thoracic_extension', code: 'F03', region: 'SPINE_THORAX', regionLabel: '척추·흉추',
+                name: '굽은 등(흉추) 펴기 가동성',
+                cue: '허리를 꺾지 않고 등 윗부분만 뒤로 부드럽게 펴지는지 확인',
+                inhibit: '가슴 앞쪽·갈비뼈 주변 긴장 풀기',
+                lengthen: '등 옆선(광배근)·가슴 활짝 늘리기',
+                activate: '엎드려 Y자 팔 들기 (등 중앙·하부 힘 기르기)',
+                integrate: '폼롤러 등 펴기 후 벽 팔 올리기(월 슬라이드)'
+            },
+            {
+                id: 'thoracic_rotation', code: 'F04', region: 'SPINE_THORAX', regionLabel: '척추·흉추',
+                name: '골반 고정 상태에서 등·몸통 회전하기',
+                cue: '골반을 고정하고 상체를 돌릴 때 허리가 비틀리거나 무릎이 따라오는지 확인',
+                inhibit: '옆구리·갈비뼈 옆선 호흡으로 풀기',
+                lengthen: '가슴 앞쪽·갈비뼈 주변 긴장 풀기',
+                activate: '옆으로 누워 가슴 열기 (오픈북 회전 운동)',
+                integrate: '네발기기 손 머리 뒤 대고 등 회전하기'
+            },
+            {
+                id: 'lumbar_pelvic_neutral', code: 'F05', region: 'SPINE_THORAX', regionLabel: '척추·흉추',
+                name: '팔다리 움직일 때 허리 들뜸 방지(코어 제어)',
+                cue: '누워서 다리를 뻗거나 내릴 때 허리가 바닥에서 뜨거나 골반이 흔들리는지 확인',
+                inhibit: '고관절 앞쪽(사타구니 라인)·허리 긴장 풀기',
+                lengthen: '허리 뒤쪽 뭉침 풀기 & 무릎 당기기',
+                activate: '허리 꺾임 방지 & 코어 안정화 (데드버그·버드독)',
+                integrate: '데드버그(팔다리 교차 뻗기) → 버드독'
+            },
+            {
+                id: 'lumbar_hinge_pattern', code: 'F06', region: 'SPINE_THORAX', regionLabel: '척추·흉추',
+                name: '허리 굽힘 없이 고관절 접기(힙 힌지)',
+                cue: '상체를 숙일 때 등이 둥글게 말리지 않고 엉덩이를 뒤로 빼며 접히는지 확인',
+                inhibit: '허리 뒤쪽 뭉침 풀기 & 무릎 당기기',
+                lengthen: '허벅지 안쪽·종아리 근육 풀고 스쿼트 준비하기',
+                activate: '엉덩이 조이기 & 브릿지 기본 동작',
+                integrate: '막대(폼롤러) 등 대고 힙 힌지 → 루마니안 데드리프트'
+            },
 
-            { id: 'scapular_upward_rot', code: 'F07', region: 'SHOULDER_SCAPULA', regionLabel: '견갑·상지', name: '견갑골 상방회전 &amp; 상완거상 리듬(Scapulohumeral Rhythm)', cue: '양팔 거상 시 견갑골 조기 거상(Shrugging) 또는 익상견갑 여부', inhibit: '견갑거근, 소흉근(Pectoralis Minor)', lengthen: '소흉근, 광배근(Latissimus Dorsi)', activate: '전거근(Serratus Anterior), 하부승모근', integrate: 'Wall Slide with Lift-Off → Serratus Punch' },
-            { id: 'glenohumeral_ir', code: 'F08', region: 'SHOULDER_SCAPULA', regionLabel: '견갑·상지', name: '견관절 내회전(Glenohumeral Internal Rotation) 가동성', cue: '90° 외전/굴곡위 내회전 시 견갑 전면 들림 없이 가동범위 확보 여부', inhibit: '후면 관절낭 긴장, 극하근/소원근 과긴장', lengthen: '견관절 후면 구조물', activate: '견갑하근(Subscapularis) 및 전거근 안정화', integrate: 'Sleeper / Cross-Body Mobilization → Cable External/Internal Control' },
-            { id: 'glenohumeral_er_flex', code: 'F09', region: 'SHOULDER_SCAPULA', regionLabel: '견갑·상지', name: '견관절 외회전 &amp; 오버헤드 가동성', cue: '팔 올림 시 요추 과신전 없이 상완골 외회전·거상 완수 여부', inhibit: '대흉근, 광배근, 대원근', lengthen: '대흉근 및 광배근 신장', activate: '극하근·소원근, 중·하부승모근', integrate: 'Prone W-to-Y → Overhead Reach with Rib Control' },
-            { id: 'pushup_scapular_stab', code: 'F10', region: 'SHOULDER_SCAPULA', regionLabel: '견갑·상지', name: '푸시업 플랭크 견갑 안정성(Scapular Stability)', cue: '하강·상승 시 견갑골 내측연 들림(Winging) 및 골반 처짐 여부', inhibit: '상부승모근 과활성', lengthen: '소흉근/대흉근 전면 긴장', activate: '전거근(Serratus Anterior), 전방 코어', integrate: 'Incline / Knee Push-Up with Plus' },
-            { id: 'upper_limb_neural_load', code: 'F11', region: 'SHOULDER_SCAPULA', regionLabel: '견갑·상지', name: '상지 체중부하 및 전방 지지 대칭성', cue: '네발기기/전완 지지 시 손목·팔꿈치·어깨 정렬 및 좌우 체중 분배', inhibit: '전완 굴곡근/상부승모근 긴장', lengthen: '상지 전면 및 전완 굴곡군', activate: '견갑대 안정근 및 심부 코어', integrate: 'Quadruped Weight Shift → Bear Hold' },
+            {
+                id: 'scapular_upward_rot', code: 'F07', region: 'SHOULDER_SCAPULA', regionLabel: '견갑·상지',
+                name: '팔 들어 올릴 때 날개뼈 움직임 & 어깨 으쓱 보상',
+                cue: '만세 동작 시 어깨가 귀 쪽으로 먼저 올라가거나 날개뼈가 뒤로 들뜨는지 확인',
+                inhibit: '가슴 앞쪽(소흉근) 열어주고 날개뼈 위치 잡기',
+                lengthen: '등 옆선(광배근)·가슴 활짝 늘리기',
+                activate: '목·어깨 힘 빼고 날개뼈 밀어내는 감각 익히기',
+                integrate: '벽 팔 올리기(월 슬라이드) & 밴드 팔 뻗기'
+            },
+            {
+                id: 'glenohumeral_ir', code: 'F08', region: 'SHOULDER_SCAPULA', regionLabel: '견갑·상지',
+                name: '어깨 안쪽 회전(내회전) 부드러움',
+                cue: '팔을 옆으로 90° 든 상태에서 손바닥을 아래로 돌릴 때 어깨 앞쪽이 들리는지 확인',
+                inhibit: '어깨 뒤쪽 뭉침 풀기(슬리퍼·크로스바디 스트레칭)',
+                lengthen: '가슴 앞쪽(소흉근) 열어주고 날개뼈 위치 잡기',
+                activate: '목·어깨 힘 빼고 날개뼈 밀어내는 감각 익히기',
+                integrate: '밴드 잡고 어깨 회전 컨트롤 훈련'
+            },
+            {
+                id: 'glenohumeral_er_flex', code: 'F09', region: 'SHOULDER_SCAPULA', regionLabel: '견갑·상지',
+                name: '어깨 바깥 회전 & 머리 위로 팔 뻗기 가동성',
+                cue: '팔을 머리 위로 뻗을 때 허리가 꺾이거나 갈비뼈가 앞으로 들리는지 확인',
+                inhibit: '등 옆선(광배근)·가슴 활짝 늘리기',
+                lengthen: '가슴 앞쪽·갈비뼈 주변 긴장 풀기',
+                activate: '엎드려 Y자 팔 들기 (등 중앙·하부 힘 기르기)',
+                integrate: '갈비뼈 고정한 채 만세 팔 뻗기(오버헤드 리치)'
+            },
+            {
+                id: 'pushup_scapular_stab', code: 'F10', region: 'SHOULDER_SCAPULA', regionLabel: '견갑·상지',
+                name: '푸시업·플랭크 시 날개뼈 밀착 안정성',
+                cue: '엎드려 버티거나 팔굽혀펴기 시 날개뼈 안쪽이 뾰족하게 들뜨는지 확인',
+                inhibit: '승모근·어깨 위쪽 뭉침 풀기',
+                lengthen: '가슴 앞쪽(소흉근) 열어주고 날개뼈 위치 잡기',
+                activate: '목·어깨 힘 빼고 날개뼈 밀어내는 감각 익히기',
+                integrate: '벽·인클라인 푸시업 플러스(날개뼈 끝까지 밀기)'
+            },
+            {
+                id: 'upper_limb_neural_load', code: 'F11', region: 'SHOULDER_SCAPULA', regionLabel: '견갑·상지',
+                name: '네발기기·손 짚기 시 손목·팔꿈치·어깨 정렬',
+                cue: '바닥을 짚었을 때 한쪽으로 체중이 쏠리거나 손목·어깨에 무리가 가는지 확인',
+                inhibit: '손목·팔뚝 긴장 풀고 바르게 바닥 짚기',
+                lengthen: '어깨 뒤쪽 뭉침 풀기(슬리퍼·크로스바디 스트레칭)',
+                activate: '목·어깨 힘 빼고 날개뼈 밀어내는 감각 익히기',
+                integrate: '네발기기 체중 이동 & 무릎 떼고 버티기(베어 홀드)'
+            },
 
-            { id: 'pelvic_tilt_control', code: 'F12', region: 'HIP_PELVIS', regionLabel: '골반·고관절', name: '골반 전·후방 경사 제어(Pelvic Tilt Control)', cue: '입식/사위에서 골반 전방경사·후방경사 분리 및 중립 복귀 능력', inhibit: '장요근, 대퇴직근(Rectus Femoris)', lengthen: '고관절 굴곡근(Hip Flexors)', activate: '대둔근, 하복부/둔근 협응', integrate: 'Pelvic Clock → Glute Bridge with Posterior Tilt' },
-            { id: 'hip_extension_glute', code: 'F13', region: 'HIP_PELVIS', regionLabel: '골반·고관절', name: '고관절 신전 &amp; 대둔근 발화 타이밍', cue: '복와위/브릿지 고관절 신전 시 요추 과신전·햄스트링 선행 발화 여부', inhibit: '장요근 단축, 요추 기립근 과활성', lengthen: '장요근 및 대퇴직근', activate: '대둔근(Gluteus Maximus)', integrate: 'Half-Kneeling Hip Flexor Stretch → Single-Leg Glute Bridge' },
-            { id: 'hip_ir_er_balance', code: 'F14', region: 'HIP_PELVIS', regionLabel: '골반·고관절', name: '고관절 내·외회전 가동성 균형', cue: '좌위/복와위 고관절 내회전·외회전 좌우 비대칭 및 골반 보상 여부', inhibit: '이상근(Piriformis) 및 심부 외회선근 긴장', lengthen: '고관절 심부 외회선근 / 내전근', activate: '중둔근 후부섬유, 고관절 내·외회전 제어근', integrate: '90/90 Hip Switch → Clamshell / Monster Walk' },
-            { id: 'hip_abduction_trendelenburg', code: 'F15', region: 'HIP_PELVIS', regionLabel: '골반·고관절', name: '외측 고관절 안정성(Trendelenburg / 골반 수평 유지)', cue: '한발 서기 시 반대측 골반 하강(Drop) 또는 체간 측굴 보상 여부', inhibit: '대퇴근막장근(TFL) / 요방형근 과보상', lengthen: 'TFL/장경인대(IT Band) 긴장', activate: '중둔근(Gluteus Medius) 중·후부', integrate: 'Side-Lying Hip Abduction → Single-Leg Stance Hold' },
-            { id: 'thomas_hip_flexor_len', code: 'F16', region: 'HIP_PELVIS', regionLabel: '골반·고관절', name: '고관절 굴곡근 길이 &amp; 슬관절 굴곡 유지력', cue: '누운 자세에서 반대측 다리 신전 시 허벅지 들림·무릎 펴짐 여부', inhibit: '장요근, 대퇴직근', lengthen: '장요근 &amp; 대퇴직근 스트레칭', activate: '대둔근, 복횡근', integrate: 'Couch / Half-Kneeling Stretch → Split Squat' },
+            {
+                id: 'pelvic_tilt_control', code: 'F12', region: 'HIP_PELVIS', regionLabel: '골반·고관절',
+                name: '골반 앞·뒤 기울기 조절 및 중립 찾기',
+                cue: '오리궁뎅이(전방경사) 또는 굽은 골반 상태를 스스로 중립으로 맞출 수 있는지 확인',
+                inhibit: '고관절 앞쪽(사타구니 라인)·허리 긴장 풀기',
+                lengthen: '허벅지 앞쪽·고관절 앞선 길게 늘리기',
+                activate: '엉덩이 조이기 & 브릿지 기본 동작',
+                integrate: '골반 중립 맞춘 채 힙 브릿지 유지하기'
+            },
+            {
+                id: 'hip_extension_glute', code: 'F13', region: 'HIP_PELVIS', regionLabel: '골반·고관절',
+                name: '엉덩이(대둔근) 먼저 힘 쓰기 vs 허리·허벅지 뒤 쥐남',
+                cue: '브릿지나 다리를 뒤로 뻗을 때 엉덩이보다 허리나 허벅지 뒤쪽에 먼저 힘이 들어가는지 확인',
+                inhibit: '고관절 앞쪽(사타구니 라인)·허리 긴장 풀기',
+                lengthen: '허벅지 앞쪽·고관절 앞선 길게 늘리기',
+                activate: '엉덩이 조이기 & 브릿지 기본 동작',
+                integrate: '런지 스트레칭 후 한 발 힙 브릿지'
+            },
+            {
+                id: 'hip_ir_er_balance', code: 'F14', region: 'HIP_PELVIS', regionLabel: '골반·고관절',
+                name: '고관절 안쪽·바깥쪽 회전 좌우 균형',
+                cue: '앉거나 누워서 다리를 안팎으로 돌릴 때 좌우 각도 차이나 골반 들림이 있는지 확인',
+                inhibit: '엉덩이 옆선·깊은 속근육 마사지볼로 풀기',
+                lengthen: '앉아서 90/90 고관절 좌우 전환 스트레칭',
+                activate: '골반 바깥쪽(중둔근)·허벅지 옆선 풀고 깨우기',
+                integrate: '옆으로 누워 조개껍질(클램쉘) → 밴드 옆걸음'
+            },
+            {
+                id: 'hip_abduction_trendelenburg', code: 'F15', region: 'HIP_PELVIS', regionLabel: '골반·고관절',
+                name: '한 발 서기 시 골반 수평 유지력',
+                cue: '한 발로 섰을 때 반대쪽 골반이 아래로 푹 꺼지거나 상체가 옆으로 기울어지는지 확인',
+                inhibit: '골반 바깥쪽(중둔근)·허벅지 옆선 풀고 깨우기',
+                lengthen: '엉덩이 옆선·깊은 속근육 마사지볼로 풀기',
+                activate: '골반 바깥쪽(중둔근)·허벅지 옆선 풀고 깨우기',
+                integrate: '한 발 서기 균형 잡기 & 스텝업 컨트롤'
+            },
+            {
+                id: 'thomas_hip_flexor_len', code: 'F16', region: 'HIP_PELVIS', regionLabel: '골반·고관절',
+                name: '고관절 앞쪽 유연성 & 허벅지 들뜸 여부',
+                cue: '침대 끝에 걸터누워 한쪽 무릎을 당겼을 때 반대쪽 허벅지가 위로 들리거나 무릎이 펴지는지 확인',
+                inhibit: '고관절 앞쪽(사타구니 라인)·허리 긴장 풀기',
+                lengthen: '허벅지 앞쪽·고관절 앞선 길게 늘리기',
+                activate: '엉덩이 조이기 & 브릿지 기본 동작',
+                integrate: '고관절 앞쪽 늘린 후 스플릿 스쿼트(런지 자세)'
+            },
 
-            { id: 'squat_alignment_depth', code: 'F17', region: 'KNEE_ANKLE_CORE', regionLabel: '하지·코어', name: '오버헤드/체중부하 스쿼트 정렬 &amp; 깊이', cue: '하강 시 무릎 내측 쏠림(Valgus), 상체 과도한 전경, 뒤꿈치 들림 여부', inhibit: '내전근군, TFL, 비복근/가자미근', lengthen: '비복근/가자미근, 내전근, 고관절 굴곡근', activate: '중둔근, 대둔근, 복부 코어', integrate: 'Box Squat with Mini-Band → Goblet Squat' },
-            { id: 'single_leg_squat_knee', code: 'F18', region: 'KNEE_ANKLE_CORE', regionLabel: '하지·코어', name: '한발 스쿼트 슬관절 추적성(Knee Tracking)', cue: '단하지 스쿼트 시 슬개골-2번째 발가락 정렬 유지 및 골반 안정성', inhibit: 'TFL, 대퇴직근, 비복근', lengthen: 'TFL 및 족관절 저측굴곡근', activate: '중둔근, 대둔근, 족저 내재근', integrate: 'Step-Down Control → Single-Leg Squat to Box' },
-            { id: 'ankle_dorsiflexion_lunge', code: 'F19', region: 'KNEE_ANKLE_CORE', regionLabel: '하지·코어', name: '족관절 배굴(Ankle Dorsiflexion / Knee-to-Wall)', cue: '뒤꿈치 고정 상태에서 무릎 전진 시 발목 가동성 및 아치 붕괴(Pronation) 여부', inhibit: '비복근(Gastrocnemius), 가자미근(Soleus)', lengthen: '비복근 및 가자미근 신장', activate: '전경골근(Tibialis Anterior), 후경골근/족저 내재근', integrate: 'Knee-to-Wall Mobilization → Split Squat' },
-            { id: 'core_anti_rotation_plank', code: 'F20', region: 'KNEE_ANKLE_CORE', regionLabel: '하지·코어', name: '코어 항회전·항신전 지구력(Anti-Extension / Anti-Rotation)', cue: '플랭크/팔로프 프레스 시 요추 처짐·골반 흔들림·호흡 정지 여부', inhibit: '요추 기립근, 장요근 과동원', lengthen: '고관절 굴곡근 및 흉곽 전면', activate: '복횡근, 복사근, 다열근', integrate: 'Forearm Plank with Breathing → Pallof Press' }
+            {
+                id: 'squat_alignment_depth', code: 'F17', region: 'KNEE_ANKLE_CORE', regionLabel: '하지·코어',
+                name: '스쿼트 시 무릎 모임·상체 숙임·뒤꿈치 들림',
+                cue: '앉았다 일어날 때 무릎이 안으로 모이거나 발뒤꿈치가 바닥에서 들리는지 확인',
+                inhibit: '허벅지 안쪽·종아리 근육 풀고 스쿼트 준비하기',
+                lengthen: '발목 굽힘(배굴) 가동성 늘리기 (벽 터치 운동)',
+                activate: '골반 바깥쪽(중둔근)·허벅지 옆선 풀고 깨우기',
+                integrate: '무릎 밴드 끼우고 박스 스쿼트 → 고블릿 스쿼트'
+            },
+            {
+                id: 'single_leg_squat_knee', code: 'F18', region: 'KNEE_ANKLE_CORE', regionLabel: '하지·코어',
+                name: '한 발 스쿼트 시 무릎-발끝 일직선 유지',
+                cue: '한 발로 살짝 앉을 때 무릎이 안쪽으로 꺾이거나 골반이 흔들리는지 확인',
+                inhibit: '골반 바깥쪽(중둔근)·허벅지 옆선 풀고 깨우기',
+                lengthen: '발목 굽힘(배굴) 가동성 늘리기 (벽 터치 운동)',
+                activate: '골반 바깥쪽(중둔근)·허벅지 옆선 풀고 깨우기',
+                integrate: '계단 천천히 내려오기(스텝다운) → 한 발 스쿼트'
+            },
+            {
+                id: 'ankle_dorsiflexion_lunge', code: 'F19', region: 'KNEE_ANKLE_CORE', regionLabel: '하지·코어',
+                name: '발목 유연성 (뒤꿈치 붙이고 무릎 앞으로 보내기)',
+                cue: '발뒤꿈치를 바닥에 붙인 채 무릎을 앞으로 밀 때 발목이 뻣뻣하거나 발 아치가 무너지는지 확인',
+                inhibit: '허벅지 안쪽·종아리 근육 풀고 스쿼트 준비하기',
+                lengthen: '발목 굽힘(배굴) 가동성 늘리기 (벽 터치 운동)',
+                activate: '발가락 힘 기르기 & 정강이 앞근육 당기기',
+                integrate: '벽 터치 발목 스트레칭 후 런지 자세 연결'
+            },
+            {
+                id: 'core_anti_rotation_plank', code: 'F20', region: 'KNEE_ANKLE_CORE', regionLabel: '하지·코어',
+                name: '플랭크·코어 버티기 지구력 (허리 꺾임 방지)',
+                cue: '플랭크 자세에서 허리가 아래로 처지거나 숨을 참게 되는지 확인',
+                inhibit: '고관절 앞쪽(사타구니 라인)·허리 긴장 풀기',
+                lengthen: '가슴 앞쪽·갈비뼈 주변 긴장 풀기',
+                activate: '허리 꺾임 방지 & 코어 안정화 (데드버그·버드독)',
+                integrate: '호흡하며 팔꿈치 플랭크 → 밴드 앞으로 밀기(팔로프)'
+            }
         ];
 
-        // 기존 저장소 키 이름 그대로 유지 (업데이트 시 인증/데이터 손실 방지)
+        // 코드 수정/버전 변경 시에도 기존 키 이름이 동일하면 인증/데이터가 유지됩니다.
         const STORAGE_KEYS = {
             LICENSE: 'rehab_pro_license_v7',
+            LICENSE_BACKUP_MIRROR: 'rehab_pro_license_mirror_v7',
             SUBJECTS: 'rehab_pro_subjects_v7',
             ACTIVE_SUBJECT: 'rehab_pro_active_subject_v7',
             DEMO_STARTED_AT: 'rehab_demo_started_at'
@@ -898,6 +1085,7 @@
 
         const FREE_DEMO_DAYS = 2;
         const FREE_DEMO_DURATION_MS = FREE_DEMO_DAYS * 24 * 60 * 60 * 1000;
+        const DEFAULT_LICENSE_DAYS = 365;
 
         let currentRegionFilter = 'ALL';
         let pendingDeleteSubjectId = null;
@@ -953,15 +1141,80 @@
         function validateLicenseFormat(rawKey) {
             if (!rawKey) return false;
             const clean = rawKey.trim().toUpperCase();
-            return /^REHAB-[A-Z0-9]{4,8}-[A-Z0-9]{4,8}(-[A-Z0-9]{4,8})?$/.test(clean);
+            return /^REHAB-[A-Z0-9]{2,8}-[A-Z0-9]{2,8}(-[A-Z0-9]{2,8})?$/.test(clean);
+        }
+
+        // 키 문자열에서 기간 힌트(-30D-, -90D-, -365D-, -UNL-) 추출
+        function inferDaysFromKey(cleanKey) {
+            if (/-UNL(-|$)/.test(cleanKey) || /-PERM(-|$)/.test(cleanKey) || /-LIFE(-|$)/.test(cleanKey)) {
+                return null; // null = 무제한
+            }
+            const match = cleanKey.match(/-(\d{1,4})D(-|$)/);
+            if (match) {
+                const n = parseInt(match[1], 10);
+                if (Number.isFinite(n) && n > 0) return n;
+            }
+            return DEFAULT_LICENSE_DAYS;
+        }
+
+        function computeLicenseRecord(rawKey, orgName, planMode = 'AUTO', customExpireDate = '') {
+            const cleanKey = (rawKey || '').trim().toUpperCase();
+            const now = Date.now();
+            let expiresAt = null;
+            let days = null;
+
+            if (customExpireDate) {
+                const endOfDay = new Date(`${customExpireDate}T23:59:59.999`).getTime();
+                if (Number.isFinite(endOfDay)) {
+                    expiresAt = endOfDay;
+                    days = Math.max(1, Math.ceil((endOfDay - now) / (1000 * 60 * 60 * 24)));
+                }
+            } else if (planMode === 'UNLIMITED') {
+                expiresAt = null;
+                days = null;
+            } else if (planMode !== 'AUTO') {
+                const parsedDays = parseInt(planMode, 10);
+                days = Number.isFinite(parsedDays) && parsedDays > 0 ? parsedDays : DEFAULT_LICENSE_DAYS;
+                expiresAt = now + days * 24 * 60 * 60 * 1000;
+            } else {
+                const inferredDays = inferDaysFromKey(cleanKey);
+                if (inferredDays === null) {
+                    expiresAt = null;
+                    days = null;
+                } else {
+                    days = inferredDays;
+                    expiresAt = now + inferredDays * 24 * 60 * 60 * 1000;
+                }
+            }
+
+            return {
+                key: cleanKey,
+                org: (orgName || '').trim() || '임상·트레이닝 센터',
+                activatedAt: new Date(now).toISOString(),
+                days,
+                expiresAt
+            };
         }
 
         function getLicenseData() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEYS.LICENSE);
+                let raw = localStorage.getItem(STORAGE_KEYS.LICENSE);
+                if (!raw) {
+                    raw = localStorage.getItem(STORAGE_KEYS.LICENSE_BACKUP_MIRROR);
+                    if (raw) {
+                        localStorage.setItem(STORAGE_KEYS.LICENSE, raw);
+                    }
+                }
                 if (!raw) return null;
                 const parsed = JSON.parse(raw);
                 if (parsed && validateLicenseFormat(parsed.key)) {
+                    // 이전 버전에서 days/expiresAt 없이 저장된 키도 하위 호환 유지
+                    if (parsed.expiresAt === undefined && parsed.days === undefined) {
+                        parsed.days = inferDaysFromKey(parsed.key.trim().toUpperCase());
+                        parsed.expiresAt = parsed.days === null
+                            ? null
+                            : (new Date(parsed.activatedAt || Date.now()).getTime() + parsed.days * 24 * 60 * 60 * 1000);
+                    }
                     return parsed;
                 }
                 return null;
@@ -972,47 +1225,59 @@
 
         function getLicenseValidity() {
             const lic = getLicenseData();
-            return { valid: Boolean(lic), data: lic };
+            if (!lic) {
+                return { valid: false, expired: false, data: null, remainingDays: null };
+            }
+            if (lic.expiresAt === null || lic.expiresAt === undefined) {
+                return { valid: true, expired: false, data: lic, remainingDays: null };
+            }
+            const diff = Number(lic.expiresAt) - Date.now();
+            if (diff <= 0) {
+                return { valid: false, expired: true, data: lic, remainingDays: 0 };
+            }
+            const remainingDays = Math.max(1, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+            return { valid: true, expired: false, data: lic, remainingDays };
         }
 
-        function saveLicense(key, orgName) {
+        function saveLicense(key, orgName, planMode = 'AUTO', customExpireDate = '') {
             const cleanKey = (key || '').trim().toUpperCase();
             if (!validateLicenseFormat(cleanKey)) {
-                showToast('라이선스 키 형식을 확인해 주세요. (예: REHAB-2026-CLIN-0001)', 'error');
+                showToast('라이선스 키 형식을 확인해 주세요. (예: REHAB-30D-2026-0001)', 'error');
                 return false;
             }
-            const payload = {
-                key: cleanKey,
-                org: (orgName || '').trim() || '임상·트레이닝 센터',
-                activatedAt: new Date().toISOString()
-            };
-            localStorage.setItem(STORAGE_KEYS.LICENSE, JSON.stringify(payload));
+            const payload = computeLicenseRecord(cleanKey, orgName, planMode, customExpireDate);
+            const serialized = JSON.stringify(payload);
+            localStorage.setItem(STORAGE_KEYS.LICENSE, serialized);
+            localStorage.setItem(STORAGE_KEYS.LICENSE_BACKUP_MIRROR, serialized);
             syncAllLicenseUI();
-            showToast('정품 라이선스가 인증되었습니다.', 'success');
+            showToast('정품 라이선스 및 기간 정보가 저장되었습니다.', 'success');
             return true;
         }
 
         function clearSavedLicense() {
             localStorage.removeItem(STORAGE_KEYS.LICENSE);
+            localStorage.removeItem(STORAGE_KEYS.LICENSE_BACKUP_MIRROR);
             syncAllLicenseUI();
             showToast('라이선스 인증이 해제되어 2일 무료체험 모드로 전환되었습니다.', 'info');
         }
 
         function fillDemoLicenseKey() {
             const input = document.getElementById('landingLicenseInput');
-            if (input) input.value = 'REHAB-2026-PRO0-8824';
+            if (input) input.value = 'REHAB-30D-2026-8824';
         }
 
         function fillModalDemoKey() {
             const input = document.getElementById('modalLicenseInput');
-            if (input) input.value = 'REHAB-2026-PRO0-8824';
+            if (input) input.value = 'REHAB-30D-2026-8824';
         }
 
         function handleLandingLicenseSubmit(e) {
             e.preventDefault();
             const org = document.getElementById('landingOrgInput').value;
             const key = document.getElementById('landingLicenseInput').value;
-            if (saveLicense(key, org)) {
+            const planMode = document.getElementById('landingPlanDaysSelect')?.value || 'AUTO';
+            const customDate = document.getElementById('landingCustomExpireDate')?.value || '';
+            if (saveLicense(key, org, planMode, customDate)) {
                 enterWorkspace();
             }
         }
@@ -1021,19 +1286,48 @@
             e.preventDefault();
             const org = document.getElementById('modalOrgInput').value;
             const key = document.getElementById('modalLicenseInput').value;
-            if (saveLicense(key, org)) {
+            const planMode = document.getElementById('modalPlanDaysSelect')?.value || 'AUTO';
+            const customDate = document.getElementById('modalCustomExpireDate')?.value || '';
+            if (saveLicense(key, org, planMode, customDate)) {
                 closeLicenseModal();
             }
         }
 
+        function formatExpireText(lic) {
+            if (!lic) return '';
+            if (lic.expiresAt === null || lic.expiresAt === undefined) {
+                return '무제한(만료일 없음)';
+            }
+            return new Date(Number(lic.expiresAt)).toLocaleDateString('ko-KR');
+        }
+
         function openLicenseModal() {
-            const lic = getLicenseData();
+            const status = getLicenseValidity();
+            const lic = status.data;
             document.getElementById('modalOrgInput').value = lic?.org || '';
             document.getElementById('modalLicenseInput').value = lic?.key || '';
+            if (document.getElementById('modalPlanDaysSelect')) {
+                document.getElementById('modalPlanDaysSelect').value = 'AUTO';
+            }
+            if (document.getElementById('modalCustomExpireDate')) {
+                if (lic?.expiresAt) {
+                    const d = new Date(Number(lic.expiresAt));
+                    const yyyy = d.getFullYear();
+                    const mm = String(d.getMonth() + 1).padStart(2, '0');
+                    const dd = String(d.getDate()).padStart(2, '0');
+                    document.getElementById('modalCustomExpireDate').value = `${yyyy}-${mm}-${dd}`;
+                } else {
+                    document.getElementById('modalCustomExpireDate').value = '';
+                }
+            }
+
             const infoBox = document.getElementById('modalCurrentLicenseInfo');
             const demo = getDemoStatus();
-            if (lic) {
-                infoBox.innerHTML = `<span class="font-semibold text-emerald-700">● 정품 인증 활성</span> · 키: <span class="font-mono-num">${lic.key}</span> · 기관: ${escapeHtml(lic.org)}`;
+            if (status.valid && lic) {
+                const remText = status.remainingDays === null ? '무제한' : `남은 기간 ${status.remainingDays}일`;
+                infoBox.innerHTML = `<span class="font-semibold text-emerald-700">● 정품 인증 활성 (${remText})</span> · 키: <span class="font-mono-num">${lic.key}</span> · 만료: ${formatExpireText(lic)} · 기관: ${escapeHtml(lic.org)}`;
+            } else if (status.expired && lic) {
+                infoBox.innerHTML = `<span class="font-semibold text-rose-700">● 라이선스 기간 만료</span> · 키: <span class="font-mono-num">${lic.key}</span> · 만료일: ${formatExpireText(lic)} (갱신 또는 새 키 입력 필요)`;
             } else if (demo.active) {
                 infoBox.innerHTML = `<span class="font-semibold text-amber-700">● 2일 무료체험 진행 중</span> · 남은 시간: 약 ${demo.remainingHours}시간 (${demo.remainingDays}일)`;
             } else if (demo.expired) {
@@ -1049,19 +1343,35 @@
             document.getElementById('licenseModal').classList.add('hidden');
         }
 
+        function openExpiredNoticeModal(isLicenseExpired) {
+            const titleEl = document.getElementById('demoLimitTitle');
+            const descEl = document.getElementById('demoLimitDesc');
+            if (titleEl && descEl) {
+                if (isLicenseExpired) {
+                    titleEl.innerText = '라이선스 이용 기간이 만료되었습니다';
+                    descEl.innerHTML = '등록된 정품 인증키의 이용 기간이 종료되어 자동으로 잠금 처리되었습니다. 새 인증키를 입력하거나 기간을 갱신해 주세요.';
+                } else {
+                    titleEl.innerText = '2일 무료체험 기간이 종료되었습니다';
+                    descEl.innerHTML = '미인증 상태의 <strong>2일 무료체험</strong> 기간이 만료되었습니다. 리포트 생성 및 지속적인 임상 기록 관리를 위해 정품 라이선스 키를 등록해 주세요.';
+                }
+            }
+            document.getElementById('demoLimitModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
         function closeDemoLimitModal() {
             document.getElementById('demoLimitModal').classList.add('hidden');
         }
 
         function syncDemoBannerUI() {
-            const lic = getLicenseValidity();
+            const licStatus = getLicenseValidity();
             const demo = getDemoStatus();
 
             const chip = document.getElementById('landingDemoChip');
             const banner = document.getElementById('workspaceDemoBanner');
             const bannerText = document.getElementById('workspaceDemoText');
 
-            if (lic.valid) {
+            if (licStatus.valid) {
                 if (chip) chip.classList.add('hidden');
                 if (banner) banner.classList.add('hidden');
                 return;
@@ -1069,7 +1379,9 @@
 
             if (chip) {
                 chip.classList.remove('hidden');
-                if (!demo.active && !demo.expired) {
+                if (licStatus.expired) {
+                    chip.innerText = '라이선스 만료';
+                } else if (!demo.active && !demo.expired) {
                     chip.innerText = '2일 무료체험';
                 } else if (demo.active) {
                     chip.innerText = `무료체험 ${demo.remainingDays}일 남음(${demo.remainingHours}시간)`;
@@ -1079,7 +1391,9 @@
             }
             if (banner && bannerText) {
                 banner.classList.remove('hidden');
-                if (!demo.active && !demo.expired) {
+                if (licStatus.expired) {
+                    bannerText.innerText = `등록된 라이선스(${licStatus.data?.key || ''})가 만료되었습니다(${formatExpireText(licStatus.data)}). 갱신 또는 새 인증코드를 입력해 주세요.`;
+                } else if (!demo.active && !demo.expired) {
                     bannerText.innerText = '미인증 상태입니다. 첫 사용 시작 시점부터 2일(48시간) 동안 무료체험이 가능합니다.';
                 } else if (demo.active) {
                     bannerText.innerText = `2일 무료체험 진행 중입니다 (남은 시간: 약 ${demo.remainingHours}시간 / ${demo.remainingDays}일 · 만료: ${new Date(demo.expiresAt).toLocaleString('ko-KR')}).`;
@@ -1090,7 +1404,8 @@
         }
 
         function syncAllLicenseUI() {
-            const { valid, data } = getLicenseValidity();
+            const licStatus = getLicenseValidity();
+            const { valid, expired, data, remainingDays } = licStatus;
             const demo = getDemoStatus();
 
             const landingBadge = document.getElementById('landingLicenseBadge');
@@ -1100,20 +1415,36 @@
             const headerOrg = document.getElementById('headerOrgLabel');
             const wsPill = document.getElementById('workspaceLicensePill');
 
-            if (valid) {
+            if (valid && data) {
+                const expLabel = remainingDays === null ? '무제한' : `${remainingDays}일 남음`;
                 if (landingBadge) {
                     landingBadge.className = 'hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-                    landingBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>정품 인증됨 (${escapeHtml(data.org)})</span>`;
+                    landingBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>정품 인증됨 (${escapeHtml(data.org)} · ${expLabel})</span>`;
                 }
                 if (authBox) {
                     authBox.className = 'mt-4 p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2.5';
                 }
-                if (authTitle) authTitle.innerText = `정품 라이선스 활성화됨 · ${data.org}`;
-                if (authDesc) authDesc.innerHTML = `인증키 <span class="font-mono-num font-semibold">${data.key}</span>가 등록되어 2일 체험 제한 없이 무제한 이용 가능합니다.`;
-                if (headerOrg) headerOrg.innerText = data.org;
+                if (authTitle) authTitle.innerText = `정품 라이선스 활성화됨 · ${data.org} (${expLabel})`;
+                if (authDesc) authDesc.innerHTML = `인증키 <span class="font-mono-num font-semibold">${data.key}</span> (만료: ${formatExpireText(data)})가 저장되어 유지됩니다.`;
+                if (headerOrg) headerOrg.innerText = `${data.org} (${expLabel})`;
                 if (wsPill) {
                     wsPill.className = 'hidden sm:inline-flex items-center gap-1 text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
-                    wsPill.innerText = 'LICENSED PRO';
+                    wsPill.innerText = remainingDays === null ? 'PRO · 무제한' : `PRO · ${remainingDays}일`;
+                }
+            } else if (expired && data) {
+                if (landingBadge) {
+                    landingBadge.className = 'hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+                    landingBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>라이선스 만료 (${formatExpireText(data)})</span>`;
+                }
+                if (authBox) {
+                    authBox.className = 'mt-4 p-3 rounded-xl bg-rose-50/90 border border-rose-200 text-xs text-rose-900 flex items-start gap-2.5';
+                }
+                if (authTitle) authTitle.innerText = `라이선스 이용 기간 만료 · ${data.org}`;
+                if (authDesc) authDesc.innerHTML = `인증키 <span class="font-mono-num font-semibold">${data.key}</span>의 만료일(${formatExpireText(data)})이 지났습니다. 갱신 또는 새 키를 입력해 주세요.`;
+                if (headerOrg) headerOrg.innerText = `${data.org} (만료됨)`;
+                if (wsPill) {
+                    wsPill.className = 'hidden sm:inline-flex items-center gap-1 text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 shrink-0';
+                    wsPill.innerText = '기간 만료';
                 }
             } else {
                 if (landingBadge) {
@@ -1131,7 +1462,7 @@
                             : '현재 미인증 상태 (2일 무료체험 가능)';
                 }
                 if (authDesc) {
-                    authDesc.innerHTML = '미인증 상태에서도 워크스페이스에서 <strong>2일 무료체험</strong>을 이용할 수 있습니다. 정품 인증 시 체험 제한 없이 무제한 이용 가능합니다.';
+                    authDesc.innerHTML = '미인증 상태에서도 워크스페이스에서 <strong>2일 무료체험</strong>을 이용할 수 있습니다. 정품 인증 시 체험 제한 없이 이용 가능합니다.';
                 }
                 if (headerOrg) headerOrg.innerText = '개인/스튜디오 워크스페이스';
                 if (wsPill) {
@@ -1375,6 +1706,167 @@
             return ASSESSMENT_ITEMS.reduce((sum, item) => sum + (Number(scores[item.id]) || 0), 0);
         }
 
+        
+        const EXTRA_ACTION_GUIDES = {
+            '누워서 턱 당기기 (목 깊은 근육 깨우기)': {
+                howTo: '① 천장을 보고 누워 무릎을 세우고 목 뒤에 얇은 수건을 받칩니다.\n② 고개를 뒤로 젖히지 말고, 턱 끝을 목젖 쪽으로 살짝 당겨 이중턱을 만들듯 지긋이 누릅니다.\n③ 뒷목이 길어지는 느낌으로 5~8초 버텼다가 힘 빼기를 8~10회 반복합니다.',
+                cue: '고개를 들어 올리지 마세요. 바닥에 뒤통수를 대고 턱만 살짝 당기는 미세한 움직임입니다.',
+                caution: '턱에 너무 강한 힘을 주거나 목 앞쪽 겉근육이 뻣뻣해지면 힘을 50% 빼고 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=zlahbBPIn2A'
+            },
+            '네발기기 턱 당긴 채 등 당기기(로우)': {
+                howTo: '① 네발기기 자세에서 턱을 살짝 당겨 귀와 어깨가 일직선이 되도록 맞춥니다.\n② 한손으로 바닥을 단단히 밀어 버티고, 반대손으로 밴드(또는 가벼운 덤벨)를 옆구리 쪽으로 당깁니다(좌우 각 10회).',
+                cue: '당길 때 고개가 바닥으로 뚝 떨어지거나 어깨가 올라가지 않게 뒷목 정렬을 끝까지 유지하세요.',
+                caution: '허리가 아래로 처지지 않도록 아랫배에 살짝 힘을 주고 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=clZajXhq2sc'
+            },
+            '앉아서 가슴 펴고 상체·고개 회전 스트레칭': {
+                howTo: '① 의자에 허리를 펴고 앉아 양손을 가슴 앞에 교차해 얹습니다.\n② 숨을 내쉬며 가슴과 고개를 오른쪽으로 천천히 끝까지 돌렸다가 돌아옵니다(좌우 각 8회).',
+                cue: '골반과 무릎은 정면을 고정한 채 배꼽 위쪽 몸통만 부드럽게 회전하세요.',
+                caution: '회전 시 허리나 목에 찌르는 느낌이 나면 통증 없는 범위까지만 돌리세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=9Y11Kc0E0og'
+            },
+            '엎드려 Y자 팔 들기 (등 중앙·하부 힘 기르기)': {
+                howTo: '① 바닥에 엎드려 이마 아래에 접은 수건을 대고, 두 팔을 머리 위로 45도 벌려 Y자 모양을 만듭니다.\n② 엄지손가락이 천장을 향하게 세운 뒤, 어깨를 귀에서 멀리 내리며 양팔을 바닥에서 3~5cm 들어 3초 유지합니다(10회 × 2세트).',
+                cue: '팔을 높이 드는 것보다 날개뼈 아래쪽(등 중앙)에 힘이 들어오는 느낌이 중요합니다.',
+                caution: '허리가 뻐근하면 배 아래에 얇은 쿠션을 받치고 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=SGODJkf3_8w'
+            },
+            '폼롤러 등 펴기 후 벽 팔 올리기(월 슬라이드)': {
+                howTo: '① 벽에 뒤통수·등·엉덩이를 대고 발은 벽에서 한 뼘 앞으로 둡니다.\n② 팔꿈치와 손등을 벽에 붙인 W자 자세에서 숨을 내쉬며 팔을 위로 천천히 밀어 올렸다가 내립니다(10회 × 2세트).',
+                cue: '팔을 올릴 때 허리가 벽에서 떨어지거나 어깨가 으쓱 올라가지 않도록 갈비뼈를 아래로 내리세요.',
+                caution: '손등이 벽에서 떨어지면 팔을 억지로 끝까지 올리지 말고 닿는 범위까지만 움직이세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=VnV6EEsFHqM'
+            },
+            '옆으로 누워 가슴 열기 (오픈북 회전 운동)': {
+                howTo: '① 옆으로 누워 아래쪽 다리는 펴고, 위쪽 무릎은 90도로 구부려 바닥(또는 폼롤러)에 댑니다.\n② 앞으로 뻗은 위쪽 팔을 책장을 넘기듯 반대쪽 바닥으로 활짝 열어 3초간 호흡하고 돌아옵니다(좌우 각 8회).',
+                cue: '시선이 손끝을 따라가면서 가슴과 등이 시원하게 펼쳐지도록 호흡하세요.',
+                caution: '어깨 앞쪽이 당기면 팔을 쭉 펴지 말고 손끝을 귀 뒤에 대고 팔꿈치만 열어주세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=9Y11Kc0E0og'
+            },
+            '네발기기 손 머리 뒤 대고 등 회전하기': {
+                howTo: '① 네발기기 자세에서 오른손을 머리 뒤에 가볍게 얹습니다.\n② 오른쪽 팔꿈치를 왼쪽 손목 쪽으로 넣었다가, 숨을 내쉬며 팔꿈치를 천장 쪽으로 활짝 열어줍니다(좌우 각 8~10회).',
+                cue: '바닥을 짚은 왼손으로 바닥을 단단히 밀어내면서 가슴을 천장 쪽으로 열어주세요.',
+                caution: '목 뒤를 손으로 세게 잡아당기지 않도록 주의하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=9Y11Kc0E0og'
+            },
+            '데드버그(팔다리 교차 뻗기) → 버드독': {
+                howTo: '① 누워서 팔다리를 든 데드버그 자세로 오른팔·왼다리를 교차로 뻗는 동작을 10회 실시합니다.\n② 이어서 네발기기 자세로 전환해 오른팔을 앞으로, 왼다리를 뒤로 길게 뻗어 3초 버팁니다(좌우 교대 10회).',
+                cue: '다리를 높이 차올리지 말고 뒤꿈치로 뒤쪽 벽을 길게 민다는 느낌으로 뻗으세요.',
+                caution: '골반이 한쪽으로 기울거나 허리가 꺾이면 범위를 줄이세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=clZajXhq2sc'
+            },
+            '엉덩이 조이기 & 브릿지 기본 동작': {
+                howTo: '① 천장을 보고 누워 무릎을 세우고 발은 골반 너비로 벌립니다.\n② 발뒤꿈치로 바닥을 누르며 엉덩이를 들어 올려 무릎-골반-어깨가 일직선이 되게 3초 버팁니다(12~15회 × 2세트).',
+                cue: '허리를 꺾어 배를 내밀지 말고, 엉덩이 아래쪽에 먼저 힘을 조인 뒤 골반을 들어 올리세요.',
+                caution: '허벅지 뒤쪽에 쥐가 나면 발뒤꿈치를 엉덩이 쪽으로 조금 더 당겨서 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=EHIPSVKI3ps'
+            },
+            '막대(폼롤러) 등 대고 힙 힌지 → 루마니안 데드리프트': {
+                howTo: '① 긴 막대(또는 폼롤러)를 등 뒤에 세로로 대고 뒤통수·등 중앙·꼬리뼈 세 지점이 모두 닿게 잡습니다.\n② 무릎을 살짝만 구부린 채 세 지점이 떨어지지 않도록 엉덩이를 뒤로 빼며 상체를 숙였다가 올라옵니다(10~12회).',
+                cue: '허리가 굽으면 꼬리뼈나 등 중앙이 막대에서 떨어집니다. 막대 접촉을 유지하며 허벅지 뒤가 당길 때 올라오세요.',
+                caution: '허리에 뻐근함이 느껴지면 무릎을 조금 더 구부리고 숙이는 각도를 줄이세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=2x3DTG4Xdc4'
+            },
+            '벽 팔 올리기(월 슬라이드) & 밴드 팔 뻗기': {
+                howTo: '① 벽에 팔뚝을 대고 팔을 위로 밀어 올리는 월 슬라이드 10회를 먼저 실시합니다.\n② 이어서 양 손목에 가벼운 밴드를 끼우고 팔꿈치를 90도로 구부린 채 벽을 타고 위로 밀어 올립니다(10회).',
+                cue: '겨드랑이 아래쪽 근육으로 팔을 밀어 올린다는 느낌을 유지하고 목·어깨 힘은 빼세요.',
+                caution: '어깨 위쪽에 통증이 있으면 팔꿈치를 몸통 쪽으로 조금 더 모아서 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=SGODJkf3_8w'
+            },
+            '밴드 잡고 어깨 회전 컨트롤 훈련': {
+                howTo: '① 팔꿈치를 옆구리에 붙이고 팔을 90도로 구부린 상태에서 밴드를 양손으로 잡습니다.\n② 팔꿈치가 옆구리에서 떨어지지 않게 고정한 채 주먹을 바깥쪽으로 천천히 벌렸다 돌아옵니다(12~15회 × 2세트).',
+                cue: '팔꿈치와 옆구리 사이에 수건을 끼우고 떨어지지 않게 유지하면 정확한 자극이 들어옵니다.',
+                caution: '손목을 꺾지 말고 팔뚝 전체가 문을 열듯 회전하게 움직이세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=4oj5V-xZ2xE'
+            },
+            '갈비뼈 고정한 채 만세 팔 뻗기(오버헤드 리치)': {
+                howTo: '① 천장을 보고 누워 무릎을 세우고 허리를 바닥에 가볍게 밀착시킵니다.\n② 숨을 길게 내쉬며 양팔을 머리 위로 천천히 만세 자세로 내렸다가 돌아옵니다(10회 × 2세트).',
+                cue: '팔이 바닥에 닿지 않더라도 갈비뼈가 위로 들리기 직전까지만 내리는 것이 훨씬 효과적입니다.',
+                caution: '어깨가 찝히면 양팔을 V자 형태로 넓게 벌려서 내리세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=Qa4LPRjj0Yw'
+            },
+            '벽·인클라인 푸시업 플러스(날개뼈 끝까지 밀기)': {
+                howTo: '① 벽 또는 허리 높이의 벤치/테이블에 어깨너비로 손을 짚고 플랭크 자세를 잡습니다.\n② 팔꿈치를 굽혀 가슴을 내렸다가 올라온 뒤, 마지막에 손바닥으로 지지면을 한 번 더 밀어 등을 둥글게 채워줍니다(10~12회).',
+                cue: '다 올라온 상태에서 마지막 3cm를 더 밀어내 날개뼈가 등에 착 달라붙게 만드세요.',
+                caution: '목이 앞으로 빠지거나 허리가 처지지 않게 몸통을 판자처럼 일직선으로 유지하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=E5Mj7LCvmmE'
+            },
+            '네발기기 체중 이동 & 무릎 떼고 버티기(베어 홀드)': {
+                howTo: '① 네발기기 자세에서 손바닥 전체로 바닥을 밀어 날개뼈를 안정화하고 발끝을 바닥에 세웁니다.\n② 숨을 내쉬며 두 무릎을 바닥에서 2~3cm만 살짝 떼고 10~15초간 고르게 호흡합니다(3세트).',
+                cue: '무릎을 높이 들지 말고 종이 한 장 들어갈 정도만 띄운 채 등이 평평하게 유지되도록 버티세요.',
+                caution: '손목이나 어깨가 불편하면 무릎을 바닥에 댄 채 앞뒤 체중 이동만 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=clZajXhq2sc'
+            },
+            '골반 중립 맞춘 채 힙 브릿지 유지하기': {
+                howTo: '① 누워서 무릎을 세운 뒤 아랫배에 살짝 힘을 주어 허리와 바닥 사이 틈을 줄입니다(골반 후방경사).\n② 그 상태를 유지하면서 엉덩이를 들어 올려 5초간 버텼다 천천히 내려옵니다(10회 × 2세트).',
+                cue: '내려올 때도 등 윗부분 → 허리 → 엉덩이 순서로 천천히 바닥에 내려놓으세요.',
+                caution: '엉덩이를 너무 높이 들어 허리가 꺾이지 않도록 주의하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=EHIPSVKI3ps'
+            },
+            '런지 스트레칭 후 한 발 힙 브릿지': {
+                howTo: '① 런지 자세로 고관절 앞쪽을 좌우 20초씩 먼저 늘려줍니다.\n② 이어서 누운 브릿지 자세에서 한쪽 무릎을 가슴 쪽으로 당겨 잡고, 바닥에 댄 한 발 뒤꿈치로 밀어 엉덩이를 들어 올립니다(좌우 각 8~10회).',
+                cue: '들어 올릴 때 골반이 한쪽으로 기울지 않도록 양쪽 골반 높이를 나란히 유지하세요.',
+                caution: '허벅지 뒤쪽에 부담이 크면 양발 브릿지로 먼저 충분히 연습하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=9MBstr6sJcc'
+            },
+            '앉아서 90/90 고관절 좌우 전환 스트레칭': {
+                howTo: '① 바닥에 앉아 앞다리와 뒷다리 무릎을 모두 90도로 구부려 90/90 자세를 만듭니다.\n② 양손을 뒤 바닥에 짚고 두 무릎을 세워 반대쪽 90/90 자세로 천천히 전환합니다(좌우 왕복 8~10회).',
+                cue: '허리를 둥글게 말지 말고 가슴을 편 상태에서 고관절 관절 안에서 다리가 부드럽게 회전하게 움직이세요.',
+                caution: '무릎 안쪽이나 고관절이 찝히면 엉덩이 아래에 방석을 깔고 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=Iddb3ne8Nwg'
+            },
+            '옆으로 누워 조개껍질(클램쉘) → 밴드 옆걸음': {
+                howTo: '① 옆으로 누워 무릎을 구부리고 발뒤꿈치를 붙인 채 위쪽 무릎만 조개껍질처럼 벌렸다 닫습니다(15회).\n② 이어서 무릎 위(또는 발목)에 미니밴드를 끼우고 반스쿼트 자세로 옆으로 천천히 걷습니다(좌우 10걸음씩).',
+                cue: '무릎을 벌릴 때 골반이 뒤로 넘어가지 않게 고정하고, 옆걸음 시 발끝이 정면을 향하게 유지하세요.',
+                caution: '허벅지 바깥쪽만 과하게 긴장되면 보폭을 절반으로 줄여서 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=iuQSVXgto9A'
+            },
+            '한 발 서기 균형 잡기 & 스텝업 컨트롤': {
+                howTo: '① 벽이나 의자 옆에서 한 발로 서서 골반 수평을 맞춘 채 20~30초 균형을 잡습니다.\n② 이어서 낮은 스텝박스(15~20cm) 위에 한 발을 올리고 반동 없이 천천히 올라섰다가 3초에 걸쳐 천천히 내려옵니다(좌우 각 8~10회).',
+                cue: '내려올 때 쿵 떨어지지 말고 지지하는 다리의 엉덩이와 허벅지 힘으로 브레이크를 잡듯 내려오세요.',
+                caution: '무릎이 안쪽으로 흔들리면 박스 높이를 낮추고 벽을 살짝 짚고 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=iuQSVXgto9A'
+            },
+            '고관절 앞쪽 늘린 후 스플릿 스쿼트(런지 자세)': {
+                howTo: '① 한 발은 앞에, 한 발은 뒤에 두고 보폭을 넓게 벌려 섭니다.\n② 상체를 세운 상태에서 뒷무릎이 바닥에 닿기 직전까지 수직으로 천천히 앉았다가 앞발 뒤꿈치로 밀어 일어납니다(좌우 각 8~10회).',
+                cue: '앞무릎이 안쪽으로 모이지 않게 두 번째 발가락 방향과 일직선을 유지하세요.',
+                caution: '균형 잡기가 어려우면 한손으로 벽이나 봉을 가볍게 짚고 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=9MBstr6sJcc'
+            },
+            '무릎 밴드 끼우고 박스 스쿼트 → 고블릿 스쿼트': {
+                howTo: '① 무릎 바로 위에 미니밴드를 끼우고 의자(박스) 앞에 어깨너비로 섭니다.\n② 밴드를 바깥쪽으로 살짝 밀어내며 엉덩이를 뒤로 빼 의자에 가볍게 터치했다가 일어납니다(10~12회 × 2세트).',
+                cue: '앉을 때 무릎이 안으로 모이지 않게 밴드 텐션을 끝까지 유지하고 발바닥 전체로 바닥을 누르세요.',
+                caution: '발뒤꿈치가 들리면 의자 높이를 조금 높이거나 발끝을 바깥쪽으로 10~15도 열어주세요.',
+                videoUrl: 'https://www.youtube.com/shorts/3RoRqUrIZ_c'
+            },
+            '계단 천천히 내려오기(스텝다운) → 한 발 스쿼트': {
+                howTo: '① 낮은 스텝박스 위에 한 발로 서서 반대쪽 발뒤꿈치를 앞쪽 바닥에 가볍게 터치했다가 올라옵니다.\n② 내려갈 때 3초, 올라올 때 1초 리듬으로 천천히 컨트롤합니다(좌우 각 8~10회).',
+                cue: '골반이 한쪽으로 기울어지지 않게 수평을 유지하고, 무릎과 발끝 방향을 일직선으로 맞추세요.',
+                caution: '무릎 앞쪽에 통증이 있으면 스텝 높이를 낮추고 엉덩이를 뒤로 조금 더 빼며 앉으세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=iuQSVXgto9A'
+            },
+            '발가락 힘 기르기 & 정강이 앞근육 당기기': {
+                howTo: '① 맨발로 서서 엄지발가락 뿌리·새끼발가락 뿌리·뒤꿈치 세 지점으로 바닥을 단단히 움켜쥐며 발 아치를 세웁니다(10초 유지 × 5회).\n② 이어서 벽에 등을 기대고 서서 발뒤꿈치를 붙인 채 발끝을 정강이 쪽으로 15회 당겨 올립니다.',
+                cue: '발가락을 발톱처럼 오므리지 말고 발가락 전체를 길게 펴서 바닥을 누르세요.',
+                caution: '발바닥에 쥐가 나면 즉시 풀고 가볍게 흔들어 준 뒤 강도를 낮추세요.',
+                videoUrl: 'https://www.youtube.com/shorts/3RoRqUrIZ_c'
+            },
+            '벽 터치 발목 스트레칭 후 런지 자세 연결': {
+                howTo: '① 벽 터치 발목 스트레칭을 좌우 10회씩 실시해 발목 앞쪽 움직임을 먼저 열어줍니다.\n② 바로 이어서 스플릿 스쿼트(런지 자세)로 앉을 때 앞무릎이 발끝 방향으로 부드럽게 나가는지 확인하며 8~10회 반복합니다.',
+                cue: '앞발 뒤꿈치가 바닥에 단단히 고정된 상태를 끝까지 유지하세요.',
+                caution: '발목이나 무릎에 불편감이 있으면 보폭을 조절하세요.',
+                videoUrl: 'https://www.youtube.com/shorts/3RoRqUrIZ_c'
+            },
+            '호흡하며 팔꿈치 플랭크 → 밴드 앞으로 밀기(팔로프)': {
+                howTo: '① 팔꿈치 플랭크 자세에서 엉덩이와 배에 힘을 주고 코로 들이마시고 입으로 길게 내쉬며 20~30초 버팁니다(2세트).\n② 이어서 옆에 고정한 밴드를 가슴 앞에 잡고, 몸통이 돌아가지 않게 버티며 양손을 앞으로 천천히 밀었다 당깁니다(좌우 각 10회).',
+                cue: '숨을 참지 말고 입으로 길게 내쉴 때마다 갈비뼈가 닫히면서 복부가 단단해지는 감각에 집중하세요.',
+                caution: '플랭크 중 허리가 뻐근하면 무릎을 바닥에 대고 진행하세요.',
+                videoUrl: 'https://www.youtube.com/watch?v=NPRK7lAs8_g'
+            }
+        };
+        Object.assign(PRESCRIPTION_GUIDES, EXTRA_ACTION_GUIDES);
+
         function getDetailForPrescription(label) {
             if (PRESCRIPTION_GUIDES[label]) return PRESCRIPTION_GUIDES[label];
             return {
@@ -1487,7 +1979,7 @@
             const tapings = [];
             if ((scores.scapular_upward_rot || 0) <= 1 || (scores.pushup_scapular_stab || 0) <= 1 || (scores.cervical_flex_posture || 0) <= 1) {
                 tapings.push({
-                    title: '견갑대 후인·하방회전 유도 및 상부승모근 부하 경감 테이핑',
+                    title: '어깨·날개뼈 안정화 및 승모근 부담 줄이는 테이핑',
                     method: '견갑골 하각/내측연에서 견봉 후방 또는 흉추 극돌기 방향으로 25~50% 텐션 적용(양 끝단 앵커는 텐션 0%로 고정).',
                     cue: '부착 후 팔을 들어 올릴 때 어깨가 과도하게 으쓱하지 않고 부드럽게 움직이는지 확인합니다.',
                     caution: '가려움·발적·저림이 나타나면 즉시 제거합니다.',
@@ -1496,7 +1988,7 @@
             }
             if ((scores.hip_abduction_trendelenburg || 0) <= 1 || (scores.single_leg_squat_knee || 0) <= 1 || (scores.squat_alignment_depth || 0) <= 1) {
                 tapings.push({
-                    title: '중둔근 활성 촉진 및 슬관절 외측 추적 유도 테이핑',
+                    title: '엉덩이 옆선(중둔근) 힘 살리고 무릎 흔들림 잡는 테이핑',
                     method: '대전자 외측에서 장골능 외측 상방으로 Y-strip 또는 I-strip 적용(고관절 외전 자세에서 25~35% 텐션, 앵커 0%).',
                     cue: '스쿼트·스텝 시 무릎이 안쪽으로 말리지 않고 발끝 방향을 향하는지 확인합니다.',
                     caution: '테이프 장력이 과도하지 않도록 조절하고 피부 자극 여부를 살핍니다.',
@@ -1505,7 +1997,7 @@
             }
             if ((scores.lumbar_pelvic_neutral || 0) <= 1 || (scores.hip_extension_glute || 0) <= 1) {
                 tapings.push({
-                    title: '요추-골반 중립 지지 및 기립근 과긴장 완화 테이핑',
+                    title: '허리 지지 및 허리 주변 뭉침 완화 테이핑',
                     method: '요추 신전 상태에서 척추기립근 주행 따라 양측 I-strip 적용(양 끝단 0% 앵커, 중앙부 15~25% 경미한 텐션).',
                     cue: '허리를 과도하게 꺾지 않은 중립 자세에서 부착해 과긴장 완화를 돕습니다.',
                     caution: '허리 통증이 악화되면 즉시 제거하고 전문가 평가를 권장합니다.',
@@ -1514,7 +2006,7 @@
             }
             if ((scores.ankle_dorsiflexion_lunge || 0) <= 1) {
                 tapings.push({
-                    title: '족관절 배굴 가동성 보조 및 거골 후방 활주 유도 테이핑',
+                    title: '발목 움직임 보조 및 발목 안정화 테이핑',
                     method: '족관절 경미한 배굴 상태에서 거골 전면~내·외과 하방으로 지지 스트립 적용 후 체중부하 배굴 운동 병행.',
                     cue: '발뒤꿈치 접지 상태에서 무릎 전진 시 관절 앞쪽 찝힘이 줄어드는지 확인합니다.',
                     caution: '저림이나 혈류 저하 느낌이 있으면 즉시 제거합니다.',
@@ -1548,21 +2040,28 @@
         }
 
         function generateClinicalAnalysis(showBadgeNotice = false) {
-            const lic = getLicenseValidity();
-            if (!lic.valid) {
+            const licStatus = getLicenseValidity();
+            if (!licStatus.valid) {
+                if (licStatus.expired) {
+                    syncAllLicenseUI();
+                    openExpiredNoticeModal(true);
+                    return;
+                }
                 const currentDemo = getDemoStatus();
                 if (currentDemo.expired) {
-                    document.getElementById('demoLimitModal').classList.remove('hidden');
-                    lucide.createIcons();
+                    syncAllLicenseUI();
+                    openExpiredNoticeModal(false);
                     return;
                 }
             }
 
             let demoStatusBadge = '';
-            if (!lic.valid) {
+            if (!licStatus.valid) {
                 ensureDemoStartTimestamp();
                 const activeDemo = getDemoStatus();
                 demoStatusBadge = ` · 2일 무료체험 중 (잔여 약 ${activeDemo.remainingHours}시간)`;
+            } else if (licStatus.remainingDays !== null) {
+                demoStatusBadge = ` · 라이선스 잔여 ${licStatus.remainingDays}일`;
             }
 
             renderClinicalReport(true, demoStatusBadge);
@@ -1856,12 +2355,17 @@
         }
 
         function printClinicalReport() {
-            const lic = getLicenseValidity();
-            if (!lic.valid) {
+            const licStatus = getLicenseValidity();
+            if (!licStatus.valid) {
+                if (licStatus.expired) {
+                    syncAllLicenseUI();
+                    openExpiredNoticeModal(true);
+                    return;
+                }
                 const currentDemo = getDemoStatus();
                 if (currentDemo.expired) {
-                    document.getElementById('demoLimitModal').classList.remove('hidden');
-                    lucide.createIcons();
+                    syncAllLicenseUI();
+                    openExpiredNoticeModal(false);
                     return;
                 }
                 ensureDemoStartTimestamp();
@@ -1882,7 +2386,13 @@
 
         function openBackupModal() {
             const subjects = loadSubjects();
-            document.getElementById('backupJsonTextarea').value = JSON.stringify({ exportedAt: new Date().toISOString(), subjects }, null, 2);
+            const lic = getLicenseData();
+            document.getElementById('backupJsonTextarea').value = JSON.stringify({
+                version: '7.4',
+                exportedAt: new Date().toISOString(),
+                license: lic,
+                subjects
+            }, null, 2);
             document.getElementById('backupModal').classList.remove('hidden');
             lucide.createIcons();
         }
@@ -1893,14 +2403,20 @@
 
         function exportSubjectsJson() {
             const subjects = loadSubjects();
-            const blob = new Blob([JSON.stringify({ version: '7.2', exportedAt: new Date().toISOString(), subjects }, null, 2)], { type: 'application/json' });
+            const lic = getLicenseData();
+            const blob = new Blob([JSON.stringify({
+                version: '7.4',
+                exportedAt: new Date().toISOString(),
+                license: lic,
+                subjects
+            }, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `rehab-pro-subjects-${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `rehab-pro-backup-${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast('대상자 데이터가 JSON 파일로 다운로드되었습니다.', 'success');
+            showToast('대상자 및 라이선스 데이터가 JSON 파일로 다운로드되었습니다.', 'success');
         }
 
         function handleBackupFileUpload(e) {
@@ -1927,6 +2443,13 @@
                 }
                 saveSubjects(list);
                 setActiveSubjectId(list[0].id);
+
+                if (parsed && !Array.isArray(parsed) && parsed.license && validateLicenseFormat(parsed.license.key)) {
+                    const serializedLic = JSON.stringify(parsed.license);
+                    localStorage.setItem(STORAGE_KEYS.LICENSE, serializedLic);
+                    localStorage.setItem(STORAGE_KEYS.LICENSE_BACKUP_MIRROR, serializedLic);
+                }
+
                 closeBackupModal();
                 syncWorkspaceUI();
                 showToast(`${list.length}명의 대상자 데이터를 복원했습니다.`, 'success');
@@ -1965,6 +2488,10 @@
             loadSubjects();
             syncAllLicenseUI();
             lucide.createIcons();
+            // 주기적 만료 체크 (페이지 열린 채 만료 시각 도달 시 자동 반영)
+            setInterval(() => {
+                syncAllLicenseUI();
+            }, 60000);
         });
     </script>
 </body>
