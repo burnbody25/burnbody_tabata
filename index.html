@@ -1137,12 +1137,17 @@
                 expiresAt
             };
         }
-const VALID_LICENSE_KEYS = [
+
+        // ★ 발급한 정품 라이선스 키 목록 (여기에 등록된 키만 인증 통과)
+        const VALID_LICENSE_KEYS = [
             'REHAB-30D-2026-0001',
+            'REHAB-30D-2026-8824',
             'REHAB-90D-2026-0001',
             'REHAB-365D-2026-0001',
             'REHAB-UNL-2026-0001'
-       function validateLicenseFormat(rawKey) {
+        ];
+
+        function validateLicenseFormat(rawKey) {
             if (!rawKey) return false;
             const clean = rawKey.trim().toUpperCase();
             const formatOk = /^REHAB-[A-Z0-9]{2,8}-[A-Z0-9]{2,8}(-[A-Z0-9]{2,8})?$/.test(clean);
@@ -1152,6 +1157,7 @@ const VALID_LICENSE_KEYS = [
             }
             return true;
         }
+
         // 키 문자열에서 기간 힌트(-30D-, -90D-, -365D-, -UNL-) 추출
         function inferDaysFromKey(cleanKey) {
             if (/-UNL(-|$)/.test(cleanKey) || /-PERM(-|$)/.test(cleanKey) || /-LIFE(-|$)/.test(cleanKey)) {
@@ -1250,7 +1256,7 @@ const VALID_LICENSE_KEYS = [
         function saveLicense(key, orgName, planMode = 'AUTO', customExpireDate = '') {
             const cleanKey = (key || '').trim().toUpperCase();
             if (!validateLicenseFormat(cleanKey)) {
-                showToast('라이선스 키 형식을 확인해 주세요. (예: REHAB-30D-2026-0001)', 'error');
+                showToast('유효하지 않거나 등록되지 않은 라이선스 키입니다. 키를 다시 확인해 주세요.', 'error');
                 return false;
             }
             const payload = computeLicenseRecord(cleanKey, orgName, planMode, customExpireDate);
