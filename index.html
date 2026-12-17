@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>REHAB PRO — Clinical Movement &amp; Functional Biomechanics System (v7.4)</title>
+    <title>REHAB PRO — Clinical Movement &amp; Functional Biomechanics System (v7.5)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
@@ -99,7 +99,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-bold text-slate-900 tracking-tight text-base">REHAB PRO</span>
-                            <span class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">v7.4 CLINICAL</span>
+                            <span class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">v7.5 CLINICAL</span>
                             <span id="landingDemoChip" class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">2일 무료체험</span>
                         </div>
                         <p class="text-[11px] text-slate-500 hidden sm:block">Clinical Movement &amp; Functional Biomechanics System</p>
@@ -1990,70 +1990,146 @@
                 }
             ];
 
-            const tapings = [];
-            if ((scores.scapular_upward_rot || 0) <= 1 || (scores.pushup_scapular_stab || 0) <= 1 || (scores.cervical_flex_posture || 0) <= 1) {
-                tapings.push({
-                    title: '어깨·날개뼈 안정화 및 승모근 부담 줄이는 테이핑',
-                    method: '견갑골 하각/내측연에서 견봉 후방 또는 흉추 극돌기 방향으로 25~50% 텐션 적용(양 끝단 앵커는 텐션 0%로 고정).',
-                    cue: '부착 후 팔을 들어 올릴 때 어깨가 과도하게 으쓱하지 않고 부드럽게 움직이는지 확인합니다.',
+            // 상황별 다중 근골격 테이핑 카탈로그 (각 항목마다 검증된 개별 시연 영상 매핑)
+            const TAPING_LIBRARY = {
+                scapula_stabilization: {
+                    conditionTag: '견갑대 안정화',
+                    title: '견갑골 안정화 및 날개뼈 들뜸 보조 테이핑',
+                    method: '견갑골 하각/내측연에서 흉추 극돌기 또는 견봉 후방 방향으로 25~50% 텐션을 적용합니다(양 끝단 앵커는 텐션 0%로 고정).',
+                    cue: '부착 후 팔을 들어 올릴 때 날개뼈가 과도하게 들뜨거나 어깨가 먼저 올라가지 않고 부드럽게 움직이는지 확인합니다.',
                     caution: '가려움·발적·저림이 나타나면 즉시 제거합니다.',
-                    videoUrl: 'https://www.youtube.com/watch?v=UTEMFasi0rI'
-                });
+                    videoUrl: 'http://www.youtube.com/watch?v=UTEMFasi0rI'
+                },
+                shoulder_rotator_cuff: {
+                    conditionTag: '어깨 회전근개 보호',
+                    title: '어깨 회전근개 부하 경감 및 관절 안정 테이핑',
+                    method: '삼각근 조면 부근을 앵커(0% 텐션)로 고정한 뒤 극상근·삼각근 주행을 따라 관절 위로 25~40% 텐션을 조절해 부착하고 끝단은 0%로 마무리합니다.',
+                    cue: '팔을 옆이나 위로 들어 올릴 때 어깨 관절 앞·위쪽 찝힘이나 뻐근함이 완화되는지 확인합니다.',
+                    caution: '통증이 심해지거나 피부 자극이 생기면 즉시 떼어냅니다.',
+                    videoUrl: 'http://www.youtube.com/watch?v=gWhLsllKVg8'
+                },
+                round_shoulder_posture: {
+                    conditionTag: '라운드숄더·굽은어깨 교정',
+                    title: '굽은 어깨(라운드숄더) 펴기 및 흉곽 정렬 테이핑',
+                    method: '어깨 전면·상부에서 견갑골 후인 방향으로 흉곽을 열어주듯 20~35% 텐션으로 지지하고 양 끝단은 텐션 없이 부착합니다.',
+                    cue: '어깨가 앞으로 말리지 않고 쇄골·가슴 라인이 자연스럽게 열리며 호흡이 편한지 확인합니다.',
+                    caution: '당기는 힘이 너무 강하면 가슴 압박감이 생길 수 있으므로 텐션을 낮춰 주세요.',
+                    videoUrl: 'http://www.youtube.com/watch?v=If_L5PNtH8A'
+                },
+                neck_turtle_posture: {
+                    conditionTag: '거북목·목 긴장 완화',
+                    title: '거북목 정렬 보조 및 뒷목·승모근 긴장 완화 테이핑',
+                    method: '경추 7번(목 뒤 돌출 뼈) 및 상부 승모근 주행을 따라 목을 살짝 숙인 상태에서 15~30% 텐션으로 적용합니다(양 끝단 0%).',
+                    cue: '고개를 좌·우로 돌리거나 턱을 살짝 당길 때 뒷목 당김과 뻣뻣함이 줄어드는지 확인합니다.',
+                    caution: '어지러움, 저림, 과도한 당김이 느껴지면 즉시 제거합니다.',
+                    videoUrl: 'http://www.youtube.com/watch?v=EYG4JTQomRA'
+                },
+                lumbar_support: {
+                    conditionTag: '요추 지지·허리 통증 완화',
+                    title: '허리(요추) 안정화 및 척추 주변 부하 분산 테이핑',
+                    method: '허리를 가볍게 숙인 자세에서 요추 양측 기립근 주행을 따라 I-strip 또는 지지 스트립을 적용합니다(양 끝단 0%, 중앙부 20~35% 텐션).',
+                    cue: '허리를 굽혔다 펼 때 허리 아래쪽 묵직함이나 지지감이 안정적으로 느껴지는지 확인합니다.',
+                    caution: '허리 통증이 악화되거나 다리로 뻗치는 저림이 생기면 즉시 제거하세요.',
+                    videoUrl: 'http://www.youtube.com/watch?v=48Bsdb0laE8'
+                },
+                hip_glute_abduction: {
+                    conditionTag: '골반 수평·엉덩이(중둔근) 안정화',
+                    title: '골반 흔들림 방지 및 엉덩이 옆선(중둔근) 활성화 테이핑',
+                    method: '대전자 외측에서 장골능 외측 상방으로 25~35% 텐션을 적용해 고관절 외전·골반 수평 유지를 돕습니다(앵커 0%).',
+                    cue: '한 발 서기나 스텝 동작 시 반대쪽 골반이 떨어지지 않고 수평을 유지하는지 확인합니다.',
+                    caution: '고관절 바깥쪽 불편감이나 피부 발적이 나타나면 즉시 제거합니다.',
+                    videoUrl: 'http://www.youtube.com/watch?v=iuQSVXgto9A'
+                },
+                knee_patella_alignment: {
+                    conditionTag: '무릎 관절·인대 지지',
+                    title: '무릎 관절 안정화 및 슬개골·인대 부담 완화 테이핑',
+                    method: '무릎을 살짝 구부린 상태에서 슬개골·측부인대 주행을 감싸듯 25~40% 텐션을 적용하고 양 끝단은 당김 없이 고정합니다.',
+                    cue: '스쿼트나 계단 이동 시 무릎이 안쪽으로 흔들리거나 관절 앞·옆쪽 뻐근함이 줄어드는지 확인합니다.',
+                    caution: '무릎 뒤쪽(오금)이 조이거나 저림이 발생하면 테이프 위치와 장력을 조정하세요.',
+                    videoUrl: 'http://www.youtube.com/watch?v=khgaSG7cu_w'
+                },
+                ankle_stability: {
+                    conditionTag: '발목 염좌 예방·족관절 안정화',
+                    title: '발목 인대 지지 및 족관절 흔들림 방지 테이핑',
+                    method: '발목을 중립~경미한 배굴 상태로 유지한 채 발목 바깥쪽/안쪽 복사뼈와 발등·발바닥 라인을 따라 지지 텐션을 적용합니다(끝단 0%).',
+                    cue: '체중을 실어 발목을 움직일 때 발목이 바깥이나 안쪽으로 꺾이지 않고 단단히 받쳐주는지 확인합니다.',
+                    caution: '발가락 색 변화, 차가움, 저림이 나타나면 즉시 제거하고 너무 세게 감지 마세요.',
+                    videoUrl: 'http://www.youtube.com/watch?v=Sakhb23K0pk'
+                },
+                wrist_elbow_load: {
+                    conditionTag: '손목·팔꿈치 과사용 부하 경감',
+                    title: '손목·팔꿈치 신전/굴근 과부하 완화 테이핑',
+                    method: '팔꿈치 외측/내측 상과 또는 손목 부위 긴장을 줄이도록 근육 주행을 따라 20~35% 텐션으로 부착합니다(양 끝단 0%).',
+                    cue: '손목을 젖히거나 물건을 잡을 때 팔꿈치·손목 부위 찌릿함이나 당김이 덜한지 확인합니다.',
+                    caution: '손가락 저림이나 혈류 저하 느낌이 있으면 즉시 제거합니다.',
+                    videoUrl: 'http://www.youtube.com/watch?v=wUs3cTxntW4'
+                }
+            };
+
+            const selectedTapingKeys = [];
+            const addTaping = (key) => {
+                if (TAPING_LIBRARY[key] && !selectedTapingKeys.includes(key)) {
+                    selectedTapingKeys.push(key);
+                }
+            };
+
+            // 1. 평가 점수 및 생체역학 소견 기반 상황별 매칭
+            if ((scores.scapular_upward_rot || 0) <= 1 || (scores.pushup_scapular_stab || 0) <= 1) {
+                addTaping('scapula_stabilization');
             }
-            if ((scores.hip_abduction_trendelenburg || 0) <= 1 || (scores.single_leg_squat_knee || 0) <= 1 || (scores.squat_alignment_depth || 0) <= 1) {
-                tapings.push({
-                    title: '엉덩이 옆선(중둔근) 힘 살리고 무릎 흔들림 잡는 테이핑',
-                    method: '대전자 외측에서 장골능 외측 상방으로 Y-strip 또는 I-strip 적용(고관절 외전 자세에서 25~35% 텐션, 앵커 0%).',
-                    cue: '스쿼트·스텝 시 무릎이 안쪽으로 말리지 않고 발끝 방향을 향하는지 확인합니다.',
-                    caution: '테이프 장력이 과도하지 않도록 조절하고 피부 자극 여부를 살핍니다.',
-                    videoUrl: 'https://www.youtube.com/watch?v=Iddb3ne8Nwg'
-                });
+            if ((scores.glenohumeral_ir || 0) <= 1 || (scores.glenohumeral_er_flex || 0) <= 1) {
+                addTaping('shoulder_rotator_cuff');
             }
-            if ((scores.lumbar_pelvic_neutral || 0) <= 1 || (scores.hip_extension_glute || 0) <= 1) {
-                tapings.push({
-                    title: '허리 지지 및 허리 주변 뭉침 완화 테이핑',
-                    method: '요추 신전 상태에서 척추기립근 주행 따라 양측 I-strip 적용(양 끝단 0% 앵커, 중앙부 15~25% 경미한 텐션).',
-                    cue: '허리를 과도하게 꺾지 않은 중립 자세에서 부착해 과긴장 완화를 돕습니다.',
-                    caution: '허리 통증이 악화되면 즉시 제거하고 전문가 평가를 권장합니다.',
-                    videoUrl: 'https://www.youtube.com/watch?v=2x3DTG4Xdc4'
-                });
+            if ((scores.thoracic_extension || 0) <= 1 || (scores.thoracic_rotation || 0) <= 1) {
+                addTaping('round_shoulder_posture');
+            }
+            if ((scores.cervical_flex_posture || 0) <= 1 || (scores.cervical_rotation || 0) <= 1) {
+                addTaping('neck_turtle_posture');
+            }
+            if ((scores.lumbar_pelvic_neutral || 0) <= 1 || (scores.lumbar_hinge_pattern || 0) <= 1 || (scores.core_anti_rotation_plank || 0) <= 1) {
+                addTaping('lumbar_support');
+            }
+            if ((scores.hip_abduction_trendelenburg || 0) <= 1 || (scores.hip_extension_glute || 0) <= 1 || (scores.pelvic_tilt_control || 0) <= 1 || (scores.hip_ir_er_balance || 0) <= 1 || (scores.thomas_hip_flexor_len || 0) <= 1) {
+                addTaping('hip_glute_abduction');
+            }
+            if ((scores.squat_alignment_depth || 0) <= 1 || (scores.single_leg_squat_knee || 0) <= 1) {
+                addTaping('knee_patella_alignment');
             }
             if ((scores.ankle_dorsiflexion_lunge || 0) <= 1) {
-                tapings.push({
-                    title: '발목 움직임 보조 및 발목 안정화 테이핑',
-                    method: '족관절 경미한 배굴 상태에서 거골 전면~내·외과 하방으로 지지 스트립 적용 후 체중부하 배굴 운동 병행.',
-                    cue: '발뒤꿈치 접지 상태에서 무릎 전진 시 관절 앞쪽 찝힘이 줄어드는지 확인합니다.',
-                    caution: '저림이나 혈류 저하 느낌이 있으면 즉시 제거합니다.',
-                    videoUrl: 'https://www.youtube.com/shorts/3RoRqUrIZ_c'
-                });
+                addTaping('ankle_stability');
             }
-            if (tapings.length === 0) {
-                tapings.push({
-                    title: '기본 자세 고유수용성 피드백 테이핑',
-                    method: '고강도 트레이닝 또는 장시간 좌식 업무 시 고유수용성 감각 피드백 목적으로 경량 적용(앵커 0%, 본체 15~25% 텐션).',
-                    cue: '움직임 중 정렬 피드백이 자연스럽게 느껴지는지 확인합니다.',
-                    caution: '피부 트러블 발생 시 즉시 제거합니다.',
-                    videoUrl: 'https://www.youtube.com/watch?v=4oj5V-xZ2xE'
-                });
+            if ((scores.upper_limb_neural_load || 0) <= 1) {
+                addTaping('wrist_elbow_load');
             }
 
-            let riskLabel = '양호 (Optimal)';
-            let riskClass = 'bg-emerald-100 text-emerald-800';
-            if (pct < 50 || zeroItems.length >= 2) {
-                riskLabel = '집중 교정 필요';
-                riskClass = 'bg-rose-100 text-rose-800';
-            } else if (pct < 75 || lowItems.length >= 3) {
-                riskLabel = '보상 패턴 주의';
-                riskClass = 'bg-amber-100 text-amber-800';
+            // 2. 주호소(complaint) / 이력(history) 키워드 기반 추가 상황 매칭
+            const textContext = `${subj.complaint || ''} ${subj.history || ''}`.toLowerCase();
+            if (/회전근개|어깨|오버헤드|프레스|견관절/.test(textContext)) addTaping('shoulder_rotator_cuff');
+            if (/라운드숄더|굽은등|거북목|일자목|목/.test(textContext)) {
+                addTaping('neck_turtle_posture');
+                addTaping('round_shoulder_posture');
+            }
+            if (/허리|요추|디스크|골반/.test(textContext)) addTaping('lumbar_support');
+            if (/엉덩이|중둔근|골반|외전/.test(textContext)) addTaping('hip_glute_abduction');
+            if (/무릎|슬개|스쿼트|런지/.test(textContext)) addTaping('knee_patella_alignment');
+            if (/발목|염좌|접질/.test(textContext)) addTaping('ankle_stability');
+            if (/손목|팔꿈치|엘보/.test(textContext)) addTaping('wrist_elbow_load');
+
+            // 3. 취약 항목이 없을 경우 현재 점수대(2점 위주 vs 3점 양호)에 따른 기본 상황 테이핑 제공
+            if (selectedTapingKeys.length === 0) {
+                const twoScoreItems = ASSESSMENT_ITEMS.filter(item => (Number(scores[item.id]) || 0) === 2);
+                if (twoScoreItems.some(i => i.region === 'SHOULDER_SCAPULA')) addTaping('scapula_stabilization');
+                if (twoScoreItems.some(i => i.region === 'HIP_PELVIS')) addTaping('hip_glute_abduction');
+                if (twoScoreItems.some(i => i.region === 'SPINE_THORAX')) addTaping('lumbar_support');
+                if (selectedTapingKeys.length === 0) {
+                    addTaping('round_shoulder_posture');
+                    addTaping('hip_glute_abduction');
+                }
             }
 
-            return {
-                totalScore, maxScore, pct, lowItems, zeroItems,
-                findings, protocol, tapings, riskLabel, riskClass
-            };
-        }
+            const tapings = selectedTapingKeys.slice(0, 4).map(k => TAPING_LIBRARY[k]);
 
-        function generateClinicalAnalysis(showBadgeNotice = false) {
+function generateClinicalAnalysis(showBadgeNotice = false) {
             const licStatus = getLicenseValidity();
             if (!licStatus.valid) {
                 if (licStatus.expired) {
@@ -2402,7 +2478,7 @@
             const subjects = loadSubjects();
             const lic = getLicenseData();
             document.getElementById('backupJsonTextarea').value = JSON.stringify({
-                version: '7.4',
+                version: '7.5',
                 exportedAt: new Date().toISOString(),
                 license: lic,
                 subjects
@@ -2419,7 +2495,7 @@
             const subjects = loadSubjects();
             const lic = getLicenseData();
             const blob = new Blob([JSON.stringify({
-                version: '7.4',
+                version: '7.5',
                 exportedAt: new Date().toISOString(),
                 license: lic,
                 subjects
