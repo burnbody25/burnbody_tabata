@@ -3,19 +3,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>REHAB PRO — Clinical Movement &amp; Functional Biomechanics System (v7.5)</title>
+    <title>REHAB PRO v7.6 — Clinical Movement & Biomechanics</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
     <style>
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #F8FAFC;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+            background: #F8FAFC;
             color: #0F172A;
-            -webkit-font-smoothing: antialiased;
         }
         .font-mono-num {
-            font-family: 'JetBrains Mono', monospace;
             font-variant-numeric: tabular-nums;
         }
         .clinical-card {
@@ -27,330 +24,259 @@
             background: #F8FAFC;
             border: 1px solid #E2E8F0;
         }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #F1F5F9;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 3px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #94A3B8;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.2s ease-out forwards;
-        }
-        .step-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 20px;
-            height: 20px;
-            border-radius: 9999px;
-            font-size: 11px;
-            font-weight: 700;
-            font-family: 'JetBrains Mono', monospace;
-        }
         @media print {
-            body {
-                background: #FFFFFF !important;
-                color: #0F172A !important;
-            }
-            .no-print, #landingPage, #licenseModal, #demoLimitModal, #toastContainer, #helpModal, #resetConfirmModal, #backupModal {
-                display: none !important;
-            }
-            #workspacePage {
-                display: block !important;
-            }
-            .clinical-card, .clinical-subpanel {
-                box-shadow: none !important;
-                border-color: #CBD5E1 !important;
-                break-inside: avoid;
-            }
-            .print-break-before {
-                break-before: page;
-            }
-        }
-        #splashScreen {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: radial-gradient(circle at 50% 42%, #0B192C 0%, #030712 58%, #000000 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        #splashScreen.splash-hidden {
-            opacity: 0;
-            visibility: hidden;
-            transform: scale(1.04);
-            pointer-events: none;
-        }
-        .splash-ambient-ring {
-            position: absolute;
-            border-radius: 9999px;
-            border: 1px solid rgba(94, 234, 212, 0.14);
-            pointer-events: none;
-            animation: splashRingPulse 4.5s ease-in-out infinite;
-        }
-        .splash-ambient-ring.ring-1 {
-            width: 340px;
-            height: 340px;
-            animation-delay: 0s;
-        }
-        .splash-ambient-ring.ring-2 {
-            width: 500px;
-            height: 500px;
-            border-color: rgba(148, 163, 184, 0.10);
-            animation-delay: 1.2s;
-        }
-        @keyframes splashRingPulse {
-            0%, 100% { transform: scale(0.95); opacity: 0.35; }
-            50% { transform: scale(1.06); opacity: 0.85; }
-        }
-        .splash-logo-stage {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: splashLogoEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards, splashFloat 5s ease-in-out 1.2s infinite;
-        }
-        .splash-logo-glow {
-            position: absolute;
-            width: 240px;
-            height: 240px;
-            border-radius: 9999px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(20, 184, 166, 0.12) 45%, transparent 72%);
-            filter: blur(24px);
-            animation: splashGlowBreath 3.6s ease-in-out infinite;
-        }
-        .splash-logo-frame {
-            position: relative;
-            width: 210px;
-            height: 210px;
-            border-radius: 36px;
-            overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
-            background: #000000;
-        }
-        @media (min-width: 640px) {
-            .splash-logo-frame {
-                width: 260px;
-                height: 260px;
-            }
-        }
-        .splash-logo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            mix-blend-mode: lighten;
-        }
-        .splash-logo-frame::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -120%;
-            width: 80%;
-            height: 200%;
-            background: linear-gradient(
-                115deg,
-                transparent 0%,
-                rgba(255, 255, 255, 0.0) 35%,
-                rgba(226, 232, 240, 0.28) 50%,
-                rgba(255, 255, 255, 0.0) 65%,
-                transparent 100%
-            );
-            transform: rotate(12deg);
-            animation: splashSheen 3.8s ease-in-out 0.6s infinite;
-            pointer-events: none;
-        }
-        @keyframes splashSheen {
-            0% { left: -120%; }
-            55%, 100% { left: 160%; }
-        }
-        @keyframes splashLogoEntrance {
-            0% { opacity: 0; transform: scale(0.84) translateY(18px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        @keyframes splashFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-9px); }
-        }
-        @keyframes splashGlowBreath {
-            0%, 100% { opacity: 0.55; transform: scale(0.92); }
-            50% { opacity: 1; transform: scale(1.1); }
-        }
-        .splash-text-fade {
-            opacity: 0;
-            transform: translateY(14px);
-            animation: splashTextUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
-        }
-        .splash-action-fade {
-            opacity: 0;
-            transform: translateY(12px);
-            animation: splashTextUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.85s forwards;
-        }
-        @keyframes splashTextUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .splash-progress-bar {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #0D9488, #38BDF8, #E2E8F0);
-            border-radius: 9999px;
-            animation: splashProgressFill 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes splashProgressFill {
-            0% { width: 0%; }
-            100% { width: 100%; }
+            .no-print { display: none !important; }
+            body { background: #FFFFFF !important; }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
-    <!-- 스플래시·랜딩·워크스페이스·모달 HTML 및 PRESCRIPTION_GUIDES 시작부 (원본 base64 로고는 용량상 생략됨) -->
-    <div id="splashScreen" class="no-print" onclick="dismissSplashScreen()">
-        <div class="splash-ambient-ring ring-1"></div>
-        <div class="splash-ambient-ring ring-2"></div>
-        <div class="relative z-10 flex flex-col items-center text-center px-6">
-            <div class="splash-logo-stage">
-                <div class="splash-logo-glow"></div>
-                <div class="splash-logo-frame">
-                    <img src="" alt="REHAB PRO Chrome R Logo" />
-                </div>
-            </div>
-            <div class="splash-text-fade mt-8">
-                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[0.28em] text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-sky-200 to-teal-200">REHAB PRO</h1>
-                <p class="mt-2.5 text-[11px] sm:text-xs font-mono-num tracking-[0.22em] uppercase text-slate-400">Clinical Movement &amp; Functional Biomechanics</p>
-            </div>
-            <div class="splash-action-fade mt-9 flex flex-col items-center gap-4 w-56 sm:w-64">
-                <div class="w-full h-[2px] bg-slate-800/90 rounded-full overflow-hidden"><div class="splash-progress-bar"></div></div>
-                <button type="button" onclick="event.stopPropagation(); dismissSplashScreen();" class="px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase text-slate-100 bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition duration-300 shadow-lg flex items-center gap-2 cursor-pointer">
-                    <span>시작하기</span>
-                </button>
-            </div>
-        </div>
-    </div>
-    <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+    <!-- 토스트 알림 -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 랜딩 화면 (인트로 스플래시 없음) -->
     <div id="landingPage" class="min-h-screen flex flex-col justify-between bg-[#F8FAFC]">
-        <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-[#0F2942] flex items-center justify-center text-white font-bold tracking-tight text-sm shadow-sm">RP</div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-slate-900 tracking-tight text-base">REHAB PRO</span>
-                            <span class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">v7.5 CLINICAL</span>
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-lg bg-[#0F2942] flex items-center justify-center text-white font-bold text-sm shrink-0">RP</div>
+                    <div class="truncate">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-bold text-slate-900 text-base">REHAB PRO</span>
+                            <span class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">v7.6</span>
                             <span id="landingDemoChip" class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">2일 무료체험</span>
+                            <span id="apiStatusChip" class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">API 미설정</span>
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center gap-2.5">
-                    <button onclick="openLicenseModal()" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700">정품 인증</button>
-                    <button onclick="enterWorkspace()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#0F2942] text-white">워크스페이스 열기</button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="openApiModal()" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer">API 설정</button>
+                    <button type="button" onclick="openLicenseModal()" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer">정품 인증</button>
+                    <button type="button" onclick="enterWorkspace()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#0F2942] text-white hover:bg-slate-800 cursor-pointer">워크스페이스</button>
                 </div>
             </div>
         </header>
-    </div>
-    <!-- 원본 1부 뒷부분: 워크스페이스/모달/PRESCRIPTION_GUIDES 일부 -->
-    <div id="workspacePage" class="hidden min-h-screen flex flex-col bg-[#F8FAFC]">
-        <div id="subjectListContainer"></div><div id="assessmentItemsContainer"></div>
-        <div id="biomechanicalFindingsBox"></div><div id="priorityDeficitsBox"></div>
-        <div id="correctiveProtocolBox"></div><div id="tapingGuideBox"></div>
-        <div id="kineticChainMatrixBox"></div><div id="aiVerificationStatus"></div>
-        <div id="aiVerifiedResultContainer"></div>
-    </div>
-    <script>
-        const PRESCRIPTION_GUIDES = {
-            '뒷목 아래·목 옆선 가볍게 풀기': { howTo: '① 마사지볼 이완', cue: '호흡 유지', caution: '통증 시 중단', videoUrl: 'https://www.youtube.com/watch?v=zlahbBPIn2A' }
-        };
-    </script>
-        const STORAGE_KEYS = {
-            STATE: 'rehabpro_v75_state',
-            LICENSE: 'rehabpro_v75_license',
-            DEMO_START: 'rehabpro_v75_demo_start',
-            SPLASH_SEEN: 'rehabpro_v75_splash_seen'
-        };
 
-        const DEMO_DURATION_MS = 2 * 24 * 60 * 60 * 1000; // 2일 무료체험
-        const VALID_LICENSE_PREFIXES = ['RP75-', 'REHAB-', 'CLINIC-'];
+        <main class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-12 space-y-8">
+            <section class="clinical-card rounded-2xl p-6 sm:p-10 space-y-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold border border-teal-200">
+                    <span>즉시 실행 · 스플래시 제거됨</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                    임상 움직임 평가 · 교정운동 · 테이핑 프로토콜
+                </h1>
+                <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+                    대상자별 보상 패턴을 입력하면 우선순위 결손, 교정운동/스트레칭, 테이핑 가이드, 그리고 설정한 AI API 기반 검증 소견을 바로 생성합니다.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <button type="button" onclick="enterWorkspace()" class="px-5 py-3 rounded-xl bg-[#0F2942] text-white text-sm font-semibold hover:bg-slate-800 cursor-pointer">워크스페이스 바로 시작</button>
+                    <button type="button" onclick="openApiModal()" class="px-5 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm font-semibold hover:bg-slate-50 cursor-pointer">Gemini API 키 연결</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+            REHAB PRO v7.6 · Local-first Clinical Workspace
+        </footer>
+    </div>
+
+    <!-- 워크스페이스 화면 -->
+    <div id="workspacePage" class="hidden min-h-screen flex flex-col bg-[#F8FAFC]">
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="backToLanding()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">홈</button>
+                    <span class="font-bold text-slate-900 text-sm sm:text-base">REHAB PRO 워크스페이스</span>
+                    <span id="workspaceAccessBadge" class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">체험판</span>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" onclick="openApiModal()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">API</button>
+                    <button type="button" onclick="openBackupModal()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">백업/복원</button>
+                    <button type="button" onclick="printClinicalReport()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">인쇄</button>
+                    <button type="button" onclick="openHelpModal()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">도움말</button>
+                    <button type="button" onclick="openResetConfirmModal()" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer">초기화</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- 좌측: 대상자 목록 & 추가 -->
+            <section class="lg:col-span-3 space-y-4">
+                <div class="clinical-card rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-slate-900">대상자</h2>
+                        <button type="button" onclick="addSubject()" class="px-2.5 py-1 rounded-lg bg-[#0F2942] text-white text-xs font-semibold cursor-pointer">+ 추가</button>
+                    </div>
+                    <div id="subjectListContainer" class="space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- 중앙: 평가 항목 -->
+            <section class="lg:col-span-5 space-y-4">
+                <div class="clinical-card rounded-2xl p-4 space-y-3 no-print">
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input
+                            id="assessmentSearchInput"
+                            type="search"
+                            placeholder="항목·부위 검색 (예: 골반, 흉추)"
+                            oninput="filterAssessmentsByQuery(this.value)"
+                            class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                        />
+                        <select
+                            id="regionFilterSelect"
+                            onchange="setRegionFilter(this.value)"
+                            class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"
+                        >
+                            <option value="ALL">전체 부위</option>
+                            <option value="경추/견갑">경추/견갑</option>
+                            <option value="흉추/요추">흉추/요추</option>
+                            <option value="고관절/족관절">고관절/족관절</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="assessmentItemsContainer"></div>
+            </section>
+
+            <!-- 우측: 분석·처방·AI 검증 -->
+            <section class="lg:col-span-4 space-y-4">
+                <div id="biomechanicalFindingsBox" class="clinical-card rounded-2xl p-4"></div>
+                <div id="priorityDeficitsBox" class="clinical-card rounded-2xl p-4"></div>
+                <div id="correctiveProtocolBox" class="clinical-card rounded-2xl p-4"></div>
+                <div id="tapingGuideBox" class="clinical-card rounded-2xl p-4"></div>
+                <div id="kineticChainMatrixBox" class="clinical-card rounded-2xl p-4"></div>
+
+                <div class="clinical-card rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-bold text-slate-900">AI 임상 검증</h3>
+                        <button type="button" onclick="runAiClinicalVerification()" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 cursor-pointer">
+                            API 검증 실행
+                        </button>
+                    </div>
+                    <div id="aiVerificationStatus" class="text-xs text-slate-500">대기 중</div>
+                    <div id="aiVerifiedResultContainer" class="text-xs text-slate-700 whitespace-pre-wrap leading-relaxed"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- API 설정 모달 -->
+    <div id="apiModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">Gemini API 설정</h3>
+                <button type="button" onclick="closeModal('apiModal')" class="text-slate-400 hover:text-slate-700 text-sm cursor-pointer">닫기</button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">모델</label>
+                    <input id="apiModelInput" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono-num" placeholder="gemini-2.5-flash" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">API Key</label>
+                    <input id="apiKeyInput" type="password" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono-num" placeholder="AIza..." />
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="clearApiConfig()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 cursor-pointer">삭제</button>
+                <button type="button" onclick="saveApiConfig()" class="px-4 py-2 rounded-xl bg-[#0F2942] text-white text-xs font-semibold cursor-pointer">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 라이선스 모달 -->
+    <div id="licenseModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">정품 라이선스 인증</h3>
+                <button type="button" onclick="closeModal('licenseModal')" class="text-slate-400 hover:text-slate-700 text-sm cursor-pointer">닫기</button>
+            </div>
+            <input id="licenseKeyInput" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono-num" placeholder="REHAB-PRO-XXXX" />
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="activateLicenseKey()" class="px-4 py-2 rounded-xl bg-[#0F2942] text-white text-xs font-semibold cursor-pointer">인증하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 백업/복원 모달 -->
+    <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">백업 및 복원 (JSON)</h3>
+                <button type="button" onclick="closeModal('backupModal')" class="text-slate-400 hover:text-slate-700 text-sm cursor-pointer">닫기</button>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="exportStateBackup()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-semibold cursor-pointer">JSON 내보내기</button>
+                <label class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer hover:bg-slate-50">
+                    JSON 파일 불러오기
+                    <input type="file" accept="application/json,.json" class="hidden" onchange="handleBackupFileInput(this)" />
+                </label>
+            </div>
+            <textarea id="backupJsonTextarea" rows="5" class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono-num" placeholder="여기에 백업 JSON을 붙여넣고 복원할 수 있습니다."></textarea>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="importStateBackupFromText(document.getElementById('backupJsonTextarea').value)" class="px-4 py-2 rounded-xl bg-[#0F2942] text-white text-xs font-semibold cursor-pointer">텍스트로 복원</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 초기화 확인 모달 -->
+    <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-xl">
+            <h3 class="text-base font-bold text-slate-900">데이터 초기화</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">대상자 평가 데이터가 기본 상태로 돌아갑니다. (라이선스·API 설정은 유지)</p>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeModal('resetConfirmModal')" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold cursor-pointer">취소</button>
+                <button type="button" onclick="resetWorkspaceState(false)" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold cursor-pointer">초기화 실행</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 도움말 모달 -->
+    <div id="helpModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-3 shadow-xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">사용 안내</h3>
+                <button type="button" onclick="closeModal('helpModal')" class="text-slate-400 hover:text-slate-700 text-sm cursor-pointer">닫기</button>
+            </div>
+            <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>0(정상), 1(경미), 2(보상심함)로 평가하면 우측 처방·테이핑이 즉시 갱신됩니다.</li>
+                <li><strong>API 설정</strong>에서 Gemini 키를 저장하면 현재 대상자 기준 검증 코멘트를 생성합니다.</li>
+                <li>Esc 키로 열린 모달을 닫을 수 있습니다.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 체험판 제한 모달 -->
+    <div id="demoLimitModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-xl">
+            <h3 class="text-base font-bold text-slate-900">무료 체험 기간 만료</h3>
+            <p class="text-xs text-slate-600">정품 라이선스 키를 입력하면 계속 사용할 수 있습니다.</p>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeModal('demoLimitModal'); openLicenseModal();" class="px-4 py-2 rounded-xl bg-[#0F2942] text-white text-xs font-semibold cursor-pointer">정품 인증 열기</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEYS = {
+            STATE: 'rehabpro_v76_state',
+            LICENSE: 'rehabpro_v76_license',
+            API: 'rehabpro_v76_api'
+        };
 
         const DEFAULT_ASSESSMENT_ITEMS = [
-            { id: 'neck_lateral', region: '경추/상부승모', label: '목 옆선·뒷목 긴장도', score: 1, weight: 1.1 },
-            { id: 'scap_tilt', region: '견갑대', label: '견갑 전방경사·라운드 숄더', score: 1, weight: 1.2 },
-            { id: 'thoracic_ext', region: '흉추', label: '흉추 신전 가동성 제한', score: 0, weight: 1.0 },
-            { id: 'lumbar_lordosis', region: '요추/골반', label: '전방경사·요추 과신전 보상', score: 1, weight: 1.25 },
-            { id: 'hip_flexor', region: '고관절', label: '장요근 단축·대퇴직근 긴장', score: 1, weight: 1.15 },
-            { id: 'glute_inhib', region: '고관절', label: '중둔근·대둔근 활성화 저하', score: 1, weight: 1.3 },
-            { id: 'ankle_df', region: '족관절', label: '발목 배굴 제한(스쿼트 힐리프트)', score: 0, weight: 1.2 }
-        ];
-
-        const KINETIC_CHAIN_RULES = [
-            {
-                id: 'lower_crossed',
-                name: '하부교차패턴(LCS) 보상',
-                triggerIds: ['lumbar_lordosis', 'hip_flexor', 'glute_inhib'],
-                finding: '골반 전방경사 및 요추 과부하가 동반되어 고관절 신전 시 허리 신전 보상이 나타납니다.',
-                priorityAction: '장요근 이완 → 복횡근/골반 후방경사 세팅 → 글루트 브릿지·힙힌지 재교육',
-                taping: {
-                    zone: '요추 기립근·천장관절 안정화',
-                    direction: '이완/보호 방향(기시→정지 저신장 15~25%)',
-                    cue: '갈비뼈를 닫고 배꼽을 살짝 당긴 상태에서 테이프가 당기는 느낌만 확인'
-                },
-                exercises: [
-                    '90/90 호흡 & 골반 후방경사 드릴',
-                    '반무릎 고관절 굴곡근 스트레칭',
-                    '밴드 글루트 브릿지(요추 중립 유지)'
-                ]
-            },
-            {
-                id: 'upper_crossed',
-                name: '상부교차패턴(UCS) 보상',
-                triggerIds: ['neck_lateral', 'scap_tilt', 'thoracic_ext'],
-                finding: '경추 하부 압박과 견갑 거상·전인 패턴으로 상부 승모근 과활성이 관찰됩니다.',
-                priorityAction: '흉추 신전 가동성 확보 → 소흉근 이완 → 하부 승모근·전거근 활성화',
-                taping: {
-                    zone: '견갑골 하각·흉추 기립근 지지',
-                    direction: '자세 교정 앵커(견갑 후인·하강 유도, 20~30% 텐션)',
-                    cue: '어깨를 귀에서 멀리 내리고 가슴 앞쪽이 넓어지는 방향으로 정렬'
-                },
-                exercises: [
-                    '폼롤러 흉추 신전 익스텐션',
-                    '월 슬라이드(견갑 하강 큐잉)',
-                    'Y-T-W 저부하 제어'
-                ]
-            },
-            {
-                id: 'ankle_squat_chain',
-                name: '족관절-무릎-고관절 연쇄 제한',
-                triggerIds: ['ankle_df', 'glute_inhib'],
-                finding: '발목 배굴 제한으로 체중심이 전족부로 쏠리며 무릎 외반 또는 조기 상체 숙임이 유발됩니다.',
-                priorityAction: '비복근/가자미근 이완 → 니투월(Knee-to-Wall) 가동성 확보 → 템포 고블릿 스쿼트',
-                taping: {
-                    zone: '거퇴관절 배굴 보조 및 아킬레스 보호',
-                    direction: '감압/지지 브릿지(발등→정강이 전방, 25% 텐션)',
-                    cue: '발뒤꿈치가 뜨지 않는 범위까지만 무릎을 발끝 방향으로 전진'
-                },
-                exercises: [
-                    '니투월 발목 배굴 모빌리티',
-                    '발가락 접지 싱글레그 밸런스',
-                    '박스 템포 스쿼트(3초 하강)'
-                ]
-            }
+            { id: 'neck_lateral', region: '경추/견갑', label: '경추 측방 정렬·상부승모 긴장', exercise: '친턱 당기기(Chin Tuck) + 상부승모 이완', taping: '견갑거근·상부승모 이완 방향(기시→정지) 테이핑' },
+            { id: 'scap_tilt', region: '경추/견갑', label: '견갑골 전방경사·하부승모 약화', exercise: 'Y-T-W 프론 레이즈 + 소흉근 도어웨이 스트레치', taping: '견갑골 후인 보조 크로스 테이핑' },
+            { id: 'thoracic_ext', region: '흉추/요추', label: '흉추 신전·회전 제한', exercise: '오픈북 로테이션 + 폼롤러 흉추 신전', taping: '흉추 기립근 정렬 지지 I-스트립' },
+            { id: 'lumbar_lordosis', region: '흉추/요추', label: '요추 과전만·코어 제어 저하', exercise: '데드버그 + 골반 후방경사 호흡', taping: '요추 분절 지지 X-패턴 테이핑' },
+            { id: 'hip_flexor', region: '고관절/족관절', label: '고관절 굴곡근 단축', exercise: '하프 니링 힙플렉서 스트레치', taping: '대퇴직근 전방 긴장 완화 스트립' },
+            { id: 'glute_inhib', region: '고관절/족관절', label: '중둔근 억제·스쿼트 무릎 내반', exercise: '클램쉘 + 미니밴드 측면 보행', taping: '중둔근 활성화(정지→기시) 테이핑' },
+            { id: 'ankle_df', region: '고관절/족관절', label: '족관절 배측굴곡 제한', exercise: '니투월(Knee-to-Wall) 모빌리티', taping: '비복근·아킬레스 부하 분산 Y-스트립' }
         ];
 
         const appState = {
             activeSubjectId: 'subj_1',
+            filterRegion: 'ALL',
+            searchQuery: '',
             subjects: [
                 {
                     id: 'subj_1',
@@ -367,319 +293,212 @@
                         glute_inhib: 2,
                         ankle_df: 1
                     },
-                    aiVerified: false,
+                    aiResult: '',
                     updatedAt: new Date().toISOString()
                 }
             ],
-            filterRegion: 'ALL',
-            searchQuery: '',
-            license: {
-                activated: false,
-                key: '',
-                activatedAt: null
-            },
-            demoStartAt: null
+            license: { activated: false, key: '', activatedAt: null },
+            trialStartedAt: null,
+            api: { provider: 'gemini', model: 'gemini-2.5-flash', key: '' }
         };
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            if (!container) return;
-
-            const styleMap = {
-                info: 'bg-slate-900 text-white border-slate-700',
-                success: 'bg-teal-900 text-teal-50 border-teal-700',
-                warning: 'bg-amber-950 text-amber-100 border-amber-700',
-                error: 'bg-rose-950 text-rose-100 border-rose-700'
-            };
-
-            const toast = document.createElement('div');
-            toast.className = `pointer-events-auto animate-fade-in px-4 py-2.5 rounded-lg border text-xs font-medium shadow-lg ${styleMap[type] || styleMap.info}`;
-            toast.textContent = message;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.25s ease';
-                setTimeout(() => toast.remove(), 260);
-            }, 2800);
-        }
-
-        function persistState() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify({
-                    activeSubjectId: appState.activeSubjectId,
-                    subjects: appState.subjects,
-                    filterRegion: appState.filterRegion
-                }));
-                localStorage.setItem(STORAGE_KEYS.LICENSE, JSON.stringify(appState.license));
-                if (appState.demoStartAt) {
-                    localStorage.setItem(STORAGE_KEYS.DEMO_START, String(appState.demoStartAt));
-                }
-            } catch (err) {
-                console.warn('[REHAB PRO] 상태 저장 실패:', err);
-            }
-        }
-
-        function hydrateState() {
-            try {
-                const rawDemo = localStorage.getItem(STORAGE_KEYS.DEMO_START);
-                if (rawDemo && !Number.isNaN(Number(rawDemo))) {
-                    appState.demoStartAt = Number(rawDemo);
-                } else {
-                    appState.demoStartAt = Date.now();
-                    localStorage.setItem(STORAGE_KEYS.DEMO_START, String(appState.demoStartAt));
-                }
-
-                const rawLicense = localStorage.getItem(STORAGE_KEYS.LICENSE);
-                if (rawLicense) {
-                    const parsedLic = JSON.parse(rawLicense);
-                    if (parsedLic && typeof parsedLic === 'object') {
-                        appState.license = { ...appState.license, ...parsedLic };
-                    }
-                }
-
-                const rawState = localStorage.getItem(STORAGE_KEYS.STATE);
-                if (rawState) {
-                    const parsed = JSON.parse(rawState);
-                    if (Array.isArray(parsed.subjects) && parsed.subjects.length > 0) {
-                        appState.subjects = parsed.subjects;
-                        appState.activeSubjectId = parsed.activeSubjectId || parsed.subjects[0].id;
-                        appState.filterRegion = parsed.filterRegion || 'ALL';
-                    }
-                }
-            } catch (err) {
-                console.warn('[REHAB PRO] 상태 복원 실패, 기본값 사용:', err);
-            }
-        }
-
-        function getAccessStatus() {
-            if (appState.license.activated && appState.license.key) {
-                return { allowed: true, mode: 'LICENSED', remainingMs: Infinity };
-            }
-            const start = appState.demoStartAt || Date.now();
-            const elapsed = Date.now() - start;
-            const remainingMs = Math.max(0, DEMO_DURATION_MS - elapsed);
-            return {
-                allowed: remainingMs > 0,
-                mode: remainingMs > 0 ? 'DEMO' : 'EXPIRED',
-                remainingMs
-            };
-        }
-
-        function formatRemainingDemo(ms) {
-            const totalHours = Math.ceil(ms / (1000 * 60 * 60));
-            if (totalHours <= 0) return '만료됨';
-            const days = Math.floor(totalHours / 24);
-            const hours = totalHours % 24;
-            return days > 0 ? `${days}일 ${hours}시간 남음` : `${hours}시간 남음`;
-        }
-
-        function verifyLicenseKeyFormat(keyInput) {
-            const normalized = String(keyInput || '').trim().toUpperCase();
-            const matchedPrefix = VALID_LICENSE_PREFIXES.some(p => normalized.startsWith(p));
-            return matchedPrefix && normalized.length >= 9 ? normalized : null;
-        }
-
-        function activateLicenseKey(keyInput) {
-            const normalized = verifyLicenseKeyFormat(keyInput);
-            if (!normalized) {
-                showToast('라이선스 형식을 확인해 주세요. (예: RP75-XXXX-XXXX)', 'error');
-                return false;
-            }
-            appState.license = {
-                activated: true,
-                key: normalized,
-                activatedAt: new Date().toISOString()
-            };
-            persistState();
-            syncAccessBadges();
-            showToast(`정품 라이선스가 인증되었습니다 (${normalized}).`, 'success');
-            return true;
-        }
-
-        function syncAccessBadges() {
-            const status = getAccessStatus();
-            const chip = document.getElementById('landingDemoChip');
-            if (!chip) return;
-
-            if (status.mode === 'LICENSED') {
-                chip.textContent = '정품 인증됨';
-                chip.className = 'text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200';
-            } else if (status.mode === 'DEMO') {
-                chip.textContent = `2일 무료체험 · ${formatRemainingDemo(status.remainingMs)}`;
-                chip.className = 'text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200';
-            } else {
-                chip.textContent = '체험 만료';
-                chip.className = 'text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200';
-            }
-        }
-
-        function dismissSplashScreen() {
-            const splash = document.getElementById('splashScreen');
-            if (!splash) return;
-            splash.classList.add('splash-hidden');
-            try {
-                sessionStorage.setItem(STORAGE_KEYS.SPLASH_SEEN, '1');
-            } catch (_) {}
-        }
-
-        function openLicenseModal() {
-            const modal = document.getElementById('licenseModal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                return;
-            }
-            const key = prompt('REHAB PRO 정품 라이선스 키를 입력하세요 (예: RP75-DEMO-2026):');
-            if (key !== null) {
-                activateLicenseKey(key);
-            }
-        }
-
-        function enterWorkspace() {
-            const access = getAccessStatus();
-            if (!access.allowed) {
-                const limitModal = document.getElementById('demoLimitModal');
-                if (limitModal) {
-                    limitModal.classList.remove('hidden');
-                } else {
-                    showToast('2일 무료체험이 만료되었습니다. 정품 인증을 진행해 주세요.', 'warning');
-                    openLicenseModal();
-                }
-                return;
-            }
-
-            const landing = document.getElementById('landingPage');
-            const workspace = document.getElementById('workspacePage');
-            if (landing) landing.classList.add('hidden');
-            if (workspace) workspace.classList.remove('hidden');
-
-            if (typeof renderAll === 'function') {
-                renderAll();
-            } else {
-                renderSubjectList();
-                renderAssessmentItems();
-                runBiomechanicalAnalysis();
-            }
-        }
-
-        function getActiveSubject() {
-            return appState.subjects.find(s => s.id === appState.activeSubjectId) || appState.subjects[0];
-        }
-
-        function addSubject(name = '', goal = '') {
-            const index = appState.subjects.length + 1;
-            const newSubject = {
-                id: `subj_${Date.now()}`,
-                name: name.trim() || `대상자 ${String.fromCharCode(64 + index)}`,
-                age: 35,
-                goal: goal.trim() || '움직임 균형 및 통증 유발 부하 감소',
-                notes: '',
-                scores: Object.fromEntries(DEFAULT_ASSESSMENT_ITEMS.map(item => [item.id, 0])),
-                aiVerified: false,
-                updatedAt: new Date().toISOString()
-            };
-            appState.subjects.push(newSubject);
-            appState.activeSubjectId = newSubject.id;
-            persistState();
-            renderSubjectList();
-            renderAssessmentItems();
-            runBiomechanicalAnalysis();
-            showToast(`${newSubject.name} 평가 프로필이 추가되었습니다.`, 'success');
-        }
-
-        function selectSubject(subjectId) {
-            appState.activeSubjectId = subjectId;
-            persistState();
-            renderSubjectList();
-            renderAssessmentItems();
-            runBiomechanicalAnalysis();
-        }
-
-        function setAssessmentScore(itemId, score) {
-            const subject = getActiveSubject();
-            if (!subject) return;
-            const clamped = Math.max(0, Math.min(2, Number(score)));
-            subject.scores[itemId] = clamped;
-            subject.aiVerified = false;
-            subject.updatedAt = new Date().toISOString();
-            persistState();
-            renderAssessmentItems();
-            runBiomechanicalAnalysis();
-        }
-
-        function computeWeightedDeficits(subject) {
-            return DEFAULT_ASSESSMENT_ITEMS.map(item => {
-                const rawScore = Number(subject.scores?.[item.id] ?? 0);
-                const severity = Number((rawScore * item.weight).toFixed(2));
-                return { ...item, rawScore, severity };
-            }).sort((a, b) => b.severity - a.severity);
-        }
-
-        function matchKineticChains(deficits) {
-            const activeIds = new Set(deficits.filter(d => d.rawScore >= 1).map(d => d.id));
-            const matched = KINETIC_CHAIN_RULES.map(rule => {
-                const hitCount = rule.triggerIds.filter(id => activeIds.has(id)).length;
-                const ratio = hitCount / rule.triggerIds.length;
-                return { ...rule, hitCount, ratio };
-            }).filter(r => r.hitCount >= 2).sort((a, b) => b.ratio - a.ratio);
-
-            if (matched.length === 0) {
-                return [{
-                    id: 'baseline_stability',
-                    name: '기초 정렬 유지 단계',
-                    hitCount: 0,
-                    ratio: 0,
-                    finding: '뚜렷한 보상 패턴이 적고 전반적인 정렬 균형이 비교적 안정적입니다.',
-                    priorityAction: '호흡-코어 협응 유지 및 단측성 제어 훈련 점진적 증량',
-                    taping: {
-                        zone: '기능적 감각 피드백(선택 적용)',
-                        direction: '무텐션~경미한 텐션(10~15%)',
-                        cue: '통증이나 당김이 없을 때에는 테이핑 없이 동작 인지 위주로 진행'
-                    },
-                    exercises: ['데드버그 호흡 제어', '싱글레그 RDL 체중 이동']
-                }];
-            }
-            return matched;
-        }
 
         function escapeHtml(str) {
             return String(str ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const colorMap = {
+                success: 'bg-emerald-700 text-white',
+                warning: 'bg-amber-600 text-white',
+                error: 'bg-rose-700 text-white',
+                info: 'bg-slate-900 text-white'
+            };
+            const el = document.createElement('div');
+            el.className = `px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg ${colorMap[type] || colorMap.info}`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 2800);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        }
+
+        function loadPersistedState() {
+            try {
+                const rawState = localStorage.getItem(STORAGE_KEYS.STATE);
+                if (rawState) {
+                    const parsed = JSON.parse(rawState);
+                    if (Array.isArray(parsed.subjects) && parsed.subjects.length) {
+                        appState.subjects = parsed.subjects;
+                        appState.activeSubjectId = parsed.activeSubjectId || parsed.subjects[0].id;
+                        appState.filterRegion = parsed.filterRegion || 'ALL';
+                    }
+                    appState.trialStartedAt = parsed.trialStartedAt || Date.now();
+                } else {
+                    appState.trialStartedAt = Date.now();
+                }
+
+                const rawLic = localStorage.getItem(STORAGE_KEYS.LICENSE);
+                if (rawLic) {
+                    appState.license = { ...appState.license, ...JSON.parse(rawLic) };
+                }
+
+                const rawApi = localStorage.getItem(STORAGE_KEYS.API);
+                if (rawApi) {
+                    appState.api = { ...appState.api, ...JSON.parse(rawApi) };
+                }
+            } catch (_) {}
+        }
+
+        function persistState() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify({
+                    activeSubjectId: appState.activeSubjectId,
+                    filterRegion: appState.filterRegion,
+                    subjects: appState.subjects,
+                    trialStartedAt: appState.trialStartedAt
+                }));
+                localStorage.setItem(STORAGE_KEYS.LICENSE, JSON.stringify(appState.license));
+                localStorage.setItem(STORAGE_KEYS.API, JSON.stringify(appState.api));
+            } catch (_) {}
+        }
+
+        function getAccessStatus() {
+            if (appState.license.activated) {
+                return { allowed: true, label: '정품 인증됨' };
+            }
+            const elapsedMs = Date.now() - Number(appState.trialStartedAt || Date.now());
+            const twoDaysMs = 2 * 24 * 60 * 60 * 1000;
+            if (elapsedMs <= twoDaysMs) {
+                return { allowed: true, label: '2일 무료체험' };
+            }
+            return { allowed: false, label: '체험 만료' };
+        }
+
+        function syncAccessBadges() {
+            const access = getAccessStatus();
+            const landingChip = document.getElementById('landingDemoChip');
+            const wsBadge = document.getElementById('workspaceAccessBadge');
+            const apiChip = document.getElementById('apiStatusChip');
+            if (landingChip) landingChip.textContent = access.label;
+            if (wsBadge) wsBadge.textContent = access.label;
+            if (apiChip) {
+                const configured = Boolean(appState.api.key && appState.api.key.trim());
+                apiChip.textContent = configured ? `API: ${appState.api.model}` : 'API 미설정';
+                apiChip.className = configured
+                    ? 'text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200';
+            }
+        }
+
+        function enterWorkspace() {
+            const access = getAccessStatus();
+            syncAccessBadges();
+            if (!access.allowed) {
+                openModal('demoLimitModal');
+                return;
+            }
+            document.getElementById('landingPage')?.classList.add('hidden');
+            document.getElementById('workspacePage')?.classList.remove('hidden');
+            renderAll();
+        }
+
+        function backToLanding() {
+            document.getElementById('workspacePage')?.classList.add('hidden');
+            document.getElementById('landingPage')?.classList.remove('hidden');
+            syncAccessBadges();
+        }
+
+        function getActiveSubject() {
+            return appState.subjects.find(s => s.id === appState.activeSubjectId) || appState.subjects[0] || null;
+        }
+
+        function selectSubject(id) {
+            appState.activeSubjectId = id;
+            persistState();
+            renderAll();
+        }
+
+        function addSubject() {
+            const idx = appState.subjects.length + 1;
+            const newId = `subj_${Date.now()}`;
+            appState.subjects.push({
+                id: newId,
+                name: `대상자 ${idx}`,
+                age: 30,
+                goal: '전반적 정렬 및 움직임 가동성 개선',
+                notes: '',
+                scores: {
+                    neck_lateral: 0,
+                    scap_tilt: 0,
+                    thoracic_ext: 0,
+                    lumbar_lordosis: 0,
+                    hip_flexor: 0,
+                    glute_inhib: 0,
+                    ankle_df: 0
+                },
+                aiResult: '',
+                updatedAt: new Date().toISOString()
+            });
+            appState.activeSubjectId = newId;
+            persistState();
+            renderAll();
+            showToast('새 대상자가 추가되었습니다.', 'success');
+        }
+
+        function setAssessmentScore(itemId, value) {
+            const subject = getActiveSubject();
+            if (!subject) return;
+            subject.scores = subject.scores || {};
+            subject.scores[itemId] = Number(value);
+            subject.updatedAt = new Date().toISOString();
+            persistState();
+            renderAssessmentItems();
+            runBiomechanicalAnalysis();
+        }
+
+        function setRegionFilter(region) {
+            appState.filterRegion = region || 'ALL';
+            persistState();
+            renderAssessmentItems();
+        }
+
+        function filterAssessmentsByQuery(query) {
+            appState.searchQuery = String(query || '').trim().toLowerCase();
+            renderAssessmentItems();
         }
 
         function renderSubjectList() {
             const container = document.getElementById('subjectListContainer');
             if (!container) return;
-
-            const cards = appState.subjects.map(subj => {
-                const isActive = subj.id === appState.activeSubjectId;
-                const totalScore = Object.values(subj.scores || {}).reduce((acc, v) => acc + Number(v || 0), 0);
+            container.innerHTML = appState.subjects.map(subj => {
+                const active = subj.id === appState.activeSubjectId;
+                const total = Object.values(subj.scores || {}).reduce((a, b) => a + Number(b || 0), 0);
                 return `
                     <button type="button" onclick="selectSubject('${escapeHtml(subj.id)}')"
-                        class="w-full text-left p-3 rounded-xl border transition ${isActive
-                            ? 'bg-[#0F2942] text-white border-[#0F2942] shadow-sm'
-                            : 'bg-white text-slate-800 border-slate-200 hover:border-slate-300'}">
+                        class="w-full text-left p-3 rounded-xl border transition cursor-pointer ${active ? 'bg-[#0F2942] text-white border-[#0F2942]' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'}">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-semibold text-sm truncate">${escapeHtml(subj.name)}</span>
-                            <span class="text-[11px] font-mono-num px-2 py-0.5 rounded ${isActive ? 'bg-white/15 text-teal-200' : 'bg-slate-100 text-slate-600'}">부하 ${totalScore}</span>
+                            <span class="text-xs font-bold truncate">${escapeHtml(subj.name)}</span>
+                            <span class="text-[11px] font-mono-num ${active ? 'text-teal-200' : 'text-slate-500'}">${total}점</span>
                         </div>
-                        <p class="mt-1 text-xs truncate ${isActive ? 'text-slate-300' : 'text-slate-500'}">${escapeHtml(subj.goal || '평가 목표 미입력')}</p>
+                        <div class="text-[11px] truncate mt-0.5 ${active ? 'text-slate-300' : 'text-slate-500'}">${escapeHtml(subj.goal || '')}</div>
                     </button>
                 `;
             }).join('');
-
-            container.innerHTML = `
-                <div class="clinical-card rounded-2xl p-4 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-sm font-bold text-slate-900">대상자 프로필</h2>
-                        <button type="button" onclick="addSubject()" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-teal-600 text-white hover:bg-teal-700 cursor-pointer">+ 추가</button>
-                    </div>
-                    <div class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar">${cards}</div>
-                </div>
-            `;
         }
 
         function renderAssessmentItems() {
@@ -687,54 +506,43 @@
             const subject = getActiveSubject();
             if (!container || !subject) return;
 
-            const regions = ['ALL', ...new Set(DEFAULT_ASSESSMENT_ITEMS.map(i => i.region))];
-            const filterButtons = regions.map(reg => {
-                const active = appState.filterRegion === reg;
-                return `
-                    <button type="button" onclick="appState.filterRegion='${reg}'; renderAssessmentItems();"
-                        class="px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
-                        ${reg === 'ALL' ? '전체 부위' : escapeHtml(reg)}
-                    </button>
-                `;
-            }).join('');
-
-            const filtered = DEFAULT_ASSESSMENT_ITEMS.filter(item =>
-                appState.filterRegion === 'ALL' || item.region === appState.filterRegion
-            );
-
-            const rows = filtered.map(item => {
-                const current = Number(subject.scores?.[item.id] ?? 0);
-                return `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl clinical-subpanel">
-                        <div>
-                            <span class="text-[11px] font-mono-num text-teal-700 font-semibold">${escapeHtml(item.region)}</span>
-                            <div class="text-sm font-semibold text-slate-800">${escapeHtml(item.label)}</div>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            ${[0, 1, 2].map(val => {
-                                const labelMap = ['정상(0)', '경미(1)', '보상심함(2)'];
-                                const active = current === val;
-                                return `
-                                    <button type="button" onclick="setAssessmentScore('${item.id}', ${val})"
-                                        class="px-2.5 py-1.5 rounded-lg text-xs font-mono-num font-semibold border cursor-pointer ${active
-                                            ? (val === 2 ? 'bg-rose-600 text-white border-rose-600' : val === 1 ? 'bg-amber-500 text-white border-amber-500' : 'bg-emerald-600 text-white border-emerald-600')
-                                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">
-                                        ${labelMap[val]}
-                                    </button>
-                                `;
-                            }).join('')}
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            const filtered = DEFAULT_ASSESSMENT_ITEMS.filter(item => {
+                const regionOk = appState.filterRegion === 'ALL' || item.region === appState.filterRegion;
+                const queryOk = !appState.searchQuery ||
+                    item.label.toLowerCase().includes(appState.searchQuery) ||
+                    item.region.toLowerCase().includes(appState.searchQuery);
+                return regionOk && queryOk;
+            });
 
             container.innerHTML = `
                 <div class="clinical-card rounded-2xl p-4 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h2 class="text-sm font-bold text-slate-900">기능적 정렬·보상 평가</h2>
-                        <div class="flex flex-wrap gap-1.5">${filterButtons}</div>
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-slate-900">평가 항목 (${filtered.length})</h2>
+                        <span class="text-[11px] text-slate-500">${escapeHtml(subject.name)}</span>
                     </div>
-                    <div class="space-y-2">${rows}</div>
+                    <div class="space-y-2">
+                        ${filtered.map(item => {
+                            const current = Number(subject.scores?.[item.id] ?? 0);
+                            return `
+                                <div class="p-3 rounded-xl clinical-subpanel flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] font-mono-num text-teal-700 font-semibold">${escapeHtml(item.region)}</span>
+                                        <div class="text-sm font-semibold text-slate-800">${escapeHtml(item.label)}</div>
+                                    </div>
+                                    <div class="flex items-center gap-1 shrink-0">
+                                        ${[0, 1, 2].map(val => {
+                                            const labels = ['0', '1', '2'];
+                                            const active = current === val;
+                                            const cls = active
+                                                ? (val === 2 ? 'bg-rose-600 text-white border-rose-600' : val === 1 ? 'bg-amber-500 text-white border-amber-500' : 'bg-emerald-600 text-white border-emerald-600')
+                                                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100';
+                                            return `<button type="button" onclick="setAssessmentScore('${item.id}', ${val})" class="px-2.5 py-1 rounded-lg text-xs font-mono-num font-semibold border cursor-pointer ${cls}">${labels[val]}</button>`;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('') || '<div class="text-xs text-slate-500 py-6 text-center">조건에 맞는 항목이 없습니다.</div>'}
+                    </div>
                 </div>
             `;
         }
@@ -743,21 +551,26 @@
             const subject = getActiveSubject();
             if (!subject) return;
 
-            const deficits = computeWeightedDeficits(subject);
-            const chains = matchKineticChains(deficits);
-            const primaryChain = chains[0];
+            const ranked = DEFAULT_ASSESSMENT_ITEMS
+                .map(item => ({ ...item, score: Number(subject.scores?.[item.id] ?? 0) }))
+                .sort((a, b) => b.score - a.score);
+
+            const total = ranked.reduce((sum, x) => sum + x.score, 0);
+            const highRisk = ranked.filter(x => x.score >= 2);
+            const top3 = ranked.filter(x => x.score > 0).slice(0, 3);
 
             const findingsBox = document.getElementById('biomechanicalFindingsBox');
             if (findingsBox) {
                 findingsBox.innerHTML = `
-                    <div class="clinical-card rounded-2xl p-4 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <h3 class="text-sm font-bold text-slate-900">생체역학 소견 요약</h3>
-                            <span class="text-xs font-mono-num text-teal-700 font-semibold">${escapeHtml(primaryChain.name)}</span>
+                    <h3 class="text-sm font-bold text-slate-900 mb-2">생체역학 요약</h3>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="p-3 rounded-xl clinical-subpanel">
+                            <div class="text-slate-500">총 보상 점수</div>
+                            <div class="text-lg font-extrabold font-mono-num text-slate-900">${total} / 14</div>
                         </div>
-                        <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(primaryChain.finding)}</p>
-                        <div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
-                            <strong class="text-slate-900">우선 중재 순서:</strong> ${escapeHtml(primaryChain.priorityAction)}
+                        <div class="p-3 rounded-xl clinical-subpanel">
+                            <div class="text-slate-500">심각(2점) 항목</div>
+                            <div class="text-lg font-extrabold font-mono-num text-rose-600">${highRisk.length}개</div>
                         </div>
                     </div>
                 `;
@@ -765,227 +578,207 @@
 
             const priorityBox = document.getElementById('priorityDeficitsBox');
             if (priorityBox) {
-                const top3 = deficits.slice(0, 3);
                 priorityBox.innerHTML = `
-                    <div class="clinical-card rounded-2xl p-4 space-y-2.5">
-                        <h3 class="text-sm font-bold text-slate-900">우선순위 결손 TOP 3</h3>
-                        ${top3.map((d, idx) => `
-                            <div class="flex items-center justify-between p-2.5 rounded-xl clinical-subpanel">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="step-badge bg-[#0F2942] text-white">${idx + 1}</span>
-                                    <div>
-                                        <div class="text-sm font-semibold text-slate-800">${escapeHtml(d.label)}</div>
-                                        <div class="text-[11px] text-slate-500">${escapeHtml(d.region)} · 가중치 ${d.weight}</div>
-                                    </div>
-                                </div>
-                                <span class="text-xs font-mono-num font-bold text-slate-900">${d.severity.toFixed(2)}</span>
-                            </div>
-                        `).join('')}
-                    </div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-2">우선순위 결손</h3>
+                    ${top3.length ? `<ul class="space-y-1.5 text-xs text-slate-700">${top3.map(x => `<li class="flex justify-between"><span>${escapeHtml(x.label)}</span><span class="font-mono-num font-bold">${x.score}점</span></li>`).join('')}</ul>` : '<div class="text-xs text-slate-500">특이 결손 없음</div>'}
                 `;
             }
 
             const protocolBox = document.getElementById('correctiveProtocolBox');
             if (protocolBox) {
-                const guideEntries = Object.entries(typeof PRESCRIPTION_GUIDES === 'object' && PRESCRIPTION_GUIDES ? PRESCRIPTION_GUIDES : {});
-                const extraGuides = guideEntries.map(([title, info]) => `
-                    <div class="p-2.5 rounded-xl border border-teal-200 bg-teal-50/50 text-xs space-y-1">
-                        <div class="font-bold text-teal-950">${escapeHtml(title)}</div>
-                        <div class="text-slate-700">${escapeHtml(info.howTo || '')} · <span class="font-medium">${escapeHtml(info.cue || '')}</span></div>
-                        ${info.videoUrl ? `<a href="${escapeHtml(info.videoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block text-teal-700 underline font-medium">참고 영상 보기</a>` : ''}
-                    </div>
-                `).join('');
-
                 protocolBox.innerHTML = `
-                    <div class="clinical-card rounded-2xl p-4 space-y-2.5">
-                        <h3 class="text-sm font-bold text-slate-900">교정운동 프로토콜</h3>
-                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
-                            ${primaryChain.exercises.map(ex => `<li>${escapeHtml(ex)}</li>`).join('')}
-                        </ul>
-                        ${extraGuides}
-                    </div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-2">교정운동·스트레칭</h3>
+                    ${top3.length ? `<ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">${top3.map(x => `<li>${escapeHtml(x.exercise)}</li>`).join('')}</ul>` : '<div class="text-xs text-slate-500">기본 정렬 유지</div>'}
                 `;
             }
 
             const tapingBox = document.getElementById('tapingGuideBox');
             if (tapingBox) {
                 tapingBox.innerHTML = `
-                    <div class="clinical-card rounded-2xl p-4 space-y-2">
-                        <h3 class="text-sm font-bold text-slate-900">키네시오 테이핑 가이드</h3>
-                        <div class="text-xs space-y-1.5 text-slate-700">
-                            <div><strong class="text-slate-900">적용 부위:</strong> ${escapeHtml(primaryChain.taping.zone)}</div>
-                            <div><strong class="text-slate-900">앵커/텐션 방향:</strong> ${escapeHtml(primaryChain.taping.direction)}</div>
-                            <div><strong class="text-slate-900">현장 큐잉:</strong> ${escapeHtml(primaryChain.taping.cue)}</div>
-                        </div>
-                    </div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-2">테이핑 가이드</h3>
+                    ${top3.length ? `<ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">${top3.map(x => `<li>${escapeHtml(x.taping)}</li>`).join('')}</ul>` : '<div class="text-xs text-slate-500">테이핑 불필요</div>'}
                 `;
             }
 
             const matrixBox = document.getElementById('kineticChainMatrixBox');
             if (matrixBox) {
                 matrixBox.innerHTML = `
-                    <div class="clinical-card rounded-2xl p-4 space-y-2">
-                        <h3 class="text-sm font-bold text-slate-900">운동사슬 매칭 매트릭스</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            ${chains.map(c => `
-                                <div class="p-3 rounded-xl clinical-subpanel">
-                                    <div class="text-xs font-bold text-slate-900">${escapeHtml(c.name)}</div>
-                                    <div class="mt-1 text-[11px] font-mono-num text-teal-700">일치 ${c.hitCount}/${c.triggerIds.length} (${Math.round(c.ratio * 100)}%)</div>
-                                </div>
-                            `).join('')}
-                        </div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-2">운동사슬 매트릭스</h3>
+                    <div class="text-xs text-slate-600 leading-relaxed">
+                        발목/고관절 가동성·안정성 균형이 요추 및 경추 부하를 결정합니다. 우선순위 상위 항목부터 2~3주 단위로 재평가하세요.
                     </div>
                 `;
             }
 
-            renderAiVerificationPanel(subject, primaryChain);
+            const aiContainer = document.getElementById('aiVerifiedResultContainer');
+            if (aiContainer) {
+                aiContainer.textContent = subject.aiResult || '';
+            }
         }
 
-        function renderAiVerificationPanel(subject, primaryChain) {
+        function openApiModal() {
+            document.getElementById('apiModelInput').value = appState.api.model || 'gemini-2.5-flash';
+            document.getElementById('apiKeyInput').value = appState.api.key || '';
+            openModal('apiModal');
+        }
+
+        function saveApiConfig() {
+            const model = (document.getElementById('apiModelInput')?.value || 'gemini-2.5-flash').trim();
+            const key = (document.getElementById('apiKeyInput')?.value || '').trim();
+            appState.api = { provider: 'gemini', model, key };
+            persistState();
+            syncAccessBadges();
+            closeModal('apiModal');
+            showToast('API 설정이 저장되었습니다.', 'success');
+        }
+
+        function clearApiConfig() {
+            appState.api = { provider: 'gemini', model: 'gemini-2.5-flash', key: '' };
+            persistState();
+            syncAccessBadges();
+            closeModal('apiModal');
+            showToast('API 설정이 삭제되었습니다.', 'info');
+        }
+
+        async function runAiClinicalVerification() {
             const statusEl = document.getElementById('aiVerificationStatus');
             const resultEl = document.getElementById('aiVerifiedResultContainer');
-            if (statusEl) {
-                statusEl.innerHTML = subject.aiVerified
-                    ? '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-800">임상 검증 완료</span>'
-                    : '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">검증 대기 중</span>';
-            }
-            if (resultEl) {
-                resultEl.innerHTML = `
-                    <div class="clinical-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="text-xs text-slate-700">
-                            <div class="font-bold text-slate-900 text-sm">${escapeHtml(subject.name)} 리포트 점검</div>
-                            <div class="mt-0.5">주 패턴: ${escapeHtml(primaryChain.name)} · 최종 갱신: ${new Date(subject.updatedAt).toLocaleString('ko-KR')}</div>
-                        </div>
-                        <button type="button" onclick="markSubjectAiVerified()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0F2942] text-white hover:bg-slate-800 cursor-pointer">
-                            검증 완료 처리
-                        </button>
-                    </div>
-                `;
-            }
-        }
-
-        function markSubjectAiVerified() {
             const subject = getActiveSubject();
             if (!subject) return;
-            subject.aiVerified = true;
-            subject.updatedAt = new Date().toISOString();
+
+            if (!appState.api.key) {
+                showToast('먼저 API 설정에서 Gemini API 키를 입력하세요.', 'warning');
+                openApiModal();
+                return;
+            }
+
+            if (statusEl) statusEl.textContent = 'API 호출 중...';
+
+            const summaryText = DEFAULT_ASSESSMENT_ITEMS
+                .map(item => `${item.label}: ${subject.scores?.[item.id] ?? 0}점`)
+                .join(', ');
+
+            const prompt = [
+                '너는 임상 운동역학 코치다. 아래 대상자 평가 결과를 바탕으로 짧은 한국어 검증 소견을 작성하라.',
+                `대상자: ${subject.name} (${subject.age}세), 목표: ${subject.goal}`,
+                `평가 점수: ${summaryText}`,
+                '출력 형식: 1) 핵심 주의사항 2) 세션 진행 순서 3) 금기/주의 신호 (각 1~2줄)'
+            ].join('\n');
+
+            try {
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(appState.api.model || 'gemini-2.5-flash')}:generateContent?key=${encodeURIComponent(appState.api.key)}`;
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data?.error?.message || `HTTP ${res.status}`);
+                }
+                const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim() || '응답 텍스트가 비어 있습니다.';
+                subject.aiResult = text;
+                persistState();
+                if (resultEl) resultEl.textContent = text;
+                if (statusEl) statusEl.textContent = `완료 (${new Date().toLocaleTimeString()})`;
+                showToast('AI 검증이 완료되었습니다.', 'success');
+            } catch (err) {
+                if (statusEl) statusEl.textContent = `오류: ${err.message}`;
+                showToast(`API 호출 실패: ${err.message}`, 'error');
+            }
+        }
+
+        function activateLicenseKey() {
+            const key = (document.getElementById('licenseKeyInput')?.value || '').trim();
+            if (!key) {
+                showToast('라이선스 키를 입력하세요.', 'warning');
+                return;
+            }
+            appState.license = { activated: true, key, activatedAt: new Date().toISOString() };
             persistState();
-            renderAiVerificationPanel(subject, matchKineticChains(computeWeightedDeficits(subject))[0]);
-            showToast(`${subject.name} 리포트가 검증 완료로 표시되었습니다.`, 'success');
-        }
-
-        hydrateState();
-        syncAccessBadges();
-        if (typeof lucide !== 'undefined' && lucide.createIcons) {
-            lucide.createIcons();
-        }
-        function renderAll() {
-            const access = getAccessStatus();
             syncAccessBadges();
-            if (!access.allowed) {
-                const limitModal = document.getElementById('demoLimitModal');
-                if (limitModal) limitModal.classList.remove('hidden');
-                return;
-            }
-            renderSubjectList();
-            renderAssessmentItems();
-            runBiomechanicalAnalysis();
-            if (typeof lucide !== 'undefined' && lucide.createIcons) {
-                lucide.createIcons();
-            }
+            closeModal('licenseModal');
+            closeModal('demoLimitModal');
+            showToast('정품 라이선스가 인증되었습니다.', 'success');
         }
 
-        function backToLanding() {
-            const landing = document.getElementById('landingPage');
-            const workspace = document.getElementById('workspacePage');
-            if (workspace) workspace.classList.add('hidden');
-            if (landing) landing.classList.remove('hidden');
-            syncAccessBadges();
-        }
-
-        function printClinicalReport() {
-            const subject = getActiveSubject();
-            if (!subject) {
-                showToast('출력할 대상자 데이터가 없습니다.', 'warning');
-                return;
+        function openBackupModal() {
+            const area = document.getElementById('backupJsonTextarea');
+            if (area) {
+                area.value = JSON.stringify({
+                    app: 'REHAB_PRO',
+                    version: '7.6',
+                    state: {
+                        activeSubjectId: appState.activeSubjectId,
+                        subjects: appState.subjects,
+                        filterRegion: appState.filterRegion
+                    }
+                }, null, 2);
             }
-            renderAll();
-            window.print();
+            openModal('backupModal');
         }
 
         function exportStateBackup() {
             const payload = {
                 app: 'REHAB_PRO',
-                version: '7.5',
+                version: '7.6',
                 exportedAt: new Date().toISOString(),
                 state: {
                     activeSubjectId: appState.activeSubjectId,
                     subjects: appState.subjects,
                     filterRegion: appState.filterRegion
-                },
-                license: {
-                    activated: appState.license.activated,
-                    activatedAt: appState.license.activatedAt
                 }
             };
-            const jsonText = JSON.stringify(payload, null, 2);
-            const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            const stamp = new Date().toISOString().slice(0, 10);
             a.href = url;
-            a.download = `rehabpro-v75-backup-${stamp}.json`;
+            a.download = `rehabpro-v76-backup-${new Date().toISOString().slice(0, 10)}.json`;
             document.body.appendChild(a);
             a.click();
             a.remove();
             URL.revokeObjectURL(url);
-            showToast('백업 JSON 파일이 다운로드되었습니다.', 'success');
+            showToast('백업 파일이 다운로드되었습니다.', 'success');
+        }
+
+        function handleBackupFileInput(input) {
+            const file = input?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => importStateBackupFromText(String(reader.result || ''));
+            reader.readAsText(file, 'utf-8');
         }
 
         function importStateBackupFromText(jsonText) {
             try {
                 const parsed = JSON.parse(String(jsonText || ''));
                 const subjects = parsed?.state?.subjects ?? parsed?.subjects;
-                if (!Array.isArray(subjects) || subjects.length === 0) {
-                    showToast('유효한 대상자 데이터가 포함된 백업이 아닙니다.', 'error');
+                if (!Array.isArray(subjects) || !subjects.length) {
+                    showToast('유효한 백업 데이터가 아닙니다.', 'error');
                     return false;
                 }
                 appState.subjects = subjects;
                 appState.activeSubjectId = parsed?.state?.activeSubjectId || subjects[0].id;
                 appState.filterRegion = parsed?.state?.filterRegion || 'ALL';
-                if (parsed?.license?.activated) {
-                    appState.license.activated = true;
-                    appState.license.activatedAt = parsed.license.activatedAt || new Date().toISOString();
-                }
                 persistState();
+                closeModal('backupModal');
                 renderAll();
-                showToast('백업 데이터가 복원되었습니다.', 'success');
+                showToast('백업이 복원되었습니다.', 'success');
                 return true;
-            } catch (err) {
-                console.warn('[REHAB PRO] 백업 복원 실패:', err);
+            } catch (_) {
                 showToast('JSON 형식을 읽을 수 없습니다.', 'error');
                 return false;
             }
         }
 
-        function openBackupModal() {
-            const modal = document.getElementById('backupModal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                return;
-            }
-            exportStateBackup();
+        function openResetConfirmModal() {
+            openModal('resetConfirmModal');
         }
 
-        function openResetConfirmModal() {
-            const modal = document.getElementById('resetConfirmModal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                return;
-            }
-            if (confirm('저장된 대상자 평가 및 로컬 상태를 초기화할까요? (라이선스 키는 유지됩니다)')) {
-                resetWorkspaceState(false);
-            }
+        function openHelpModal() {
+            openModal('helpModal');
         }
 
         function resetWorkspaceState(includeLicense = false) {
@@ -997,125 +790,54 @@
                 }
             } catch (_) {}
 
-            appState.subjects = [
-                {
-                    id: 'subj_1',
-                    name: '대상자 A (기본 케이스)',
-                    age: 34,
-                    goal: '허리·어깨 긴장 완화 및 스쿼트 정렬 개선',
-                    notes: '장시간 앉은 자세, 좌측 골반 뻐근함 호소',
-                    scores: {
-                        neck_lateral: 2,
-                        scap_tilt: 2,
-                        thoracic_ext: 1,
-                        lumbar_lordosis: 2,
-                        hip_flexor: 2,
-                        glute_inhib: 2,
-                        ankle_df: 1
-                    },
-                    aiVerified: false,
-                    updatedAt: new Date().toISOString()
-                }
-            ];
+            appState.subjects = [{
+                id: 'subj_1',
+                name: '대상자 A (기본 케이스)',
+                age: 34,
+                goal: '허리·어깨 긴장 완화 및 스쿼트 정렬 개선',
+                notes: '장시간 앉은 자세, 좌측 골반 뻐근함 호소',
+                scores: { neck_lateral: 2, scap_tilt: 2, thoracic_ext: 1, lumbar_lordosis: 2, hip_flexor: 2, glute_inhib: 2, ankle_df: 1 },
+                aiResult: '',
+                updatedAt: new Date().toISOString()
+            }];
             appState.activeSubjectId = 'subj_1';
             appState.filterRegion = 'ALL';
             persistState();
-
-            ['resetConfirmModal', 'backupModal', 'licenseModal', 'helpModal', 'demoLimitModal'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.classList.add('hidden');
-            });
-
+            ['resetConfirmModal', 'backupModal', 'licenseModal', 'helpModal', 'demoLimitModal', 'apiModal'].forEach(closeModal);
             renderAll();
-            showToast('워크스페이스 데이터가 초기화되었습니다.', 'info');
+            showToast('워크스페이스가 초기화되었습니다.', 'info');
         }
 
-        function filterAssessmentsByQuery(query) {
-            appState.searchQuery = String(query || '').trim().toLowerCase();
-            const container = document.getElementById('assessmentItemsContainer');
-            const subject = getActiveSubject();
-            if (!container || !subject) return;
+        function printClinicalReport() {
+            if (!getActiveSubject()) return;
+            renderAll();
+            window.print();
+        }
 
-            if (!appState.searchQuery) {
-                renderAssessmentItems();
+        function renderAll() {
+            const access = getAccessStatus();
+            syncAccessBadges();
+            if (!access.allowed) {
+                openModal('demoLimitModal');
                 return;
             }
-
-            const matched = DEFAULT_ASSESSMENT_ITEMS.filter(item =>
-                item.label.toLowerCase().includes(appState.searchQuery) ||
-                item.region.toLowerCase().includes(appState.searchQuery)
-            );
-
-            const rows = matched.map(item => {
-                const current = Number(subject.scores?.[item.id] ?? 0);
-                return `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl clinical-subpanel">
-                        <div>
-                            <span class="text-[11px] font-mono-num text-teal-700 font-semibold">${escapeHtml(item.region)}</span>
-                            <div class="text-sm font-semibold text-slate-800">${escapeHtml(item.label)}</div>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            ${[0, 1, 2].map(val => {
-                                const labelMap = ['정상(0)', '경미(1)', '보상심함(2)'];
-                                const active = current === val;
-                                return `
-                                    <button type="button" onclick="setAssessmentScore('${item.id}', ${val}); filterAssessmentsByQuery('${escapeHtml(appState.searchQuery)}');"
-                                        class="px-2.5 py-1.5 rounded-lg text-xs font-mono-num font-semibold border cursor-pointer ${active
-                                            ? (val === 2 ? 'bg-rose-600 text-white border-rose-600' : val === 1 ? 'bg-amber-500 text-white border-amber-500' : 'bg-emerald-600 text-white border-emerald-600')
-                                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">
-                                        ${labelMap[val]}
-                                    </button>
-                                `;
-                            }).join('')}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            container.innerHTML = `
-                <div class="clinical-card rounded-2xl p-4 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <h2 class="text-sm font-bold text-slate-900">검색 결과 (${matched.length}건)</h2>
-                        <button type="button" onclick="filterAssessmentsByQuery('');" class="text-xs font-semibold text-teal-700 hover:underline cursor-pointer">초기화</button>
-                    </div>
-                    <div class="space-y-2">${rows || '<div class="text-xs text-slate-500 py-4 text-center">일치하는 평가 항목이 없습니다.</div>'}</div>
-                </div>
-            `;
+            renderSubjectList();
+            renderAssessmentItems();
+            runBiomechanicalAnalysis();
+            if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                lucide.createIcons();
+            }
         }
 
-        function bindGlobalShortcuts() {
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    ['resetConfirmModal', 'backupModal', 'licenseModal', 'helpModal', 'demoLimitModal'].forEach(id => {
-                        const el = document.getElementById(id);
-                        if (el && !el.classList.contains('hidden')) {
-                            el.classList.add('hidden');
-                        }
-                    });
-                }
-            });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['resetConfirmModal', 'backupModal', 'licenseModal', 'helpModal', 'demoLimitModal', 'apiModal'].forEach(closeModal);
+            }
+        });
+        window.addEventListener('beforeunload', persistState);
 
-            window.addEventListener('beforeunload', () => {
-                persistState();
-            });
-        }
-
-        function initSplashAutoDismiss() {
-            try {
-                if (sessionStorage.getItem(STORAGE_KEYS.SPLASH_SEEN) === '1') {
-                    const splash = document.getElementById('splashScreen');
-                    if (splash) splash.classList.add('splash-hidden');
-                    return;
-                }
-            } catch (_) {}
-
-            setTimeout(() => {
-                dismissSplashScreen();
-            }, 3100);
-        }
-
-        bindGlobalShortcuts();
-        initSplashAutoDismiss();
+        loadPersistedState();
+        syncAccessBadges();
         renderAll();
     </script>
 </body>
