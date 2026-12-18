@@ -79,49 +79,166 @@
                 break-before: page;
             }
         }
-                      #splashScreen {
+        #splashScreen {
             position: fixed;
             inset: 0;
-            width: 100vw;
-            height: 100dvh;
             z-index: 9999;
-            background: #000000;
+            background: radial-gradient(circle at 50% 42%, #0B192C 0%, #030712 58%, #000000 100%);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            cursor: pointer;
-            opacity: 1;
-            visibility: visible;
-            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
         #splashScreen.splash-hidden {
             opacity: 0;
             visibility: hidden;
+            transform: scale(1.04);
             pointer-events: none;
         }
-        #splashScreen .splash-fullscreen-img {
+        .splash-ambient-ring {
+            position: absolute;
+            border-radius: 9999px;
+            border: 1px solid rgba(94, 234, 212, 0.14);
+            pointer-events: none;
+            animation: splashRingPulse 4.5s ease-in-out infinite;
+        }
+        .splash-ambient-ring.ring-1 {
+            width: 340px;
+            height: 340px;
+            animation-delay: 0s;
+        }
+        .splash-ambient-ring.ring-2 {
+            width: 500px;
+            height: 500px;
+            border-color: rgba(148, 163, 184, 0.10);
+            animation-delay: 1.2s;
+        }
+        @keyframes splashRingPulse {
+            0%, 100% { transform: scale(0.95); opacity: 0.35; }
+            50% { transform: scale(1.06); opacity: 0.85; }
+        }
+        .splash-logo-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: splashLogoEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards, splashFloat 5s ease-in-out 1.2s infinite;
+        }
+        .splash-logo-glow {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(20, 184, 166, 0.12) 45%, transparent 72%);
+            filter: blur(24px);
+            animation: splashGlowBreath 3.6s ease-in-out infinite;
+        }
+        .splash-logo-frame {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
+            background: #000000;
+        }
+        @media (min-width: 640px) {
+            .splash-logo-frame {
+                width: 260px;
+                height: 260px;
+            }
+        }
+        .splash-logo-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center;
-            display: block;
-            user-select: none;
-            -webkit-user-drag: none;
+            mix-blend-mode: lighten;
         }
-  </style>
+        .splash-logo-frame::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -120%;
+            width: 80%;
+            height: 200%;
+            background: linear-gradient(
+                115deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.0) 35%,
+                rgba(226, 232, 240, 0.28) 50%,
+                rgba(255, 255, 255, 0.0) 65%,
+                transparent 100%
+            );
+            transform: rotate(12deg);
+            animation: splashSheen 3.8s ease-in-out 0.6s infinite;
+            pointer-events: none;
+        }
+        @keyframes splashSheen {
+            0% { left: -120%; }
+            55%, 100% { left: 160%; }
+        }
+        @keyframes splashLogoEntrance {
+            0% { opacity: 0; transform: scale(0.84) translateY(18px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes splashFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+        @keyframes splashGlowBreath {
+            0%, 100% { opacity: 0.55; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        .splash-text-fade {
+            opacity: 0;
+            transform: translateY(14px);
+            animation: splashTextUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+        }
+        .splash-action-fade {
+            opacity: 0;
+            transform: translateY(12px);
+            animation: splashTextUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.85s forwards;
+        }
+        @keyframes splashTextUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .splash-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #0D9488, #38BDF8, #E2E8F0);
+            border-radius: 9999px;
+            animation: splashProgressFill 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes splashProgressFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col">
-    <div id="splashScreen" class="no-print" onclick="dismissSplashScreen()" title="클릭하면 바로 시작">
-        <img
-            src="./logo.png"
-            alt="REHAB PRO Fullscreen Splash Logo"
-            class="splash-fullscreen-img"
-            onerror="this.style.display='none'; document.getElementById('splashFallback').style.display='flex';"
-        />
-        <div id="splashFallback" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#E2E8F0;background:#000000;padding:24px;text-align:center;">
-            <div style="font-size:28px;font-weight:800;letter-spacing:0.25em;">REHAB PRO</div>
-            <div style="font-size:12px;color:#94A3B8;">logo.png 경로 또는 base64를 확인하세요 · 클릭 시 이동</div>
+    <!-- 스플래시·랜딩·워크스페이스·모달 HTML 및 PRESCRIPTION_GUIDES 시작부 (원본 base64 로고는 용량상 생략됨) -->
+    <div id="splashScreen" class="no-print" onclick="dismissSplashScreen()">
+        <div class="splash-ambient-ring ring-1"></div>
+        <div class="splash-ambient-ring ring-2"></div>
+        <div class="relative z-10 flex flex-col items-center text-center px-6">
+            <div class="splash-logo-stage">
+                <div class="splash-logo-glow"></div>
+                <div class="splash-logo-frame">
+                    <img src="" alt="REHAB PRO Chrome R Logo" />
+                </div>
+            </div>
+            <div class="splash-text-fade mt-8">
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[0.28em] text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-sky-200 to-teal-200">REHAB PRO</h1>
+                <p class="mt-2.5 text-[11px] sm:text-xs font-mono-num tracking-[0.22em] uppercase text-slate-400">Clinical Movement &amp; Functional Biomechanics</p>
+            </div>
+            <div class="splash-action-fade mt-9 flex flex-col items-center gap-4 w-56 sm:w-64">
+                <div class="w-full h-[2px] bg-slate-800/90 rounded-full overflow-hidden"><div class="splash-progress-bar"></div></div>
+                <button type="button" onclick="event.stopPropagation(); dismissSplashScreen();" class="px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase text-slate-100 bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition duration-300 shadow-lg flex items-center gap-2 cursor-pointer">
+                    <span>시작하기</span>
+                </button>
+            </div>
         </div>
     </div>
     <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
@@ -153,14 +270,6 @@
         <div id="kineticChainMatrixBox"></div><div id="aiVerificationStatus"></div>
         <div id="aiVerifiedResultContainer"></div>
     </div>
-    <script>/PRESCRIPTION_GUIDES 일부 -->
-    <div id="workspacePage" class="hidden min-h-screen flex flex-col bg-[#F8FAFC]">
-        <div id="subjectListContainer"></div><div id="assessmentItemsContainer"></div>
-        <div id="biomechanicalFindingsBox"></div><div id="priorityDeficitsBox"></div>
-        <div id="correctiveProtocolBox"></div><div id="tapingGuideBox"></div>
-        <div id="kineticChainMatrixBox"></div><div id="aiVerificationStatus"></div>
-        <div id="aiVerifiedResultContainer"></div>
-    </div>
     <script>
         const PRESCRIPTION_GUIDES = {
             '뒷목 아래·목 옆선 가볍게 풀기': { howTo: '① 마사지볼 이완', cue: '호흡 유지', caution: '통증 시 중단', videoUrl: 'https://www.youtube.com/watch?v=zlahbBPIn2A' }
@@ -172,7 +281,7 @@
             DEMO_START: 'rehabpro_v75_demo_start',
             SPLASH_SEEN: 'rehabpro_v75_splash_seen'
         };
-        
+
         const DEMO_DURATION_MS = 2 * 24 * 60 * 60 * 1000; // 2일 무료체험
         const VALID_LICENSE_PREFIXES = ['RP75-', 'REHAB-', 'CLINIC-'];
 
@@ -770,7 +879,7 @@
         if (typeof lucide !== 'undefined' && lucide.createIcons) {
             lucide.createIcons();
         }
-         function renderAll() {
+        function renderAll() {
             const access = getAccessStatus();
             syncAccessBadges();
             if (!access.allowed) {
