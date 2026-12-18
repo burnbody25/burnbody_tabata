@@ -79,13 +79,16 @@
                 break-before: page;
             }
         }
-              #splashScreen {
+                      #splashScreen {
             position: fixed;
             inset: 0;
             width: 100vw;
             height: 100dvh;
             z-index: 9999;
             background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
             cursor: pointer;
             opacity: 1;
@@ -111,10 +114,15 @@
 <body class="min-h-screen flex flex-col">
     <div id="splashScreen" class="no-print" onclick="dismissSplashScreen()" title="클릭하면 바로 시작">
         <img
-            src="여기에_BASE64_또는_이미지_URL_입력"
+            src="./logo.png"
             alt="REHAB PRO Fullscreen Splash Logo"
             class="splash-fullscreen-img"
+            onerror="this.style.display='none'; document.getElementById('splashFallback').style.display='flex';"
         />
+        <div id="splashFallback" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#E2E8F0;background:#000000;padding:24px;text-align:center;">
+            <div style="font-size:28px;font-weight:800;letter-spacing:0.25em;">REHAB PRO</div>
+            <div style="font-size:12px;color:#94A3B8;">logo.png 경로 또는 base64를 확인하세요 · 클릭 시 이동</div>
+        </div>
     </div>
     <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
     <div id="landingPage" class="min-h-screen flex flex-col justify-between bg-[#F8FAFC]">
