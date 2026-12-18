@@ -1078,6 +1078,7 @@
         const STORAGE_KEYS = {
             LICENSE: 'rehab_pro_license_v7',
             LICENSE_BACKUP_MIRROR: 'rehab_pro_license_mirror_v7',
+            LEGACY_LICENSES: ['rehab_pro_license_v6', 'rehab_pro_license_v5', 'rehab_pro_license', 'rehab_license'],
             SUBJECTS: 'rehab_pro_subjects_v7',
             ACTIVE_SUBJECT: 'rehab_pro_active_subject_v7',
             DEMO_STARTED_AT: 'rehab_demo_started_at'
@@ -1145,7 +1146,6 @@
             'REHAB-90D-2026-0001',
             'REHAB-365D-2026-0001',
             'REHAB-UNL-2026-0001'
-            'REHAB-UNL-2026-0002'
         ];
 
         function validateLicenseFormat(rawKey) {
@@ -1213,12 +1213,29 @@
 
         function getLicenseData() {
             try {
+                // 1) 기본 저장소 -> 2) 미러 저장소 -> 3) 구버전 키 마이그레이션 -> 4) window.name 세션 백업
                 let raw = localStorage.getItem(STORAGE_KEYS.LICENSE);
                 if (!raw) {
                     raw = localStorage.getItem(STORAGE_KEYS.LICENSE_BACKUP_MIRROR);
                     if (raw) {
                         localStorage.setItem(STORAGE_KEYS.LICENSE, raw);
                     }
+                }
+                if (!raw && Array.isArray(STORAGE_KEYS.LEGACY_LICENSES)) {
+                    for (const oldKey of STORAGE_KEYS.LEGACY_LICENSES) {
+                        const legacyVal = localStorage.getItem(oldKey);
+                        if (legacyVal) {
+                            raw = legacyVal;
+                            localStorage.setItem(STORAGE_KEYS.LICENSE, legacyVal);
+                            localStorage.setItem(STORAGE_KEYS.LICENSE_BACKUP_MIRROR, legacyVal);
+                            break;
+                        }
+                    }
+                }
+                if (!raw && window.name && window.name.startsWith('REHAB_LIC:')) {
+                    raw = window.name.slice('REHAB_LIC:'.length);
+                    localStorage.setItem(STORAGE_KEYS.LICENSE, raw);
+                    localStorage.setItem(STORAGE_KEYS.LICENSE_BACKUP_MIRROR, raw);
                 }
                 if (!raw) return null;
                 const parsed = JSON.parse(raw);
@@ -1264,6 +1281,9 @@
             const serialized = JSON.stringify(payload);
             localStorage.setItem(STORAGE_KEYS.LICENSE, serialized);
             localStorage.setItem(STORAGE_KEYS.LICENSE_BACKUP_MIRROR, serialized);
+            try {
+                window.name = 'REHAB_LIC:' + serialized;
+            } catch (e) {}
             syncAllLicenseUI();
             showToast('정품 라이선스 및 기간 정보가 저장되었습니다.', 'success');
             return true;
@@ -2130,7 +2150,34 @@
 
             const tapings = selectedTapingKeys.slice(0, 4).map(k => TAPING_LIBRARY[k]);
 
-function generateClinicalAnalysis(showBadgeNotice = false) {
+            let riskLabel = '양호 · 통합 단계';
+            let riskClass = 'bg-emerald-100 text-emerald-800';
+
+            if (zeroItems.length > 0 || (subj.painNrs ?? 0) >= 6 || pct < 45) {
+                riskLabel = '주의 · 통증/보상 우선';
+                riskClass = 'bg-rose-100 text-rose-800';
+            } else if (lowItems.length >= 4 || pct < 70) {
+                riskLabel = '보완 필요 · 연쇄 교정';
+                riskClass = 'bg-amber-100 text-amber-800';
+            } else if (pct < 85) {
+                riskLabel = '경미 보상 · 제어 강화';
+                riskClass = 'bg-sky-100 text-sky-800';
+            }
+
+            return {
+                totalScore,
+                maxScore,
+                pct,
+                riskLabel,
+                riskClass,
+                findings,
+                lowItems,
+                protocol,
+                tapings
+            };
+        }
+
+        function generateClinicalAnalysis(showBadgeNotice = false) {
             const licStatus = getLicenseValidity();
             if (!licStatus.valid) {
                 if (licStatus.expired) {
