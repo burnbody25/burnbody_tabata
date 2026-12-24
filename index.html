@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>REHAB PRO — Clinical Movement &amp; Session Tracker (v7.13)</title>
+    <title>REHAB PRO — Clinical Movement &amp; Session Tracker (v7.14)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
@@ -41,7 +41,7 @@
         }
         @media print {
             body { background: #FFFFFF !important; }
-            .no-print, #landingPage, #licenseModal, #demoLimitModal, #apiModal, #toastContainer, #resetConfirmModal, #backupModal, .mobile-bottom-nav { display: none !important; }
+            .no-print, #landingPage, #licenseModal, #demoLimitModal, #apiModal, #toastContainer, #resetConfirmModal, .mobile-bottom-nav { display: none !important; }
             #workspacePage { display: block !important; }
             #page-eval { display: none !important; }
             #page-report, #page-taping, #page-photos { display: block !important; break-before: page; }
@@ -64,16 +64,19 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
                             <span class="font-bold text-slate-900 text-base tracking-tight">REHAB PRO</span>
-                            <span class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-200/80">v7.13</span>
+                            <span class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-200/80">v7.14</span>
                             <span id="deviceModeBadge" class="hidden sm:inline-flex text-[11px] font-mono-num px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">DESKTOP</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 truncate">BYOK AI 특수상황·소도구 분석 · 4·8·12주 회차별 운동 · 사진 모아보기</p>
+                        <p class="text-[11px] text-slate-500 truncate">체험판 1회차 제한 · 유료 특수상황 AI 잠금 · 4·8·12주 회차별 운동</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <span id="landingLicenseBadge" class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
                         <span class="w-2 h-2 rounded-full bg-amber-500"></span><span>2일 무료체험</span>
                     </span>
+                    <a href="mailto:rehebpro@gmail.com?subject=%EB%A6%AC%ED%96%B5%ED%94%84%EB%A1%9C(REHAB%20PRO)%20%EB%AC%B8%EC%9D%98" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-800 hover:bg-slate-50">
+                        <i data-lucide="mail" class="w-3.5 h-3.5 text-teal-700"></i>문의 하기
+                    </a>
                     <button type="button" onclick="openApiModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 cursor-pointer">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>BYOK AI 설정
                     </button>
@@ -86,32 +89,36 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-medium">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-teal-600"></i>
-                        <span>BYOK Gemini AI · 특수상황 주·연관부위 케어 · 소도구 프로토콜</span>
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-teal-600"></i>
+                        <span>체험판: 리포트 1회차 제한 · 정품: 전 회차 + 특수상황·소도구 AI</span>
                     </div>
                     <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-[1.18]">
                         회차별 맞춤 운동과<br />
                         <span class="text-[#0D9488]">특수상황·소도구 AI 케어</span>
                     </h1>
                     <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
-                        20항목 평가와 별개로 <strong>특수한 신체 상황</strong>을 입력하면 <strong>주된 부위·연관 부위</strong> 교정/통증케어와 <strong>소도구 활용 실행법</strong>을 제안하고, 4페이지 사진기록에서 최종 회차까지 비교합니다.
+                        무료/체험 키에서는 <strong>리포트 1회차</strong>까지만 체험할 수 있으며, <strong>특수상황 신체정보 기반 주·연관부위 AI 분석</strong>은 유료 정품 인증 후 열립니다. 도입·라이선스 문의는 <strong class="text-slate-900">rehebpro@gmail.com</strong>으로 보내주세요.
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div class="lux-card rounded-2xl p-4 space-y-1.5">
                             <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5"><i data-lucide="file-check-2" class="w-4 h-4 text-teal-700"></i>환불 및 이용·차단 정책</div>
                             <p class="text-xs text-slate-600 leading-relaxed">
+                                · 체험판은 리포트 1회차까지 제공되며 특수상황 AI는 유료 전용입니다.<br />
                                 · 라이선스 발급·등록 후 단순 변심 환불은 제한될 수 있습니다.<br />
-                                · 공유·무단 배포·약관 위반 시 키가 차단될 수 있습니다.<br />
-                                · 개인 Gemini API(BYOK) 한도 초과(429)·결제·차단은 별도입니다.
+                                · 공유·무단 배포 시 키가 차단될 수 있습니다.
                             </p>
                         </div>
                         <div class="lux-card rounded-2xl p-4 space-y-1.5">
-                            <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5"><i data-lucide="hard-drive" class="w-4 h-4 text-[#0F2942]"></i>백업 및 복원 안내</div>
+                            <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5"><i data-lucide="mail" class="w-4 h-4 text-[#0F2942]"></i>도입·결제 문의</div>
                             <p class="text-xs text-slate-600 leading-relaxed">
-                                · 회원 기록, 회차 플랜, 사진, BYOK 키, 인증은 기기에 저장됩니다.<br />
-                                · 기기 변경·초기화 전 <strong>파일 백업</strong>을 권장합니다.<br />
-                                · 새 기기에서는 <strong>복원 적용</strong>으로 되살립니다.
+                                · 이메일: <strong>rehebpro@gmail.com</strong><br />
+                                · 센터/강사 다좌석 라이선스 및 홍보·판매 상담 가능<br />
+                                · 기기 변경 전 <strong>백업 파일</strong> 저장 권장
                             </p>
+                            <div class="pt-1 flex items-center gap-2">
+                                <a href="mailto:rehebpro@gmail.com?subject=%EB%A6%AC%ED%96%B5%ED%94%84%EB%A1%9C%20%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4%20%EB%AC%B8%EC%9D%98" class="px-3 py-1.5 rounded-lg bg-[#0F2942] text-white text-[11px] font-semibold">이메일 문의 열기</a>
+                                <button type="button" onclick="copyInquiryEmail()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-[11px] font-semibold cursor-pointer">주소 복사</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -122,13 +129,13 @@
                             <div>
                                 <span class="text-[11px] font-mono-num uppercase font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Access &amp; License</span>
                                 <h2 class="text-lg font-bold text-slate-900 mt-1.5">정품 인증 및 시작</h2>
-                                <p class="text-xs text-slate-500 mt-0.5">결제 후 발급받은 키를 입력하거나 2일 무료체험으로 시작하세요.</p>
+                                <p class="text-xs text-slate-500 mt-0.5">정품 키 입력 시 전 회차 및 특수상황 AI가 잠금 해제됩니다.</p>
                             </div>
                             <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 shrink-0"><i data-lucide="key-round" class="w-5 h-5"></i></div>
                         </div>
                         <div id="landingAuthStatusBox" class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-900">
-                            <p class="font-semibold" id="landingAuthStatusTitle">현재 미인증 상태 (2일 무료체험)</p>
-                            <p class="text-amber-800/90 mt-0.5">기존 인증 회원은 업데이트 후에도 자동으로 유지됩니다.</p>
+                            <p class="font-semibold" id="landingAuthStatusTitle">현재 체험/미인증 상태 (1회차 제한 · AI 잠금)</p>
+                            <p class="text-amber-800/90 mt-0.5">기존 정품 인증 회원은 업데이트 후에도 자동으로 유지됩니다.</p>
                         </div>
                         <form onsubmit="handleLandingLicenseSubmit(event)" class="space-y-3">
                             <div>
@@ -157,10 +164,10 @@
                             </div>
                             <div class="pt-1 flex flex-col gap-2">
                                 <button type="submit" class="touch-btn w-full py-2.5 px-4 rounded-xl bg-[#0F2942] hover:bg-[#163A5C] text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400"></i><span>라이선스 저장 후 시작</span>
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400"></i><span>정품 라이선스 저장 후 시작</span>
                                 </button>
                                 <button type="button" onclick="enterWorkspace('eval')" class="touch-btn w-full py-2.5 px-4 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
-                                    <i data-lucide="play-circle" class="w-4 h-4"></i><span>2일 무료체험으로 바로 시작</span>
+                                    <i data-lucide="play-circle" class="w-4 h-4"></i><span>체험판(1회차 제한)으로 시작</span>
                                 </button>
                             </div>
                         </form>
@@ -171,8 +178,8 @@
 
         <footer class="bg-white border-t border-slate-200 py-4">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-                <div>REHAB PRO · 환불/차단 정책 적용 · BYOK Gemini API 지원</div>
-                <div class="font-mono-num text-[11px] text-slate-400">v7.13 · 4-Page Workflow + Special Care AI</div>
+                <div>REHAB PRO · 문의: <a href="mailto:rehebpro@gmail.com" class="font-semibold text-slate-700 underline">rehebpro@gmail.com</a></div>
+                <div class="font-mono-num text-[11px] text-slate-400">v7.14 · Trial 1-Session Cap + Paid Special AI</div>
             </div>
         </footer>
     </div>
@@ -186,7 +193,7 @@
                     <span class="w-7 h-7 rounded-lg bg-[#0F2942] text-white text-xs font-bold flex items-center justify-center shrink-0">RP</span>
                     <span class="font-bold text-slate-900 text-sm truncate">REHAB PRO</span>
                     <span id="headerOrgLabel" class="hidden xl:inline-block text-xs text-slate-500 truncate max-w-[140px] border-l border-slate-200 pl-2.5">개인/스튜디오</span>
-                    <span id="workspaceLicensePill" class="hidden md:inline-flex items-center text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 shrink-0">2일 무료체험</span>
+                    <span id="workspaceLicensePill" class="hidden md:inline-flex items-center text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 shrink-0">체험(1회차)</span>
                 </div>
 
                 <nav class="hidden sm:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
@@ -208,7 +215,7 @@
 
         <div id="workspaceDemoBanner" class="bg-amber-50 border-b border-amber-200/90 no-print">
             <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span id="workspaceDemoText" class="text-amber-900">미인증 상태입니다. 2일 무료체험을 이용할 수 있습니다.</span>
+                <span id="workspaceDemoText" class="text-amber-900">체험판 모드: 리포트 1회차까지만 이용 가능하며 특수상황 AI는 유료 전용입니다.</span>
                 <button type="button" onclick="openLicenseModal()" class="font-semibold text-amber-900 underline cursor-pointer">정품 키 입력하기 →</button>
             </div>
         </div>
@@ -309,14 +316,14 @@
                 </div>
             </section>
 
-            <!-- PAGE 2: 상담 리포트 & 회차별 운동 & AI 특수상황·소도구 분석 -->
+            <!-- PAGE 2: 상담 리포트 & 회차별 운동 & 특수상황 AI(유료 잠금) -->
             <section id="page-report" class="ws-page hidden space-y-5">
                 <div class="lux-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
                     <div class="flex items-center gap-3 flex-wrap">
                         <span class="text-xs font-mono-num font-bold px-2.5 py-1 rounded-lg bg-[#0F2942] text-white">PAGE 02</span>
                         <div>
                             <h1 class="text-base font-extrabold text-slate-900">상담 리포트 · 회차별 맞춤 운동 · 특수상황 AI</h1>
-                            <p class="text-xs text-slate-500">4·8·12주 회차 운동과 별개로 특수 신체정보 기반 주·연관부위 케어 및 소도구 실행법을 제공합니다.</p>
+                            <p class="text-xs text-slate-500">체험판은 1회차까지 제공되며, 특수상황·소도구 AI 분석은 유료 정품 전용입니다.</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 flex-wrap">
@@ -327,20 +334,20 @@
                         </select>
                         <button type="button" onclick="saveCurrentPlanToMember()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0D9488] text-white hover:bg-teal-700 cursor-pointer">플랜 저장</button>
                         <button type="button" onclick="runSpecialContextAiCare()" id="specialAiBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-900 text-white hover:bg-indigo-800 flex items-center gap-1.5 cursor-pointer">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-teal-300"></i>AI 특수상황·소도구 분석
+                            <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-300" id="specialAiLockIcon"></i><span id="specialAiBtnLabel">AI 특수상황·소도구 분석 (유료)</span>
                         </button>
                         <button type="button" onclick="copyMemberSummary()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200 cursor-pointer">요약 복사</button>
                     </div>
                 </div>
 
-                <!-- 특수상황 신체정보 입력 카드 (20항목 평가와 별개) -->
-                <div class="lux-card rounded-2xl p-4 sm:p-5 space-y-3 no-print border-l-4 border-l-indigo-900">
+                <!-- 특수상황 신체정보 입력 카드 (유료 전용 잠금) -->
+                <div class="lux-card rounded-2xl p-4 sm:p-5 space-y-3 no-print border-l-4 border-l-indigo-900 relative">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <span class="text-[10px] font-mono-num font-bold uppercase px-2 py-0.5 rounded bg-indigo-50 text-indigo-800">Independent Context · BYOK AI</span>
+                            <span class="text-[10px] font-mono-num font-bold uppercase px-2 py-0.5 rounded bg-indigo-50 text-indigo-800">Paid Only · BYOK AI</span>
                             <h2 class="text-sm font-extrabold text-slate-900 mt-1">특수상황 신체정보 (20항목 평가와 별개 입력)</h2>
                         </div>
-                        <span id="aiEngineStatusBadge" class="text-[11px] font-mono-num px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">BYOK 미설정 (내장 엔진 대기)</span>
+                        <span id="aiEngineStatusBadge" class="text-[11px] font-mono-num px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">유료 전용 잠금</span>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
                         <div>
@@ -351,7 +358,6 @@
                                 <option value="반복 상지·운전/배송">반복 상지·운전/배송</option>
                                 <option value="어깨 가동 제한·동결견 성향">어깨 가동 제한·동결견 성향</option>
                                 <option value="발목·무릎 과부하/염좌 이력">발목·무릎 과부하/염좌 이력</option>
-                                <option value="직접 입력">직접 입력</option>
                             </select>
                         </div>
                         <div>
@@ -365,7 +371,7 @@
                     </div>
                     <div id="specialAiResultBox" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2">
                         <div class="font-bold text-slate-900">특수상황 주·연관부위 교정 &amp; 소도구 케어 결과</div>
-                        <p class="text-slate-500">상단 <strong>[AI 특수상황·소도구 분석]</strong> 버튼을 누르면 20항목 점수와 별개로 주된 부위·연관 부위 및 소도구 실행법이 생성됩니다.</p>
+                        <p class="text-slate-500">체험판에서는 잠겨 있습니다. 정품 라이선스 인증 후 <strong>[AI 특수상황·소도구 분석]</strong>을 사용할 수 있습니다.</p>
                     </div>
                 </div>
 
@@ -534,7 +540,7 @@
                 </div>
                 <button type="button" onclick="closeApiModal()" class="p-1 rounded-lg text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
-            <p class="text-slate-600 leading-relaxed">직접 발급받은 Gemini API 키를 이 기기에만 저장합니다. 429 한도 초과나 미입력 시에도 내장 특수상황·소도구 엔진이 동작합니다.</p>
+            <p class="text-slate-600 leading-relaxed">특수상황·소도구 AI 분석은 유료 정품 인증 회원 전용입니다. 키는 이 기기에만 저장됩니다.</p>
             <div class="space-y-3">
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Gemini API Key</label>
@@ -558,7 +564,7 @@
         </div>
     </div>
 
-    <!-- LICENSE / DEMO / BACKUP / DELETE MODALS -->
+    <!-- LICENSE / DEMO / DELETE MODALS -->
     <div id="licenseModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
             <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
@@ -595,7 +601,7 @@
                 </div>
                 <div id="modalCurrentLicenseInfo" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-600"></div>
                 <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
-                    <strong>환불·차단 정책:</strong> 발급·등록 후 단순 변심 환불 제한, 공유·무단 배포 시 키 차단, BYOK 개인 계정 한도/차단은 환불 대상 제외. 업데이트 시 기존 유효 인증은 자동 유지됩니다.
+                    문의: <strong>rehebpro@gmail.com</strong> · 체험판은 1회차 제한 및 특수상황 AI 잠금 적용. 업데이트 시 기존 유효 인증은 자동 유지됩니다.
                 </div>
                 <div class="flex items-center justify-between pt-2">
                     <button type="button" onclick="clearSavedLicense()" class="px-3 py-2 rounded-xl border border-rose-200 text-rose-700 font-semibold cursor-pointer">인증 해제</button>
@@ -610,9 +616,10 @@
 
     <div id="demoLimitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
-            <h3 id="demoLimitTitle" class="text-lg font-bold text-slate-900">이용 기간 또는 2일 무료체험이 종료되었습니다</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">정품 라이선스 키를 입력하거나 갱신해 주세요.</p>
-            <div class="mt-5 flex justify-end gap-2">
+            <h3 id="demoLimitTitle" class="text-lg font-bold text-slate-900">유료 정품 인증이 필요한 기능입니다</h3>
+            <p id="demoLimitDesc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">체험판에서는 리포트 1회차까지만 이용 가능하며, 특수상황·소도구 AI 분석은 유료 회원 전용입니다. 문의: rehebpro@gmail.com</p>
+            <div class="mt-5 flex flex-wrap justify-end gap-2">
+                <a href="mailto:rehebpro@gmail.com?subject=%EB%A6%AC%ED%96%B5%ED%94%84%EB%A1%9C%20%EC%A0%95%ED%92%88%20%EB%AC%B8%EC%9D%98" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-300 text-slate-700">문의 하기</a>
                 <button type="button" onclick="closeDemoLimitModal()" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-300 cursor-pointer">닫기</button>
                 <button type="button" onclick="closeDemoLimitModal(); openLicenseModal();" class="px-4 py-2 text-xs font-semibold rounded-xl bg-[#0F2942] text-white cursor-pointer">정품 인증</button>
             </div>
@@ -631,6 +638,9 @@
     </div>
 
     <script>
+        const INQUIRY_EMAIL = 'rehebpro@gmail.com';
+        const TRIAL_MAX_SESSION_INDEX = 0; // 1회차(index 0)까지만 허용
+
         const TAPING_LIBRARY = [
             { id: 'neck-short', area: '목', category: 'SHORTENING', categoryLabel: '근육 단축 방지', badge: 'bg-amber-100 text-amber-800', title: '상부승모근 단축·거상 방지 테이핑', startPoint: '견봉 외측·어깨 위쪽 (앵커 0% 고정)', tension: '15~25% 저텐션', endPoint: '후두골 하부·목 옆선 (마감 0% 고정)', cue: '귀-어깨 거리 확보', caution: '저림 시 제거', videoUrl: 'https://www.youtube.com/results?search_query=upper+trapezius+kinesiology+taping' },
             { id: 'neck-tension', area: '목', category: 'TENSION', categoryLabel: '근육 텐션 유지', badge: 'bg-sky-100 text-sky-800', title: '경추 기립근·후면 텐션 유지 테이핑', startPoint: 'T2~T3 흉추 양측 (앵커 0%)', tension: '25~35% 중저텐션', endPoint: '후두하부 (마감 0%)', cue: '중립 정렬 유지', caution: '압박감 시 제거', videoUrl: 'https://www.youtube.com/results?search_query=cervical+erector+spinae+taping' },
@@ -678,45 +688,45 @@
                 primary: '골반저·심부복횡근 협응 & 천장관절 안정화',
                 linked: '흉곽 호흡 확장, 장요근 길이 회복, 상부승모근 과긴장 완화',
                 props: [
-                    { tool: '짐볼/의자', action: '좌식 호흡 정렬: 좌골을 시트에 균등히 두고 들숨에 갈비뼈 확장, 날숨에 골반저 부드럽게 상승(8회)' },
-                    { tool: '수건/쿠션', action: '무릎 사이 가벼운 압박 브릿지: 허리 과신전 없이 엉덩이·내전근 협응(10회 × 2세트)' },
-                    { tool: '미니밴드', action: '측와위 조개껍질(클램셸): 골반 흔들림 최소 범위로 중둔근 활성화(12회)' }
+                    { tool: '짐볼/의자', action: '좌식 호흡 정렬: 좌골을 시트에 균등히 두고 들숨에 갈비뼈 확장(8회)' },
+                    { tool: '수건/쿠션', action: '무릎 사이 가벼운 압박 브릿지: 허리 과신전 없이 협응(10회 × 2세트)' },
+                    { tool: '미니밴드', action: '측와위 조개껍질: 골반 흔들림 최소 범위로 중둔근 활성(12회)' }
                 ]
             },
             '장시간 좌식·모니터 업무': {
                 primary: '흉추 신전·경추 중립 회복',
                 linked: '소흉근 단축 해제, 전거근 활성, 고관절 굴곡근 긴장 완화',
                 props: [
-                    { tool: '폼롤러', action: '흉추 분절 신전 롤링: 견갑하각~중부 흉추 구간 6회(요추 과신전 금지)' },
-                    { tool: '마사지볼', action: '후두하근·상부승모근 지압: 벽에 기대어 30초씩 좌우 교대' },
-                    { tool: '미니밴드', action: '밴드 풀-어파트: 팔꿈치 살짝 굽혀 견갑 후인·하강 유지(15회)' }
+                    { tool: '폼롤러', action: '흉추 분절 신전 롤링: 견갑하각~중부 흉추 구간 6회' },
+                    { tool: '마사지볼', action: '후두하근·상부승모근 지압: 벽에 기대어 30초씩 교대' },
+                    { tool: '미니밴드', action: '밴드 풀-어파트: 견갑 후인·하강 유지(15회)' }
                 ]
             },
             '반복 상지·운전/배송': {
                 primary: '견갑대 안정화 & 전완·후면관절선 부하 분산',
                 linked: '흉추 회전, 대둔근·코어 협응, 상부승모근 보호',
                 props: [
-                    { tool: '마사지볼', action: '후면 견갑·소원근 이완: 벽 압박 후 천천히 수평 외전(30초)' },
-                    { tool: '수건', action: '전완 신전·굴곡 스트레칭: 손목 꺾임 없이 가동 범위 확보(20초)' },
-                    { tool: '케이블/밴드', action: '페이스 풀: 외회전·하부승모근 동원(12~15회)' }
+                    { tool: '마사지볼', action: '후면 견갑·소원근 이완: 벽 압박 후 수평 외전(30초)' },
+                    { tool: '수건', action: '전완 신전·굴곡 스트레칭: 손목 꺾임 없이 확보(20초)' },
+                    { tool: '밴드', action: '페이스 풀: 외회전·하부승모근 동원(12~15회)' }
                 ]
             },
             '어깨 가동 제한·동결견 성향': {
                 primary: '관절낭 통증 회피 범위 내 스캐폴드 정렬',
                 linked: '흉추 신전·회전, 광배근·소흉근 신장, 하부승모근 활성',
                 props: [
-                    { tool: '막대/수건', action: '보조 거상·외회전: 통증 NRS 3 이하 범위에서 비환측이 보조(10회)' },
-                    { tool: '폼롤러', action: '측와위 흉추 개방(오픈북): 어깨 앞쪽 찝힘 시 각도 하향' },
-                    { tool: '온찜질/볼', action: '후면 견갑 주변 저자극 이완 후 가벼운 등척성 수축' }
+                    { tool: '막대/수건', action: '보조 거상: 통증 NRS 3 이하 범위에서 비환측 보조(10회)' },
+                    { tool: '폼롤러', action: '측와위 흉추 개방: 어깨 앞쪽 찝힘 시 각도 하향' },
+                    { tool: '온찜질/볼', action: '후면 견갑 주변 저자극 이완 후 등척성 수축' }
                 ]
             },
             '발목·무릎 과부하/염좌 이력': {
                 primary: '거퇴관절 배굴 가동성 & 전족부-중둔근 체인 회복',
                 linked: '대퇴사두근·내전근 밸런스, 골반 수평 유지, 고관절 신전',
                 props: [
-                    { tool: '폼롤러/볼', action: '비복근·가자미근·족저근막 롤링: 각 45초(급성 부종 시 제외)' },
-                    { tool: '미니밴드', action: '몬스터 워크: 무릎-발끝 정렬 유지하며 측면 이동(10보 × 2)' },
-                    { tool: '밸런스패드', action: '단하지 지지 정렬: 3점 발바닥 접지 유지(20초 × 3)' }
+                    { tool: '폼롤러/볼', action: '비복근·가자미근·족저근막 롤링: 각 45초' },
+                    { tool: '미니밴드', action: '몬스터 워크: 무릎-발끝 정렬 유지(10보 × 2)' },
+                    { tool: '밸런스패드', action: '단하지 지지 정렬: 3점 발바닥 접지(20초 × 3)' }
                 ]
             }
         };
@@ -748,8 +758,8 @@
             LICENSE: 'rehab_pro_license_v7',
             LICENSE_MIRROR: 'rehab_pro_license_mirror_v7',
             LEGACY_LICENSES: ['rehab_pro_license_v6', 'rehab_pro_license_v5', 'rehab_pro_license', 'rehab_license'],
-            SUBJECTS: 'rehab_pro_subjects_v73',
-            ACTIVE_SUBJECT: 'rehab_pro_active_subject_v73',
+            SUBJECTS: 'rehab_pro_subjects_v74',
+            ACTIVE_SUBJECT: 'rehab_pro_active_subject_v74',
             DEMO_STARTED_AT: 'rehab_demo_started_at',
             BYOK_KEY: 'rehab_pro_byok_gemini_key_v1',
             BYOK_MODEL: 'rehab_pro_byok_gemini_model_v1'
@@ -759,13 +769,31 @@
 
         let currentPage = 'eval', currentRegionFilter = 'ALL', currentTapingCategory = 'ALL', currentTapingArea = 'ALL', pendingDeleteSubjectId = null, memoryLicenseCache = null;
 
-        // BYOK Gemini API
+        function isPaidLicensed() { return Boolean(getLicenseValidity().valid); }
+        function copyInquiryEmail() { navigator.clipboard?.writeText(INQUIRY_EMAIL).then(() => showToast(`${INQUIRY_EMAIL} 복사됨`, 'success')); }
+
         function getByokConfig() { return { key: (localStorage.getItem(STORAGE_KEYS.BYOK_KEY) || '').trim(), model: localStorage.getItem(STORAGE_KEYS.BYOK_MODEL) || 'gemini-2.5-flash' }; }
         function openApiModal() { const c = getByokConfig(); document.getElementById('byokApiKeyInput').value = c.key; document.getElementById('byokModelSelect').value = c.model; document.getElementById('apiModal').classList.remove('hidden'); lucide.createIcons(); }
         function closeApiModal() { document.getElementById('apiModal').classList.add('hidden'); }
         function saveByokApiKey() { const key = (document.getElementById('byokApiKeyInput').value || '').trim(); const model = document.getElementById('byokModelSelect').value || 'gemini-2.5-flash'; if (!key) return showToast('API 키를 입력해 주세요.', 'error'); localStorage.setItem(STORAGE_KEYS.BYOK_KEY, key); localStorage.setItem(STORAGE_KEYS.BYOK_MODEL, model); syncAiStatusBadge(); closeApiModal(); showToast('BYOK Gemini API 키가 저장되었습니다.', 'success'); }
         function clearByokApiKey() { localStorage.removeItem(STORAGE_KEYS.BYOK_KEY); syncAiStatusBadge(); showToast('BYOK 키가 삭제되었습니다.', 'info'); }
-        function syncAiStatusBadge() { const c = getByokConfig(), b = document.getElementById('aiEngineStatusBadge'), btn = document.getElementById('apiKeyStatusBtn'); if (c.key) { if (b) b.innerText = `BYOK 연결됨 (${c.model})`; if (btn) btn.innerText = 'AI 키 ✓'; } else { if (b) b.innerText = 'BYOK 미설정 (내장 엔진 대기)'; if (btn) btn.innerText = 'AI 키'; } }
+
+        function syncAiStatusBadge() {
+            const paid = isPaidLicensed(), c = getByokConfig(), b = document.getElementById('aiEngineStatusBadge'), btn = document.getElementById('apiKeyStatusBtn'), lbl = document.getElementById('specialAiBtnLabel'), icon = document.getElementById('specialAiLockIcon');
+            if (!paid) {
+                if (b) { b.innerText = '유료 전용 잠금'; b.className = 'text-[11px] font-mono-num px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200'; }
+                if (lbl) lbl.innerText = 'AI 특수상황·소도구 분석 (유료)';
+                if (icon) icon.setAttribute('data-lucide', 'lock');
+                if (btn) btn.innerText = c.key ? 'AI 키 (잠금)' : 'AI 키';
+                lucide.createIcons();
+                return;
+            }
+            if (lbl) lbl.innerText = 'AI 특수상황·소도구 분석';
+            if (icon) icon.setAttribute('data-lucide', 'sparkles');
+            if (b) { b.innerText = c.key ? `BYOK 연결됨 (${c.model})` : 'BYOK 미설정 (내장 엔진 대기)'; b.className = 'text-[11px] font-mono-num px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200'; }
+            if (btn) btn.innerText = c.key ? 'AI 키 ✓' : 'AI 키';
+            lucide.createIcons();
+        }
 
         function buildLocalSpecialCare(subj) {
             const ctx = subj.specialContext || { scenario: '장시간 좌식·모니터 업무', props: '폼롤러, 마사지볼, 미니밴드', notes: '' };
@@ -773,51 +801,40 @@
             const notes = (ctx.notes || '').trim();
             const linkedExtra = notes ? `${preset.linked} · 특이사항(${notes}) 고려` : preset.linked;
             const propsText = (ctx.props || '').trim();
-            const customPropLine = propsText ? `<div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong>선택 소도구(${escapeHtml(propsText)}) 적용:</strong> 기존 회차 루틴 전·후에 소도구 저부하 정렬을 1~2세트 배치해 체감 피로를 낮추세요.</div>` : '';
+            const customPropLine = propsText ? `<div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong>선택 소도구(${escapeHtml(propsText)}) 적용:</strong> 회차 루틴 전·후 저부하 정렬 1~2세트 배치.</div>` : '';
             return { source: '내장 신뢰도 엔진', primary: preset.primary, linked: linkedExtra, propsHtml: preset.props.map(p => `<div class="p-2.5 rounded-lg bg-white border border-slate-200"><span class="font-bold text-indigo-900">[${escapeHtml(p.tool)}]</span> ${escapeHtml(p.action)}</div>`).join('') + customPropLine };
         }
 
         async function runSpecialContextAiCare() {
-            const s = getCurrentSubject();
-            const ctx = s.specialContext || { scenario: '장시간 좌식·모니터 업무', props: '폼롤러, 마사지볼, 미니밴드', notes: '' };
-            const byok = getByokConfig();
-            const box = document.getElementById('specialAiResultBox');
-            box.innerHTML = `<div class="text-indigo-900 font-semibold">특수상황 주·연관부위 및 소도구 프로토콜 분석 중...</div>`;
-            if (!byok.key) {
-                const res = buildLocalSpecialCare(s);
-                renderSpecialAiBox(res, ctx);
-                showToast('BYOK 키 미설정으로 내장 신뢰도 엔진 결과를 표시했습니다.', 'info');
+            if (!isPaidLicensed()) {
+                openExpiredNoticeModal(false, '특수상황·소도구 AI 분석은 유료 정품 인증 회원 전용입니다. 문의: rehebpro@gmail.com');
                 return;
             }
+            const s = getCurrentSubject(), ctx = s.specialContext || { scenario: '장시간 좌식·모니터 업무', props: '폼롤러, 마사지볼, 미니밴드', notes: '' }, byok = getByokConfig(), box = document.getElementById('specialAiResultBox');
+            box.innerHTML = `<div class="text-indigo-900 font-semibold">특수상황 주·연관부위 및 소도구 프로토콜 분석 중...</div>`;
+            if (!byok.key) { renderSpecialAiBox(buildLocalSpecialCare(s), ctx); showToast('BYOK 키 미설정으로 내장 엔진 결과를 표시했습니다.', 'info'); return; }
             try {
-                const prompt = `당신은 교정운동·소도구 컨디셔닝 전문가입니다. 20항목 기능평가 점수와 별개로 아래 특수상황 신체정보만 기준으로 주된 부위, 연관 부위, 소도구 실행방법 3가지를 한국어로 간결하게 JSON으로 답하세요. 키: primary, linked, props(배열: {tool, action}).\n상황: ${ctx.scenario}\n소도구: ${ctx.props}\n메모: ${ctx.notes}`;
-                const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(byok.model)}:generateContent?key=${encodeURIComponent(byok.key)}`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
-                });
+                const prompt = `20항목 평가와 별개로 특수상황 신체정보만 기준으로 주된 부위, 연관 부위, 소도구 실행방법 3가지를 JSON(primary, linked, props:[{tool,action}])으로 답하세요.\n상황:${ctx.scenario}\n소도구:${ctx.props}\n메모:${ctx.notes}`;
+                const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(byok.model)}:generateContent?key=${encodeURIComponent(byok.key)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } }) });
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const data = await resp.json();
-                const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                const parsed = JSON.parse(rawText);
+                const data = await resp.json(), parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
                 const propsHtml = Array.isArray(parsed.props) ? parsed.props.map(p => `<div class="p-2.5 rounded-lg bg-white border border-slate-200"><span class="font-bold text-indigo-900">[${escapeHtml(p.tool || '소도구')}]</span> ${escapeHtml(p.action || '')}</div>`).join('') : buildLocalSpecialCare(s).propsHtml;
                 renderSpecialAiBox({ source: `Gemini BYOK (${byok.model})`, primary: parsed.primary || buildLocalSpecialCare(s).primary, linked: parsed.linked || buildLocalSpecialCare(s).linked, propsHtml }, ctx);
                 showToast('BYOK AI 특수상황 분석이 완료되었습니다.', 'success');
             } catch (err) {
-                const res = buildLocalSpecialCare(s);
-                renderSpecialAiBox(res, ctx);
-                showToast(`AI 호출 폴백(${err.message}) · 내장 엔진으로 표시됨`, 'warning');
+                renderSpecialAiBox(buildLocalSpecialCare(s), ctx);
+                showToast(`AI 폴백(${err.message}) · 내장 엔진 표시`, 'warning');
             }
         }
 
         function renderSpecialAiBox(res, ctx) {
-            const s = getCurrentSubject();
-            s.lastSpecialCare = { ...res, scenario: ctx.scenario, updatedAt: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) };
+            const s = getCurrentSubject(), updatedAt = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
             const list = loadSubjects(), idx = list.findIndex(x => x.id === s.id);
-            if (idx !== -1) { list[idx].lastSpecialCare = s.lastSpecialCare; saveSubjects(list); }
+            if (idx !== -1) { list[idx].lastSpecialCare = { ...res, scenario: ctx.scenario, updatedAt }; saveSubjects(list); }
             document.getElementById('specialAiResultBox').innerHTML = `
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                     <div class="font-bold text-slate-900">${escapeHtml(ctx.scenario)} · 맞춤 케어 (${escapeHtml(res.source)})</div>
-                    <span class="text-[10px] font-mono-num text-slate-500">갱신 ${escapeHtml(s.lastSpecialCare.updatedAt)}</span>
+                    <span class="text-[10px] font-mono-num text-slate-500">갱신 ${escapeHtml(updatedAt)}</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                     <div class="p-2.5 rounded-lg bg-indigo-50/70 border border-indigo-200/70"><strong>주된 부위:</strong> ${escapeHtml(res.primary)}</div>
@@ -827,13 +844,13 @@
         }
 
         function updateSpecialContextField(field, val) {
+            if (!isPaidLicensed()) { openExpiredNoticeModal(false, '특수상황 입력·분석은 유료 정품 인증 회원 전용입니다. 문의: rehebpro@gmail.com'); renderClinicalReport(false); return; }
             const list = loadSubjects(), idx = list.findIndex(s => s.id === getActiveSubjectId()); if (idx === -1) return;
             list[idx].specialContext = list[idx].specialContext || { scenario: '장시간 좌식·모니터 업무', props: '폼롤러, 마사지볼, 미니밴드', notes: '' };
             list[idx].specialContext[field] = val;
             saveSubjects(list);
         }
 
-        // Core helpers (same as v7.12)
         function detectDeviceMode() { const w = window.innerWidth, m = w >= 1024 ? 'desktop' : (w >= 768 ? 'tablet' : 'mobile'); document.documentElement.dataset.device = m; const b = document.getElementById('deviceModeBadge'); if (b) b.innerText = m.toUpperCase(); }
         function switchWorkspacePage(page) { currentPage = page; ['eval', 'report', 'taping', 'photos'].forEach(p => document.getElementById(`page-${p}`)?.classList.toggle('hidden', p !== page)); document.querySelectorAll('.page-tab-btn').forEach(btn => btn.className = btn.dataset.pageBtn === page ? 'page-tab-btn is-active px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent cursor-pointer' : 'page-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-slate-600 cursor-pointer'); document.querySelectorAll('.m-page-btn').forEach(btn => btn.className = btn.dataset.mpage === page ? 'm-page-btn flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-[10px] font-semibold bg-[#0F2942] text-white cursor-pointer' : 'm-page-btn flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-[10px] font-semibold text-slate-500 cursor-pointer'); if (page === 'taping') renderTapingLibrary(); if (page === 'photos') renderPhotoWorkspace(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
         function escapeHtml(str) { return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
@@ -846,22 +863,22 @@
         function computeLicenseRecord(rawKey, orgName, planMode = 'AUTO', customExpireDate = '') { const cleanKey = (rawKey || '').trim().toUpperCase(), now = Date.now(); let expiresAt = null, days = null; if (customExpireDate) { const end = new Date(`${customExpireDate}T23:59:59.999`).getTime(); if (Number.isFinite(end)) { expiresAt = end; days = Math.max(1, Math.ceil((end - now) / 86400000)); } } else if (planMode === 'UNLIMITED') { expiresAt = null; days = null; } else if (planMode !== 'AUTO') { days = Math.max(1, parseInt(planMode, 10) || DEFAULT_LICENSE_DAYS); expiresAt = now + days * 86400000; } else { days = inferDaysFromKey(cleanKey); expiresAt = days === null ? null : now + days * 86400000; } return { key: cleanKey, org: (orgName || '').trim() || '임상·트레이닝 센터', activatedAt: new Date(now).toISOString(), days, expiresAt }; }
         function getLicenseData() { const candidates = [localStorage.getItem(STORAGE_KEYS.LICENSE), localStorage.getItem(STORAGE_KEYS.LICENSE_MIRROR), ...STORAGE_KEYS.LEGACY_LICENSES.map(k => localStorage.getItem(k)), (window.name && window.name.startsWith('REHAB_LIC:')) ? window.name.slice('REHAB_LIC:'.length) : null].filter(Boolean); for (const raw of candidates) { try { const p = JSON.parse(raw); if (isValidLicenseKeyInput(p?.key)) { const n = { ...p, key: p.key.trim().toUpperCase() }; memoryLicenseCache = n; const ser = JSON.stringify(n); localStorage.setItem(STORAGE_KEYS.LICENSE, ser); localStorage.setItem(STORAGE_KEYS.LICENSE_MIRROR, ser); return n; } } catch (_) {} } return memoryLicenseCache; }
         function getLicenseValidity() { const lic = getLicenseData(); if (!lic) return { valid: false, expired: false, data: null, remainingDays: null }; if (lic.expiresAt === null || lic.expiresAt === undefined) return { valid: true, expired: false, data: lic, remainingDays: null }; const diff = Number(lic.expiresAt) - Date.now(); return diff <= 0 ? { valid: false, expired: true, data: lic, remainingDays: 0 } : { valid: true, expired: false, data: lic, remainingDays: Math.max(1, Math.ceil(diff / 86400000)) }; }
-        function saveLicense(key, orgName, planMode = 'AUTO', customExpireDate = '') { const cleanKey = (key || '').trim().toUpperCase(); if (!isValidLicenseKeyInput(cleanKey)) { showToast('라이선스 키 형식을 확인해 주세요.', 'error'); return false; } const rec = computeLicenseRecord(cleanKey, orgName, planMode, customExpireDate), ser = JSON.stringify(rec); memoryLicenseCache = rec; localStorage.setItem(STORAGE_KEYS.LICENSE, ser); localStorage.setItem(STORAGE_KEYS.LICENSE_MIRROR, ser); try { window.name = 'REHAB_LIC:' + ser; } catch (_) {} saveLicenseToIndexedDB(ser); syncAllLicenseUI(); showToast('라이선스가 저장되었습니다.', 'success'); return true; }
+        function saveLicense(key, orgName, planMode = 'AUTO', customExpireDate = '') { const cleanKey = (key || '').trim().toUpperCase(); if (!isValidLicenseKeyInput(cleanKey)) { showToast('라이선스 키 형식을 확인해 주세요.', 'error'); return false; } const rec = computeLicenseRecord(cleanKey, orgName, planMode, customExpireDate), ser = JSON.stringify(rec); memoryLicenseCache = rec; localStorage.setItem(STORAGE_KEYS.LICENSE, ser); localStorage.setItem(STORAGE_KEYS.LICENSE_MIRROR, ser); try { window.name = 'REHAB_LIC:' + ser; } catch (_) {} saveLicenseToIndexedDB(ser); syncAllLicenseUI(); showToast('정품 라이선스가 저장되었습니다.', 'success'); return true; }
         function clearSavedLicense() { memoryLicenseCache = null; localStorage.removeItem(STORAGE_KEYS.LICENSE); localStorage.removeItem(STORAGE_KEYS.LICENSE_MIRROR); STORAGE_KEYS.LEGACY_LICENSES.forEach(k => localStorage.removeItem(k)); try { if (window.name && window.name.startsWith('REHAB_LIC:')) window.name = ''; } catch (_) {} syncAllLicenseUI(); showToast('인증이 해제되었습니다.', 'info'); }
         function handleLandingLicenseSubmit(e) { e.preventDefault(); if (saveLicense(document.getElementById('landingLicenseInput').value, document.getElementById('landingOrgInput').value, document.getElementById('landingPlanDaysSelect')?.value || 'AUTO', document.getElementById('landingCustomExpireDate')?.value || '')) enterWorkspace('eval'); }
         function handleModalLicenseSubmit(e) { e.preventDefault(); if (saveLicense(document.getElementById('modalLicenseInput').value, document.getElementById('modalOrgInput').value, document.getElementById('modalPlanDaysSelect')?.value || 'AUTO', document.getElementById('modalCustomExpireDate')?.value || '')) closeLicenseModal(); }
         function formatExpireText(lic) { return !lic ? '' : (lic.expiresAt === null || lic.expiresAt === undefined ? '무제한' : new Date(Number(lic.expiresAt)).toLocaleDateString('ko-KR')); }
-        function openLicenseModal() { const st = getLicenseValidity(), lic = st.data, demo = getDemoStatus(); document.getElementById('modalOrgInput').value = lic?.org || ''; document.getElementById('modalLicenseInput').value = lic?.key || ''; document.getElementById('modalCustomExpireDate').value = lic?.expiresAt ? new Date(Number(lic.expiresAt)).toISOString().slice(0, 10) : ''; document.getElementById('modalCurrentLicenseInfo').innerHTML = st.valid && lic ? `<strong class="text-emerald-700">● 인증 유지 중</strong> · ${escapeHtml(lic.key)} · 만료 ${formatExpireText(lic)}` : st.expired && lic ? `<strong class="text-rose-700">● 기간 만료</strong> · ${escapeHtml(lic.key)}` : `<strong class="text-amber-700">● ${demo.expired ? '체험 종료' : '2일 무료체험 가능'}</strong>`; document.getElementById('licenseModal').classList.remove('hidden'); lucide.createIcons(); }
+        function openLicenseModal() { const st = getLicenseValidity(), lic = st.data, demo = getDemoStatus(); document.getElementById('modalOrgInput').value = lic?.org || ''; document.getElementById('modalLicenseInput').value = lic?.key || ''; document.getElementById('modalCustomExpireDate').value = lic?.expiresAt ? new Date(Number(lic.expiresAt)).toISOString().slice(0, 10) : ''; document.getElementById('modalCurrentLicenseInfo').innerHTML = st.valid && lic ? `<strong class="text-emerald-700">● 정품 인증 유지 중</strong> · ${escapeHtml(lic.key)} · 만료 ${formatExpireText(lic)}` : st.expired && lic ? `<strong class="text-rose-700">● 기간 만료</strong> · ${escapeHtml(lic.key)}` : `<strong class="text-amber-700">● ${demo.expired ? '체험 종료' : '체험판 (1회차 제한 · AI 잠금)'}</strong>`; document.getElementById('licenseModal').classList.remove('hidden'); lucide.createIcons(); }
         function closeLicenseModal() { document.getElementById('licenseModal').classList.add('hidden'); }
-        function openExpiredNoticeModal(isExp) { document.getElementById('demoLimitTitle').innerText = isExp ? '라이선스 이용 기간이 만료되었습니다' : '2일 무료체험 기간이 종료되었습니다'; document.getElementById('demoLimitModal').classList.remove('hidden'); }
+        function openExpiredNoticeModal(isExp, customDesc = '') { document.getElementById('demoLimitTitle').innerText = isExp ? '라이선스 이용 기간이 만료되었습니다' : '유료 정품 인증이 필요한 기능입니다'; if (customDesc) document.getElementById('demoLimitDesc').innerText = customDesc; document.getElementById('demoLimitModal').classList.remove('hidden'); }
         function closeDemoLimitModal() { document.getElementById('demoLimitModal').classList.add('hidden'); }
         function getDemoStartTimestamp() { const raw = parseInt(localStorage.getItem(STORAGE_KEYS.DEMO_STARTED_AT) || '0', 10); return Number.isFinite(raw) && raw > 0 ? raw : 0; }
         function ensureDemoStartTimestamp() { let s = getDemoStartTimestamp(); if (!s) { s = Date.now(); localStorage.setItem(STORAGE_KEYS.DEMO_STARTED_AT, String(s)); } syncDemoBannerUI(); return s; }
         function getDemoStatus() { const s = getDemoStartTimestamp(); if (!s) return { active: false, expired: false, remainingHours: 48 }; const diff = (s + FREE_DEMO_DURATION_MS) - Date.now(); return diff <= 0 ? { active: false, expired: true, remainingHours: 0 } : { active: true, expired: false, remainingHours: Math.max(1, Math.ceil(diff / 3600000)) }; }
-        function syncDemoBannerUI() { const st = getLicenseValidity(), demo = getDemoStatus(), b = document.getElementById('workspaceDemoBanner'), t = document.getElementById('workspaceDemoText'); if (st.valid) { b?.classList.add('hidden'); return; } b?.classList.remove('hidden'); if (t) t.innerText = st.expired ? `라이선스(${st.data?.key || ''})가 만료되었습니다.` : demo.active ? `2일 무료체험 진행 중 (약 ${demo.remainingHours}시간 남음)` : '미인증 상태입니다. 2일 무료체험을 이용할 수 있습니다.'; }
-        function syncAllLicenseUI() { const st = getLicenseValidity(), demo = getDemoStatus(), badge = document.getElementById('landingLicenseBadge'), title = document.getElementById('landingAuthStatusTitle'), org = document.getElementById('headerOrgLabel'), pill = document.getElementById('workspaceLicensePill'); if (st.valid && st.data) { const rem = st.remainingDays === null ? '무제한' : `${st.remainingDays}일 남음`; if (badge) badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>인증됨 (${rem})</span>`; if (title) title.innerText = `라이선스 활성화됨 · ${st.data.org} (${rem})`; if (org) org.innerText = `${st.data.org} (${rem})`; if (pill) pill.innerText = `PRO · ${rem}`; } else { if (badge) badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${demo.expired ? '체험 종료' : '2일 무료체험'}</span>`; if (title) title.innerText = demo.expired ? '2일 무료체험 종료' : '현재 미인증 상태 (2일 무료체험)'; if (org) org.innerText = '개인/스튜디오'; if (pill) pill.innerText = demo.expired ? '체험 종료' : '2일 무료체험'; } syncDemoBannerUI(); syncAiStatusBadge(); }
+        function syncDemoBannerUI() { const st = getLicenseValidity(), demo = getDemoStatus(), b = document.getElementById('workspaceDemoBanner'), t = document.getElementById('workspaceDemoText'); if (st.valid) { b?.classList.add('hidden'); return; } b?.classList.remove('hidden'); if (t) t.innerText = st.expired ? `라이선스(${st.data?.key || ''})가 만료되었습니다.` : demo.active ? `체험판 (약 ${demo.remainingHours}시간 남음) · 리포트 1회차 제한 · 특수상황 AI 잠금` : '체험판 모드: 리포트 1회차까지만 이용 가능하며 특수상황 AI는 유료 전용입니다.'; }
+        function syncAllLicenseUI() { const st = getLicenseValidity(), demo = getDemoStatus(), badge = document.getElementById('landingLicenseBadge'), title = document.getElementById('landingAuthStatusTitle'), org = document.getElementById('headerOrgLabel'), pill = document.getElementById('workspaceLicensePill'); if (st.valid && st.data) { const rem = st.remainingDays === null ? '무제한' : `${st.remainingDays}일 남음`; if (badge) badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>정품 인증 (${rem})</span>`; if (title) title.innerText = `라이선스 활성화됨 · ${st.data.org} (${rem})`; if (org) org.innerText = `${st.data.org} (${rem})`; if (pill) pill.innerText = `PRO · ${rem}`; } else { if (badge) badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${demo.expired ? '체험 종료' : '체험(1회차)'}</span>`; if (title) title.innerText = demo.expired ? '2일 무료체험 종료' : '현재 체험/미인증 상태 (1회차 제한 · AI 잠금)'; if (org) org.innerText = '체험판'; if (pill) pill.innerText = '체험(1회차)'; } syncDemoBannerUI(); syncAiStatusBadge(); }
 
-        function buildBackupPayload() { return JSON.stringify({ app: 'REHAB_PRO', version: '7.13', exportedAt: new Date().toISOString(), license: getLicenseData(), subjects: loadSubjects() }, null, 2); }
+        function buildBackupPayload() { return JSON.stringify({ app: 'REHAB_PRO', version: '7.14', exportedAt: new Date().toISOString(), license: getLicenseData(), subjects: loadSubjects() }, null, 2); }
         function downloadBackupFile() { const blob = new Blob([buildBackupPayload()], { type: 'application/json;charset=utf-8' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `rehab-pro-backup-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); showToast('백업 파일이 다운로드되었습니다.', 'success'); }
         function triggerDirectRestore() { document.getElementById('directRestoreFileInput').click(); }
         function handleDirectRestoreFile(e) { const f = e.target.files?.[0]; if (!f) return; const reader = new FileReader(); reader.onload = ev => { try { const parsed = JSON.parse(ev.target?.result || ''); const list = Array.isArray(parsed) ? parsed : parsed?.subjects; if (!Array.isArray(list) || !list.length) throw new Error(); saveSubjects(list); setActiveSubjectId(list[0].id); if (parsed?.license && isValidLicenseKeyInput(parsed.license.key)) { const ser = JSON.stringify({ ...parsed.license, key: parsed.license.key.trim().toUpperCase() }); memoryLicenseCache = JSON.parse(ser); localStorage.setItem(STORAGE_KEYS.LICENSE, ser); localStorage.setItem(STORAGE_KEYS.LICENSE_MIRROR, ser); saveLicenseToIndexedDB(ser); } syncWorkspaceUI(); showToast('백업 파일이 복원되었습니다.', 'success'); } catch (_) { showToast('올바른 백업 파일이 아닙니다.', 'error'); } }; reader.readAsText(f); e.target.value = ''; }
@@ -881,12 +898,13 @@
                 subj.sessions = buildSessionsForPlan(weeks, subj).map(s => { const prev = oldMap.get(s.sessionNo); return prev ? { ...s, completed: Boolean(prev.completed), memo: prev.memo || s.memo, photos: Array.isArray(prev.photos) ? prev.photos : [] } : s; });
             }
             if (typeof subj.currentSessionIndex !== 'number' || subj.currentSessionIndex < 0 || subj.currentSessionIndex >= subj.sessions.length) subj.currentSessionIndex = 0;
+            if (!isPaidLicensed() && subj.currentSessionIndex > TRIAL_MAX_SESSION_INDEX) subj.currentSessionIndex = TRIAL_MAX_SESSION_INDEX;
             if (!subj.specialContext) subj.specialContext = { scenario: '장시간 좌식·모니터 업무', props: '폼롤러, 마사지볼, 미니밴드', notes: '' };
             return subj;
         }
         function getInitialSubjects() { return [ensureSubjectSessions({ id: 'subj-sample-1', name: '김민수', age: 34, gender: '남성', evalDate: new Date().toISOString().slice(0, 10), complaint: '좌측 어깨 거상 시 승모근 긴장, 장시간 좌식 후 요추 뻐근함', painNrs: 3, history: '우측 발목 염좌 과거력, 좌측 견갑 비대칭', planWeeks: 8, currentSessionIndex: 0, specialContext: { scenario: '장시간 좌식·모니터 업무', props: '폼롤러, 마사지볼, 미니밴드', notes: '' }, scores: { ...createDefaultScores(2), cervical_flex_posture: 1, thoracic_extension: 1, scapular_upward_rot: 1, hip_extension_glute: 1, ankle_dorsiflexion_lunge: 1 }, sessions: [] })]; }
         function loadSubjects() { try { const raw = localStorage.getItem(STORAGE_KEYS.SUBJECTS); if (!raw) { const init = getInitialSubjects(); saveSubjects(init); return init; } const p = JSON.parse(raw); return Array.isArray(p) && p.length ? p.map(ensureSubjectSessions) : getInitialSubjects(); } catch (_) { return getInitialSubjects(); } }
-        function saveSubjects(list) { try { localStorage.setItem(STORAGE_KEYS.SUBJECTS, JSON.stringify(list)); } catch (_) { showToast('저장 공간이 부족합니다. 파일 백업을 이용해 주세요.', 'warning'); } }
+        function saveSubjects(list) { try { localStorage.setItem(STORAGE_KEYS.SUBJECTS, JSON.stringify(list)); } catch (_) { showToast('저장 공간이 부족합니다.', 'warning'); } }
         function getActiveSubjectId() { const list = loadSubjects(), s = localStorage.getItem(STORAGE_KEYS.ACTIVE_SUBJECT); return s && list.some(x => x.id === s) ? s : list[0].id; }
         function setActiveSubjectId(id) { localStorage.setItem(STORAGE_KEYS.ACTIVE_SUBJECT, id); }
         function getCurrentSubject() { return ensureSubjectSessions(loadSubjects().find(s => s.id === getActiveSubjectId()) || loadSubjects()[0]); }
@@ -903,7 +921,18 @@
         function executeDeleteCurrentSubject() { const list = loadSubjects().filter(s => s.id !== pendingDeleteSubjectId); saveSubjects(list); setActiveSubjectId(list[0].id); closeDeleteConfirmModal(); syncWorkspaceUI(); }
         function updateMemberPlanWeeks(weeks) { const list = loadSubjects(), idx = list.findIndex(s => s.id === getActiveSubjectId()); if (idx === -1) return; list[idx].planWeeks = Number(weeks) || 8; list[idx].sessions = []; ensureSubjectSessions(list[idx]); saveSubjects(list); renderClinicalReport(false); renderPhotoWorkspace(); showToast(`${weeks}주 플랜(${weeks * 2}회차)이 구성되었습니다.`, 'success'); }
         function saveCurrentPlanToMember() { const list = loadSubjects(), idx = list.findIndex(s => s.id === getActiveSubjectId()); if (idx === -1) return; ensureSubjectSessions(list[idx]); saveSubjects(list); showToast(`${list[idx].name} 회원의 ${list[idx].planWeeks}주 플랜이 저장되었습니다.`, 'success'); }
-        function selectSessionIndex(i) { const list = loadSubjects(), idx = list.findIndex(s => s.id === getActiveSubjectId()); if (idx === -1) return; const s = ensureSubjectSessions(list[idx]); s.currentSessionIndex = Math.max(0, Math.min(s.sessions.length - 1, Number(i) || 0)); saveSubjects(list); renderClinicalReport(false); renderPhotoWorkspace(); }
+
+        function selectSessionIndex(i) {
+            const target = Math.max(0, Number(i) || 0);
+            if (!isPaidLicensed() && target > TRIAL_MAX_SESSION_INDEX) {
+                openExpiredNoticeModal(false, '체험판에서는 리포트 1회차까지만 열람할 수 있습니다. 2회차 이상은 정품 인증 후 이용하세요. 문의: rehebpro@gmail.com');
+                return;
+            }
+            const list = loadSubjects(), idx = list.findIndex(s => s.id === getActiveSubjectId()); if (idx === -1) return;
+            const s = ensureSubjectSessions(list[idx]);
+            s.currentSessionIndex = Math.min(s.sessions.length - 1, target);
+            saveSubjects(list); renderClinicalReport(false); renderPhotoWorkspace();
+        }
         function toggleSessionCompleted(checked) { const list = loadSubjects(), idx = list.findIndex(s => s.id === getActiveSubjectId()); if (idx === -1) return; const s = ensureSubjectSessions(list[idx]); s.sessions[s.currentSessionIndex].completed = Boolean(checked); saveSubjects(list); renderSessionSelector(s); }
         function updateCurrentSessionMemo(val) { const list = loadSubjects(), idx = list.findIndex(s => s.id === getActiveSubjectId()); if (idx === -1) return; const s = ensureSubjectSessions(list[idx]); s.sessions[s.currentSessionIndex].memo = val; saveSubjects(list); }
 
@@ -912,8 +941,8 @@
         async function handleSessionPhotoUpload(e) { const file = e.target.files?.[0]; if (!file) return; try { const dataUrl = await compressImageToDataUrl(file), angle = document.getElementById('photoAngleSelect')?.value || '자세 기록', list = loadSubjects(), idx = list.findIndex(s => s.id === getActiveSubjectId()); if (idx === -1) return; const s = ensureSubjectSessions(list[idx]), sess = s.sessions[s.currentSessionIndex]; sess.photos = sess.photos || []; sess.photos.push({ id: 'p-' + Date.now(), angle, createdAt: new Date().toLocaleDateString('ko-KR'), dataUrl }); saveSubjects(list); renderPhotoWorkspace(); showToast(`${sess.sessionNo}회차 사진이 저장되었습니다.`, 'success'); } catch (_) { showToast('사진 처리 중 오류가 발생했습니다.', 'error'); } e.target.value = ''; }
         function deleteSessionPhoto(sessionIdx, photoId) { const list = loadSubjects(), idx = list.findIndex(s => s.id === getActiveSubjectId()); if (idx === -1) return; const s = ensureSubjectSessions(list[idx]), sess = s.sessions[sessionIdx]; if (!sess) return; sess.photos = (sess.photos || []).filter(p => p.id !== photoId); saveSubjects(list); renderPhotoWorkspace(); showToast('사진이 삭제되었습니다.', 'info'); }
         function renderPhotoWorkspace() {
-            const s = getCurrentSubject(), total = s.sessions.length, sel = document.getElementById('photoSessionSelect');
-            if (sel) sel.innerHTML = s.sessions.map((sess, i) => `<option value="${i}" ${i===s.currentSessionIndex?'selected':''}>${sess.sessionNo}회차 (${sess.week}주 · ${(sess.photos||[]).length}장)${i===total-1?' [최종]':''}</option>`).join('');
+            const s = getCurrentSubject(), total = s.sessions.length, paid = isPaidLicensed(), sel = document.getElementById('photoSessionSelect');
+            if (sel) sel.innerHTML = s.sessions.map((sess, i) => `<option value="${i}" ${i===s.currentSessionIndex?'selected':''}>${sess.sessionNo}회차 (${sess.week}주 · ${(sess.photos||[]).length}장)${(!paid && i>0)?' [유료]':''}${i===total-1?' [최종]':''}</option>`).join('');
             const cur = s.sessions[s.currentSessionIndex], photos = cur.photos || [];
             document.getElementById('currentSessionPhotoTitle').innerText = `${cur.sessionNo}회차 촬영 기록 (${cur.phase})`;
             document.getElementById('currentSessionPhotoCount').innerText = `${photos.length}장`;
@@ -936,14 +965,26 @@
             const riskClass = nrs >= 6 ? 'bg-rose-100 text-rose-800' : lowItems.length >= 4 || pct < 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800';
             return { totalScore, pct, memoText, lowItems, protocol, riskLabel, riskClass };
         }
-        function renderSessionSelector(s) { const doneCount = s.sessions.filter(x => x.completed).length; document.getElementById('sessionProgressBadge').innerText = `${s.currentSessionIndex + 1} / ${s.sessions.length}회차 (완료 ${doneCount}회)`; document.getElementById('sessionCompletedCheck').checked = Boolean(s.sessions[s.currentSessionIndex]?.completed); document.getElementById('sessionMemoInput').value = s.sessions[s.currentSessionIndex]?.memo || ''; document.getElementById('sessionSelectorStrip').innerHTML = s.sessions.map((sess, i) => `<button type="button" onclick="selectSessionIndex(${i})" class="px-3 py-1.5 rounded-xl text-xs font-mono-num font-bold border shrink-0 cursor-pointer ${i===s.currentSessionIndex?'bg-[#0F2942] text-white border-[#0F2942]':sess.completed?'bg-teal-50 text-teal-800 border-teal-300':'bg-white text-slate-700 border-slate-200'}">${sess.sessionNo}회${sess.completed?' ✓':''}</button>`).join(''); }
+        function renderSessionSelector(s) {
+            const paid = isPaidLicensed(), doneCount = s.sessions.filter(x => x.completed).length;
+            document.getElementById('sessionProgressBadge').innerText = `${s.currentSessionIndex + 1} / ${s.sessions.length}회차 (완료 ${doneCount}회)${paid ? '' : ' · 체험 1회차 제한'}`;
+            document.getElementById('sessionCompletedCheck').checked = Boolean(s.sessions[s.currentSessionIndex]?.completed);
+            document.getElementById('sessionMemoInput').value = s.sessions[s.currentSessionIndex]?.memo || '';
+            document.getElementById('sessionSelectorStrip').innerHTML = s.sessions.map((sess, i) => {
+                const locked = !paid && i > TRIAL_MAX_SESSION_INDEX;
+                return `<button type="button" onclick="selectSessionIndex(${i})" class="px-3 py-1.5 rounded-xl text-xs font-mono-num font-bold border shrink-0 cursor-pointer ${i===s.currentSessionIndex?'bg-[#0F2942] text-white border-[#0F2942]':locked?'bg-slate-100 text-slate-400 border-slate-200':sess.completed?'bg-teal-50 text-teal-800 border-teal-300':'bg-white text-slate-700 border-slate-200'}">${sess.sessionNo}회${locked?' 🔒':sess.completed?' ✓':''}</button>`;
+            }).join('');
+        }
         function renderClinicalReport(markGenerated = false, extraBadge = '') {
-            const s = getCurrentSubject(), a = analyzeBiomechanics(s), ctx = s.specialContext || { scenario: '장시간 좌식·모니터 업무', props: '폼롤러, 마사지볼, 미니밴드', notes: '' };
+            const s = getCurrentSubject(), a = analyzeBiomechanics(s), paid = isPaidLicensed(), ctx = s.specialContext || { scenario: '장시간 좌식·모니터 업무', props: '폼롤러, 마사지볼, 미니밴드', notes: '' };
             document.getElementById('planWeeksSelect').value = String(s.planWeeks || 8);
             document.getElementById('specialScenarioSelect').value = ctx.scenario || '장시간 좌식·모니터 업무';
             document.getElementById('specialPropsInput').value = ctx.props || '';
             document.getElementById('specialNotesInput').value = ctx.notes || '';
-            if (s.lastSpecialCare) renderSpecialAiBox(s.lastSpecialCare, ctx);
+            ['specialScenarioSelect', 'specialPropsInput', 'specialNotesInput'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = !paid; });
+            if (paid && s.lastSpecialCare) renderSpecialAiBox(s.lastSpecialCare, ctx);
+            else if (!paid) document.getElementById('specialAiResultBox').innerHTML = `<div class="font-bold text-slate-900">특수상황 주·연관부위 교정 &amp; 소도구 케어 (유료 잠금)</div><p class="text-slate-500">정품 라이선스 인증 후 20항목 평가와 별개로 특수상황 신체정보 기반 주·연관부위 및 소도구 실행법을 이용할 수 있습니다. 문의: <strong>${INQUIRY_EMAIL}</strong></p>`;
+            syncAiStatusBadge();
             renderSessionSelector(s);
             document.getElementById('reportSubjectTitle').innerText = `${s.name} · 회원 상담 리포트`;
             document.getElementById('reportSubjectMeta').innerText = `평가일 ${s.evalDate || '-'} · NRS ${s.painNrs ?? 0}/10 · 총점 ${a.totalScore}/60 (${a.pct}%)`;
@@ -968,9 +1009,9 @@
         function updateScoreSummaryStrip() { const s = getCurrentSubject(), total = calculateTotalScore(s), pct = Math.round((total / 60) * 100); document.getElementById('totalScoreDisplay').innerText = String(total); document.getElementById('scorePercentBadge').innerText = `${pct}%`; renderSubjectRoster(); }
         function toggleGuideDrawer(id) { document.getElementById(id)?.classList.toggle('hidden'); }
         function toggleAllGuides(show) { document.querySelectorAll('.rx-guide-panel').forEach(el => el.classList.toggle('hidden', !show)); }
-        function generateClinicalAnalysis(showBadgeNotice = false) { const st = getLicenseValidity(); if (!st.valid) { if (st.expired) { syncAllLicenseUI(); openExpiredNoticeModal(true); return; } if (getDemoStatus().expired) { syncAllLicenseUI(); openExpiredNoticeModal(false); return; } } const extra = !st.valid ? ` · 2일 무료체험 (${ensureDemoStartTimestamp() ? getDemoStatus().remainingHours : 48}시간)` : ''; renderClinicalReport(true, extra); if (showBadgeNotice) showToast('상담 리포트 및 회차 운동이 갱신되었습니다.', 'success'); }
+        function generateClinicalAnalysis(showBadgeNotice = false) { const st = getLicenseValidity(); const extra = !st.valid ? ` · 체험판(1회차 제한 · ${ensureDemoStartTimestamp() ? getDemoStatus().remainingHours : 48}시간)` : ''; renderClinicalReport(true, extra); if (showBadgeNotice) showToast(st.valid ? '상담 리포트 및 회차 운동이 갱신되었습니다.' : '체험판: 1회차 리포트가 갱신되었습니다.', 'success'); }
         function syncWorkspaceUI() { syncAllLicenseUI(); renderSubjectRoster(); renderSubjectForm(); renderAssessmentItems(); updateScoreSummaryStrip(); renderClinicalReport(false); renderTapingLibrary(); renderPhotoWorkspace(); lucide.createIcons(); }
-        function enterWorkspace(targetPage = 'eval') { const st = getLicenseValidity(); if (!st.valid && getDemoStatus().expired) { openExpiredNoticeModal(false); return; } if (!st.valid) ensureDemoStartTimestamp(); document.getElementById('landingPage').classList.add('hidden'); document.getElementById('workspacePage').classList.remove('hidden'); switchWorkspacePage(targetPage); syncWorkspaceUI(); }
+        function enterWorkspace(targetPage = 'eval') { const st = getLicenseValidity(); if (!st.valid) ensureDemoStartTimestamp(); document.getElementById('landingPage').classList.add('hidden'); document.getElementById('workspacePage').classList.remove('hidden'); switchWorkspacePage(targetPage); syncWorkspaceUI(); }
         function backToLanding() { document.getElementById('workspacePage').classList.add('hidden'); document.getElementById('landingPage').classList.remove('hidden'); syncAllLicenseUI(); lucide.createIcons(); }
         function printClinicalReport() { toggleAllGuides(true); renderClinicalReport(true); window.print(); }
 
